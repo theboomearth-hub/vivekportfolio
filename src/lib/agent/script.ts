@@ -277,7 +277,7 @@ const INTENTS: Intent[] = [
     match: /health|medical|patient|clinic|doctor|hospital|\behr\b/,
     reply: () => ({
       steps: ["Reading the healthcare work"],
-      text: "Healthcare runs through his work from both sides. For clinicians: FlexEHR, an EHR for daycare surgery (a key project), with workflows that cut clicks to patient data from 7 to 2 and save 2+ hours a shift. For patients: HealthAI, a patient app he designed end to end, where an AI symptom check recommends a level of care, then hands off to booking, a video consultation and records, across 50 screens.",
+      text: "Healthcare runs through his work from both sides. For clinicians: FlexEHR, an EHR for daycare surgery (a key project): one record from registration to same-day discharge, tested as a prototype with pilots next. For patients: HealthAI, a patient app he designed end to end, where an AI symptom check recommends a level of care, then hands off to booking, a video consultation and records, across 50 screens.",
       sources: [
         { label: "EHR case study", target: anchors.card("ehr") },
         { label: "HealthAI case study", href: "/work/healthai" },
@@ -289,7 +289,7 @@ const INTENTS: Intent[] = [
     match: /ship|work|project|case|built|nocode|ehr|portfolio/,
     reply: () => ({
       steps: ["Reading the selected work"],
-      text: "He is Head of Design on Bloom Our Earth, a live wellbeing and climate platform for employers, and on ohworks, an out-of-home marketplace still in design. At Moving Walls he designed and built MW-Inventory, an agent that takes a DOOH campaign from search to debrief. Other highlights include a construction cloud that reached $1.2M ARR, Flexbuild.io, a no-code builder that helped teams ship 80% faster, and EHR workflows that save clinicians 2+ hours a shift.",
+      text: "He is Head of Design on Bloom Our Earth, a live wellbeing and climate platform for employers, and on ohworks, an out-of-home marketplace still in design. At Moving Walls he designed and built MW-Inventory, an agent that takes a DOOH campaign from search to debrief. Other highlights include ConstructivIQ, a construction cloud he designed from the ground up, Flexbuild.io, a no-code builder that helped teams ship 80% faster, and FlexEHR, an EHR for daycare surgery.",
       sources: [
         { label: "Bloom Our Earth", href: "/work/bloom-our-earth" },
         { label: "MW-Inventory agent", target: anchors.flagship },

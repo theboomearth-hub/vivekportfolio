@@ -90,7 +90,14 @@ export function ContrastTable() {
     return (
       <td className="py-2.5 pr-4 align-top">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="inline-flex h-7 w-10 items-center justify-center rounded-md text-xs font-medium ring-1 ring-border-strong" style={{ background: c.bg, color: c.fg }}>Aa</span>
+          <span aria-hidden="true" className="inline-flex h-7 w-10 items-center justify-center rounded-md text-xs font-medium ring-1 ring-border-strong" style={{ background: c.bg, color: c.fg }}>
+            {/* Icon-only pairs (the 3:1 rule) show an icon, text pairs show text: each sample matches what the pair is for. */}
+            {need < 4.5 ? (
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg>
+            ) : (
+              "Aa"
+            )}
+          </span>
           <span className="font-mono text-sm tabular-nums">{c.ratio.toFixed(1)}:1</span>
           <span className={`rounded-full px-2 py-0.5 font-mono text-xs uppercase tracking-[0.06em] ${pass ? "bg-accent-light/60 text-foreground" : "bg-foreground text-background"}`}>{pass ? "Pass" : "Fail"}</span>
         </span>

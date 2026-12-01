@@ -443,7 +443,7 @@ export const microcopy = [
 /* ── 09 · Visual design ─────────────────────────────────────────────────── */
 
 export const directions = [
-  { id: "A", name: "Voice to text", idea: "Sound becomes writing. Typography and waveform shapes lead the brand.", signature: "A waveform that resolves into a line of text", risk: "Can feel generic without a strong typeface", sample: "I'll send it by Friday.", bg: "#1A1A1A", fg: "#F5F2EA", action: "#FF4A2A", actionText: "#FFFFFF", dots: ["#F5F2EA", "#FF4A2A", "#1A1A1A"], chosen: false },
+  { id: "A", name: "Voice to text", idea: "Sound becomes writing. Typography and waveform shapes lead the brand.", signature: "A waveform that resolves into a line of text", risk: "Can feel generic without a strong typeface", sample: "I'll send it by Friday.", bg: "#1A1A1A", fg: "#F5F2EA", action: "#FF4A2A", actionText: "#1A1A1A", dots: ["#F5F2EA", "#FF4A2A", "#1A1A1A"], chosen: false },
   { id: "B", name: "Strata of time", idea: "Memory as layered planes where depth means recency.", signature: "Scrubbing down through layers of the day", risk: "Depth effects cost battery and clarity", sample: "Today, in layers.", bg: "#1B2A4A", fg: "#E6EEF7", action: "#6FD6C2", actionText: "#0E1A2B", dots: ["#D8E6F5", "#6FD6C2", "#1B2A4A"], chosen: false },
   { id: "C", name: "Quiet instrument", idea: "Analogue-recorder craft: tactile controls, haptics and sound. Highlighter on paper.", signature: "A ring that closes into a recording dot, with a start tone", risk: "Skeuomorphism can age badly", sample: "Send the revised quote.", bg: "#F5F2EA", fg: "#15171C", action: "#F6C85F", actionText: "#1A1405", dots: ["#15171C", "#F6C85F", "#F5F2EA"], chosen: true },
 ];

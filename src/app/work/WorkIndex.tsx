@@ -348,16 +348,11 @@ const caseStudies: Array<{
     category: "Key project · Healthcare UX",
     domain: "Healthcare",
     description:
-      "Purpose-built EHR for India's 28,000 daycare centres — 12 modules, 16 specialty overlays, ABDM-native from day one.",
-    tags: ["Healthcare", "ABDM / ABHA", "16 Specialties", "NABH"],
+      "A multi-specialty EHR for daycare surgery: one record from ABHA-linked registration to same-day discharge, with specialty workflows on a shared core. Tested as a prototype; pilots next.",
+    tags: ["Healthcare", "ABDM / ABHA", "Specialty workflows", "NABH"],
     timeline: "2024 — 2026",
     role: "Design Lead",
-    status: "shipped",
-    metrics: [
-      { label: "Daycare centres", value: "28,000" },
-      { label: "Modules", value: "12" },
-      { label: "Specialty overlays", value: "16" },
-    ],
+    status: "in-flight",
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
@@ -429,9 +424,9 @@ const caseStudies: Array<{
     category: "Construction Cloud / Design Systems",
     domain: "Construction",
     description:
-      "Shipped a construction cloud SaaS from inception — design system, Submittals & Materials workflows, and AI routing. $1.2M ARR and 15+ enterprise customers in year one.",
+      "A construction cloud designed from the ground up: its design system, the Submittals and Materials workflows, and AI concepts that suggest while people decide.",
     tags: ["Design Systems", "SaaS", "Construction Tech", "AI Workflows"],
-    timeline: "05/2023 — 11/2024",
+    timeline: "May 2023 — Nov 2024",
     role: "Lead UI UX Designer",
     status: "shipped",
     image: (

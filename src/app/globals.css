@@ -533,8 +533,10 @@ html {
 
 @media print {
   .shell { display: block; }
-  .shell-side, .shell-agent, .shell-topbar { display: none !important; }
-  .shell-footer { position: static; }
+  /* Paper gets the page only: no menu, agent, bars, progress line or floating buttons. */
+  .shell-side, .shell-agent, .shell-topbar, .shell-footer, .print-hide, .skip-link { display: none !important; }
+  .page-top { padding-top: 0; }
+  .container-premium { padding-inline: 0; max-width: none; }
 }
 
 /* ─────────────────────────────────────────────────────────────────

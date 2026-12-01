@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Download, ExternalLink, Mail, Phone, MapPin, Printer } from "lucide-react";
-import { EXPERIENCE, HEADLINE, RESUME_HREF } from "@/lib/site";
+import { EXPERIENCE, HEADLINE, RESUME_HREF, SITE_URL } from "@/lib/site";
 
 /*
  * Everything below mirrors the résumé PDF in /public (RESUME_HREF), word for word where it can be.
@@ -42,7 +42,7 @@ const jobs = [
   {
     role: "Sr. Lead UI UX Designer",
     company: "Onx Software Systems (Slate Technologies)",
-    period: "Apr 2021 – Mar 2023",
+    period: "Nov 2021 – Mar 2023",
     highlights: [
       "Led a team of four designers and front-end developers to design Slate.ai, a construction cloud SaaS for the US market.",
       "Owned user research, wireframes, mockups, prototypes and design implementation with engineering.",
@@ -77,8 +77,8 @@ const jobs = [
 ];
 
 const keyProjects: { name: string; desc: string; href: string }[] = [
-  { name: "Bloom Our Earth", desc: "Head of Design. AI web platform with its own trained model; led product strategy, UX and design system, built the React.js front end and shipped on Google Cloud Run, Neon Postgres and Cloudflare.", href: "/work/bloom-our-earth" },
-  { name: "OOHworks", desc: "Head of Design. OOH and DOOH listings marketplace; defined positioning, information architecture, brand identity and coded design system, built with AI agents; high-trust buyer and seller flows for a public marketplace.", href: "/work/ohworks" },
+  { name: "Bloom Our Earth", desc: "Head of Design. Live AI web platform: its assistant runs on Claude, and every figure comes from Bloom's own Carbon Engine. Led product strategy, UX and design system, built the React.js front end and shipped on Google Cloud Run, Neon Postgres and Cloudflare.", href: "/work/bloom-our-earth" },
+  { name: "OOHworks", desc: "Head of Design. OOH and DOOH listings marketplace, in design and not yet public; defined positioning, information architecture, brand identity and coded design system, built with AI agents; high-trust buyer and seller flows for a public marketplace.", href: "/work/ohworks" },
   { name: "Flexbuild.io", desc: "Low-code/no-code platform that helped designers and developers ship 80% faster from concept to delivery.", href: "/work/nocode-platform" },
   { name: "FlexEHR", desc: "Multi-specialty healthcare EHR SaaS; end-to-end research, UX, design system and delivery for high-stakes, privacy-sensitive patient data flows.", href: "/work/ehr-platform" },
   { name: "Lokul.club", desc: "Experimental SaaS marketplace and hyperlocal consumer commerce products across web and native mobile, owned end to end with AI coding tools.", href: "/research/lokul" },
@@ -124,16 +124,16 @@ export default function ResumePage() {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="page-top container-premium space-y-16 pb-20 md:pb-24"
+        className="resume-doc page-top container-premium space-y-16 pb-20 md:pb-24 print:space-y-5 print:pb-0"
       >
         {/* Hero Section */}
-        <motion.section variants={itemVariants} className="space-y-6">
+        <motion.section variants={itemVariants} className="space-y-6 print:space-y-2">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <h1 className="mb-2">
+              <h1 className="mb-2 print:mb-1 print:text-[26px]">
                 Vivekanand Choudhari
               </h1>
-              <p className="text-xl text-accent font-medium">
+              <p className="text-xl text-accent font-medium print:text-base">
                 {HEADLINE} · Senior Lead UX Designer
               </p>
             </div>
@@ -157,10 +157,10 @@ export default function ResumePage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-6 text-sm text-muted">
+          <div className="flex flex-wrap gap-6 text-sm text-muted print:gap-x-5 print:gap-y-0">
             <div className="flex items-center gap-2">
               <Mail size={16} className="text-accent" />
-              <a href="mailto:vivekanand.design@gmail.com" className="py-2.5 hover:text-foreground transition-colors">
+              <a href="mailto:vivekanand.design@gmail.com" className="py-2.5 hover:text-foreground transition-colors print:py-0">
                 vivekanand.design@gmail.com
               </a>
             </div>
@@ -172,35 +172,46 @@ export default function ResumePage() {
               <MapPin size={16} className="text-accent" />
               <span>Bengaluru, India</span>
             </div>
+            {[
+              { href: SITE_URL, label: SITE_URL.replace(/^https?:\/\//, "") },
+              { href: "https://www.linkedin.com/in/vivekanand-choudhari-817829118/", label: "LinkedIn" },
+              { href: "https://dribbble.com/VivekanandChoudhari", label: "Dribbble" },
+            ].map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-2.5 hover:text-foreground transition-colors print:py-0">
+                <ExternalLink size={16} className="text-accent" aria-hidden="true" />
+                {l.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
           </div>
 
-          <p className="text-lg text-muted leading-relaxed max-w-3xl">{SUMMARY}</p>
-          <p className="text-base text-muted leading-relaxed">{SUMMARY_2}</p>
+          <p className="text-lg text-muted leading-relaxed max-w-3xl print:max-w-none print:text-sm">{SUMMARY}</p>
+          <p className="text-base text-muted leading-relaxed print:max-w-none print:text-sm">{SUMMARY_2}</p>
         </motion.section>
 
         {/* Work Experience */}
-        <motion.section variants={itemVariants} className="space-y-8">
+        <motion.section variants={itemVariants} className="space-y-8 print:space-y-4">
           <div>
-            <h2 className="text-2xl mb-1">Professional Experience</h2>
-            <p className="text-sm text-muted">{EXPERIENCE} in UX, UI and product design</p>
+            <h2 className="text-2xl mb-1 print:text-lg">Professional Experience</h2>
+            <p className="text-sm text-muted print:hidden">{EXPERIENCE} in UX, UI and product design</p>
           </div>
 
           {jobs.map((job) => (
-            <div key={job.company} className="space-y-3 pb-8 border-b border-border last:border-b-0 last:pb-0">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-                <div>
-                  <h3 className="text-lg">{job.role}</h3>
-                  <p className="text-accent font-medium">{job.company}</p>
+            <div key={job.company} className="space-y-3 pb-8 border-b border-border last:border-b-0 last:pb-0 print:space-y-1 print:pb-3 print:break-inside-avoid">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 break-after-avoid">
+                <div className="print:flex print:flex-wrap print:items-baseline print:gap-x-2">
+                  <h3 className="text-lg print:text-base">{job.role}</h3>
+                  <p className="text-accent font-medium print:text-sm">{job.company}</p>
                 </div>
                 <div className="text-sm text-muted whitespace-nowrap">
                   <div>{job.period}</div>
-                  <div>Bengaluru</div>
+                  <div className="print:hidden">Bengaluru</div>
                 </div>
               </div>
-              <ul className="space-y-2">
+              <ul className="space-y-2 print:space-y-0.5">
                 {job.highlights.map((highlight) => (
                   <li key={highlight} className="text-sm text-muted flex gap-3">
-                    <span className="text-accent mt-1.5 flex-shrink-0">▪</span>
+                    <span className="text-accent mt-1.5 flex-shrink-0 print:mt-0">▪</span>
                     <span>{highlight}</span>
                   </li>
                 ))}
@@ -210,51 +221,51 @@ export default function ResumePage() {
         </motion.section>
 
         {/* Key Projects */}
-        <motion.section variants={itemVariants} className="space-y-6">
-          <h2 className="text-2xl">Key Projects</h2>
-          <div className="grid gap-4">
+        <motion.section variants={itemVariants} className="space-y-6 print:space-y-2">
+          <h2 className="text-2xl print:text-lg">Key Projects</h2>
+          <div className="grid gap-4 print:gap-1">
             {keyProjects.map((p) => (
               <Link
                 key={p.name}
                 href={p.href}
-                className="group p-6 rounded-xl border border-border hover:border-accent/50 bg-surface hover:bg-surface-hover transition-all"
+                className="group p-6 rounded-xl border border-border hover:border-accent/50 bg-surface hover:bg-surface-hover transition-all print:transition-none print:block print:p-0 print:border-0 print:bg-transparent print:text-sm print:leading-[1.45]"
               >
-                <div className="flex items-start justify-between mb-2">
-                  <h3 className="text-lg group-hover:text-accent transition-colors flex-1">{p.name}</h3>
-                  <ExternalLink size={16} className="text-muted group-hover:text-accent transition-colors flex-shrink-0 ml-3 mt-1" />
+                <div className="flex items-start justify-between mb-2 print:mb-0 print:inline">
+                  <h3 className="text-lg group-hover:text-accent transition-colors flex-1 print:inline print:text-sm print:font-medium print:text-foreground print:after:content-[':_']">{p.name}</h3>
+                  <ExternalLink size={16} className="text-muted group-hover:text-accent transition-colors flex-shrink-0 ml-3 mt-1 print:hidden" aria-hidden="true" />
                 </div>
-                <p className="text-sm text-muted">{p.desc}</p>
+                <p className="text-sm text-muted print:inline">{p.desc}</p>
               </Link>
             ))}
           </div>
         </motion.section>
 
         {/* Skills */}
-        <motion.section variants={itemVariants} className="space-y-6">
-          <h2 className="text-2xl">Core Skills</h2>
-          <dl className="grid gap-5">
+        <motion.section variants={itemVariants} className="space-y-6 print:space-y-2">
+          <h2 className="text-2xl print:text-lg">Core Skills</h2>
+          <dl className="grid gap-5 print:gap-1.5">
             {skills.map((section) => (
-              <div key={section.category}>
-                <dt className="mb-1 text-accent">{section.category}</dt>
-                <dd className="text-sm text-muted leading-relaxed">{section.items}</dd>
+              <div key={section.category} className="print:block print:text-sm print:leading-[1.45]">
+                <dt className="mb-1 text-accent print:mb-0 print:inline print:text-sm print:font-medium print:after:content-[':_']">{section.category}</dt>
+                <dd className="text-sm text-muted leading-relaxed print:inline">{section.items}</dd>
               </div>
             ))}
           </dl>
         </motion.section>
 
         {/* Tools and certification */}
-        <motion.section variants={itemVariants} className="space-y-6 pb-16">
-          <h2 className="text-2xl">Tools</h2>
-          <dl className="grid gap-5">
+        <motion.section variants={itemVariants} className="space-y-6 pb-16 print:space-y-2 print:pb-0">
+          <h2 className="text-2xl print:text-lg">Tools</h2>
+          <dl className="grid gap-5 print:gap-1.5">
             {tools.map((section) => (
-              <div key={section.category}>
-                <dt className="mb-1 text-accent">{section.category}</dt>
-                <dd className="text-sm text-muted leading-relaxed">{section.items}</dd>
+              <div key={section.category} className="print:block print:text-sm print:leading-[1.45]">
+                <dt className="mb-1 text-accent print:mb-0 print:inline print:text-sm print:font-medium print:after:content-[':_']">{section.category}</dt>
+                <dd className="text-sm text-muted leading-relaxed print:inline">{section.items}</dd>
               </div>
             ))}
           </dl>
           <div>
-            <h2 className="text-2xl mb-2">Certifications</h2>
+            <h2 className="text-2xl mb-2 print:mb-1 print:mt-3 print:text-lg">Certifications</h2>
             <p className="text-sm text-muted">Human Factors International (HFI): Human Factors / Usability Certification</p>
           </div>
         </motion.section>
@@ -262,7 +273,7 @@ export default function ResumePage() {
         {/* CTA Section */}
         <motion.section
           variants={itemVariants}
-          className="flex flex-col sm:flex-row gap-4 py-8 border-t border-border"
+          className="flex flex-col sm:flex-row gap-4 py-8 border-t border-border print:hidden"
         >
           <div>
             <p className="text-sm text-muted mb-4">
@@ -289,6 +300,21 @@ export default function ResumePage() {
       </motion.div>
 
       {/* Print Styles */}
+      {/* Paper: a slightly smaller type scale so the résumé fits two A4 pages, like the original. */}
+      <style jsx global>{`
+        @media print {
+          html {
+            font-size: 13px;
+          }
+          /* Paper has its own measure: use the full A4 column, with tighter leading. */
+          .resume-doc p,
+          .resume-doc li,
+          .resume-doc dd {
+            max-width: none !important;
+            line-height: 1.45 !important;
+          }
+        }
+      `}</style>
       <style jsx>{`
         @media print {
           body {
@@ -298,10 +324,6 @@ export default function ResumePage() {
 
           button {
             display: none;
-          }
-
-          a {
-            color: #0066cc;
           }
 
           .print\\:hidden {

@@ -150,6 +150,7 @@ export const colours = [
   { name: "ink-muted", hex: "#56606F", role: "Captions and metadata" },
   { name: "navy-700", hex: "#1D3A66", role: "Links, focus ring" },
   { name: "survey", hex: "#E8561F", role: "The one accent: “here”" },
+  { name: "on-survey", hex: "#101C30", role: "Labels on the accent (ink, not white)" },
   { name: "survey-text", hex: "#A83A0C", role: "Small accent text" },
   { name: "verified", hex: "#1C7A4C", role: "Checked, available" },
   { name: "lit", hex: "#8A5D00", role: "Fresh, lit, due" },
@@ -160,6 +161,8 @@ export const contrastPairs = [
   { fg: "#101C30", bg: "#F6F5F2", label: "ink on paper" },
   { fg: "#56606F", bg: "#F6F5F2", label: "ink-muted on paper" },
   { fg: "#A83A0C", bg: "#F6F5F2", label: "survey-text on paper" },
+  // Button labels on the accent: white measured 3.6:1 (fails AA for 15px text), so labels use ink.
+  { fg: "#101C30", bg: "#E8561F", label: "on-survey (ink) on survey" },
   { fg: "#F6F5F2", bg: "#101C30", label: "on-navy on navy" },
   { fg: "#1C7A4C", bg: "#DCF2E6", label: "verified on verified-tint" },
   { fg: "#8A5D00", bg: "#FBECCB", label: "lit on lit-tint" },

@@ -48,13 +48,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **Résumé alignment (Dec 2026)**: site matches the December résumé: headline, 10 years, 9+ designers; NoCode → Flexbuild.io and EHR → FlexEHR (key projects); NoCode and design-systems studies keep only résumé figures (design-systems study rewritten around the Moving Walls 7-product system); unattributed testimonials and unsourced About leadership figures removed; `/resume` mirrors the PDF; old PM-titled PDF path redirects (`next.config.ts`); canonical domain fixed to vivekdesign.netlify.app. New case studies: Bloom Our Earth (live) and ohworks (not yet public; **ohworks.com is an unrelated company**). `/work` = "Start here" five, client work, then labelled concepts. MW-Inventory gained "When the agent gets it wrong".
 - **Dashboard shell (Dec 2026)**: left menu, sticky top bar, page, pinned footer, site-wide agent on the right (`src/components/shell/`, `src/components/agent/Agent.tsx`). Old `Navbar.tsx` deleted; the agent moved out of the home page.
 - **Fewer clicks, less text (Dec 2026)**: phone tab bar (Home, Work, Ask, Résumé, Contact); "Next case study" + ‹ n / N › in the top bar (reading order in `src/lib/work/start-here.ts`); email + copy in the footer; career timeline (`CareerTimeline`, data in `src/lib/career.ts`), résumé number tiles, flagship Problem → Approach → Result strip; `/work` cards: whole card clickable, no tags, two-line descriptions.
-- **Deploy fixes (Dec 2026)**: IBM Plex Sans on `/work/ohworks` loads from a stylesheet link (next/font/google fails for it on Netlify's build servers); layout makes room for Netlify's "Powered by Netlify" badge instead of hiding it.
+- **Deploy fixes (Dec 2026)**: IBM Plex Sans on `/work/ohworks` is self-hosted (`@fontsource/ibm-plex-sans` + `next/font/local`; next/font/google fails for it on Netlify's build servers); layout makes room for Netlify's "Powered by Netlify" badge instead of hiding it.
+- **Résumé corrections (1 Dec 2026)**: the PDF in `/public` is now generated from `/resume` (print styles fit it on 2 A4 pages): Slate starts Nov 2021, Bloom's assistant runs on Claude (no "own trained model"), OOHworks links to `/work/ohworks` and is "not yet public". ConstructivIQ and FlexEHR figures removed site-wide (old EHR story deleted; restore from git if the user confirms them). Contrast: ohworks labels on the orange accent are ink (#101C30), Ambient Memory direction A uses ink action text.
 
 ### In Progress
 - (none)
 
 ### Blocked
-- Self-hosting IBM Plex Sans needs the `@fontsource/ibm-plex-sans` package; its install was blocked by the permission system, so ask the user first.
+- (none)
 
 ## Key Decisions
 - **App shell**: column widths are CSS variables on `<html>` (`--sb-w`, `--ag-w`, `--gutter`, `--footer-h`, `--badge-w/h`), set by media queries plus `data-sb` / `data-ag`; rules in the APP SHELL section of `globals.css`. Side columns are sticky and the page scrolls normally (print, deep links and Lenis keep working). Fixed layers line up with the main column via those variables.
@@ -64,10 +65,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Hero and other wide layouts use container queries (`@container`), because the main column is narrower than the viewport.
 
 ## Next Steps (need the user)
-1. Résumé PDF: the "OOHworks (ohworks.com)" link points to an unrelated company; Quinnox (to Oct 2021) and Slate (from Apr 2021) overlap; "own trained model" for Bloom contradicts the live site (it runs on Claude).
-2. Confirm or drop figures not on the résumé: ConstructivIQ ($1.2M ARR, 15+ contracts, 12 → 7 weeks), FlexEHR (2+ hours a shift, 7 → 2 clicks, team of 3 + 1); EV Bike (2026–present) and Construction AI (2025–26) dates overlap Moving Walls.
+1. The user's own résumé source document still needs the same three fixes as the site PDF; confirm Slate's start month (Nov 2021 was taken from an older résumé).
+2. EV Bike (2026–present) and Construction AI (2025–26) dates overlap Moving Walls.
 3. Real (redacted) screens for the Flexbuild, ConstructivIQ and design-system cards; leadership-page notes; Japanese/RTL screens; named quotes.
-4. ohworks design system: white on #e8561f is 3.6:1 (fails AA for button text).
+4. ohworks template screenshots on `/work/ohworks` predate the ink-label fix and still show white labels on the orange.
 
 ## Critical Context
 - Dev server: `npx next dev -p 3001` (port 3000 is another project). If dev serves stale CSS or crashes in Turbopack's code-frame printer, stop it, delete `.next/dev`, restart.
