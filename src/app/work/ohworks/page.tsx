@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import { pageMeta } from "@/lib/seo";
 import { BackLink, CaseCta, CaseIndex, CaseKicker, FactList, NumberedGrid, Section, Shot, caseLabel } from "@/components/case/CaseParts";
 import { ContrastPairs, Swatches } from "@/components/case/TokenSwatches";
@@ -10,7 +10,11 @@ import {
 
 // The system's own faces, so the specimens below are set in them.
 const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["700"], display: "swap" });
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "600"], display: "swap" });
+// IBM Plex Sans is loaded by the visitor's browser (the <link> below), not by next/font: Google now serves it as a
+// width-axis variable font, and next/font/google under Turbopack fails to resolve its files on Netlify's build
+// servers ("next/font/google queries have exactly one entry"), which failed the whole deploy. Only these two specimens use it.
+const PLEX_SANS_CSS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap";
+const sans = { fontFamily: '"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif' };
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = pageMeta({
@@ -54,6 +58,8 @@ const templateNote = "Design-system template, rendered with the system's example
 export default function OhworksCase() {
   return (
     <article className="pt-28 md:pt-36">
+      {/* React hoists this stylesheet into <head>. */}
+      <link rel="stylesheet" href={PLEX_SANS_CSS} precedence="default" />
       <header className="container-premium">
         <BackLink />
         <CaseKicker domain="Head of Design · ohworks" status="Not yet public" />
@@ -209,7 +215,7 @@ export default function OhworksCase() {
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 [&>*]:min-w-0">
             <div className="grid gap-4 rounded-2xl bg-[#f6f5f2] p-8 ring-1 ring-border ring-inset">
               <Mark />
-              <p className={`${sans.className} text-[15px] text-[#56606f]`}>Every billboard, findable.</p>
+              <p style={sans} className="text-[15px] text-[#56606f]">Every billboard, findable.</p>
             </div>
             <p className="max-w-[56ch] text-compact leading-relaxed text-muted">
               The mark is a map pin whose head is a billboard face, with the survey dot at its centre: a sign at a place. On a physical hoarding it sits above the
@@ -241,7 +247,7 @@ export default function OhworksCase() {
                 <span className="text-compact text-muted">Titles only. It has character, so it appears a few times a page, not everywhere.</span>
               </li>
               <li className="grid content-start gap-2 border-t border-border pt-4">
-                <span className={`${sans.className} text-lg leading-snug`}>Owners list free, set their own price and keep their client.</span>
+                <span style={sans} className="text-lg leading-snug">Owners list free, set their own price and keep their client.</span>
                 <span className="text-compact">IBM Plex Sans</span>
                 <span className="text-compact text-muted">All interface and body text. The same family has Devanagari and Arabic faces, so Hindi and Arabic editions look like one product.</span>
               </li>
