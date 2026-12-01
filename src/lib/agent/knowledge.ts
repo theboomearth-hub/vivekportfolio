@@ -5,7 +5,7 @@
 import { getAllPosts } from "@/lib/blog";
 import { faqs } from "@/lib/faq";
 import { credentials, flagship, processSteps, projectCards } from "@/lib/home";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, EXPERIENCE, HEADLINE } from "@/lib/site";
 import { gallerySets } from "@/lib/work/gallery";
 import { caseStudyIndex } from "@/lib/work/index";
 import { projectData } from "@/lib/work/project-data";
@@ -73,12 +73,12 @@ export function siteBrief() {
 
   cached = [
     "## Profile",
-    "Vivekanand Choudhari, Senior UI/UX & AI Product Designer, based in Bengaluru, India (IST).",
+    `Vivekanand Choudhari, ${HEADLINE}, based in Bengaluru, India (IST).`,
     ...credentials.map((c) => `- ${c.term}: ${c.detail}`),
-    "- Experience: 9+ years, B2B SaaS and AI, products used by over a million people",
+    `- Experience: ${EXPERIENCE} in UX, UI and product design for consumer, B2B SaaS and AI products used by over a million people. Leads and mentors 9+ designers at Moving Walls.`,
     "- Focus: design systems, AI and agentic products, complex data",
     "- Builds with: Figma, React, TypeScript, Next.js. He designed and coded this site.",
-    `- Contact: ${CONTACT_EMAIL}, or the contact page. Replies within 24 hours. Open to senior and lead design roles (full-time, Bengaluru or remote) and consulting.`,
+    `- Contact: ${CONTACT_EMAIL}, or the contact page. Replies within 24 hours. Open to Head of Design, design lead and senior product designer roles (full-time, Bengaluru or remote) and consulting.`,
     "",
     "## Questions people ask",
     ...faqs.map((f) => `- ${f.q} ${f.a}`),

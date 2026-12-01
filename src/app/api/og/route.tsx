@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { HEADLINE } from "@/lib/site";
 
 /**
  * Share-preview images (Open Graph and Twitter cards) for every page that sets
@@ -36,7 +37,7 @@ export async function GET(req: Request) {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#5E5E66" }}>
           <span style={{ color: "#0F0F10" }}>Vivekanand Choudhari</span>
-          <span>Senior UI/UX &amp; AI Product Designer · Bengaluru</span>
+          <span>{HEADLINE} · Bengaluru</span>
         </div>
       </div>
     ),

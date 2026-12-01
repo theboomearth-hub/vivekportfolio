@@ -8,12 +8,16 @@ import { SendButton, Spark, useAgent } from "./Agent";
 import s from "./home.module.css";
 
 /* ── Quiet entrance: opacity + 8px, once ─────────────────────────── */
+/**
+ * A gentle rise as a section scrolls in. Movement only, never a fade: content must be readable
+ * without scrolling, so print-to-PDF, full-page screenshots and no-JS visitors see every section.
+ */
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 8 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 10 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "0px 0px -6% 0px" }}
       transition={{ duration: 0.9, delay: delay / 1000, ease: [0.22, 0.61, 0.36, 1] }}
     >

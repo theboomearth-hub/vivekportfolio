@@ -10,12 +10,15 @@ import BackToTop from "@/components/BackToTop";
 import MotionProvider from "@/components/MotionProvider";
 import { SiteOnly } from "@/components/SiteChrome";
 import SketchDefs from "@/components/sketch/SketchDefs";
-import { SITE_URL } from "@/lib/site";
+import { EXPERIENCE, HEADLINE, SITE_URL } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { graph, ogImage, PERSON_ID, SITE_NAME, WEBSITE_ID } from "@/lib/seo";
 
 // Two families: Poppins for every page and case study (one typeface across the site and the Hosamane app), and
 // JetBrains Mono only where text must line up as code: tag names, code samples and small labels.
+const SITE_TITLE = `Vivekanand Choudhari · ${HEADLINE}`;
+const SITE_DESCRIPTION = `Head of Design and senior product designer in Bengaluru with ${EXPERIENCE} across consumer, B2B SaaS and AI products.`;
+
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -31,11 +34,10 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vivekanand Choudhari · Senior UI/UX & AI Product Designer",
+    default: SITE_TITLE,
     template: "%s · Vivekanand Choudhari",
   },
-  description:
-    "Senior UI/UX and AI product designer in Bengaluru with 9+ years in B2B SaaS, AdTech and AI. Case studies, agentic interfaces, design systems and live labs.",
+  description: `${SITE_DESCRIPTION} Case studies, live products, agentic interfaces and design systems.`,
   keywords: [
     // Name variations for search
     "Vivekanand Choudhari",
@@ -45,6 +47,9 @@ export const metadata: Metadata = {
     "Vivekanand Choudhari Bengaluru",
     "Vivekanand Choudhari India",
     // Job titles and roles
+    "Head of Design",
+    "Senior Product Designer",
+    "Senior Lead UX Designer",
     "Senior UI/UX Designer",
     "UX Design Lead",
     "Product Design Leader",
@@ -114,19 +119,19 @@ export const metadata: Metadata = {
   // Defaults only: every page sets its own full set through pageMeta() (src/lib/seo.ts), because Next merges
   // metadata shallowly and a page's openGraph replaces this one entirely.
   openGraph: {
-    title: "Vivekanand Choudhari · Senior UI/UX & AI Product Designer",
-    description: "Senior UI/UX and AI product designer in Bengaluru with 9+ years in B2B SaaS, AdTech and AI.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "/",
-    images: [{ url: ogImage("Senior UI/UX Designer & AI Product Designer"), width: 1200, height: 630, alt: "Vivekanand Choudhari, Senior UI/UX and AI Product Designer" }],
+    images: [{ url: ogImage(HEADLINE), width: 1200, height: 630, alt: `Vivekanand Choudhari, ${HEADLINE}` }],
     siteName: SITE_NAME,
     locale: "en_US",
     type: "profile",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vivekanand Choudhari · Senior UI/UX & AI Product Designer",
-    description: "Senior UI/UX and AI product designer in Bengaluru with 9+ years in B2B SaaS, AdTech and AI.",
-    images: [ogImage("Senior UI/UX Designer & AI Product Designer")],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [ogImage(HEADLINE)],
   },
   robots: {
     index: true,
@@ -150,14 +155,14 @@ export default function RootLayout({
     alternateName: ["Vivekanand", "Vivek Choudhari"],
     url: SITE_URL,
     image: `${SITE_URL}/api/og?title=Vivekanand%20Choudhari&category=Portfolio`,
-    jobTitle: "Senior UI/UX Designer & AI Product Designer",
+    jobTitle: HEADLINE,
     worksFor: {
       "@type": "Organization",
       name: "Moving Walls",
       sameAs: "https://www.movingwalls.com",
     },
     description:
-      "Design leader with 9+ years across AdTech, Construction Cloud, Healthcare, AIOps, IIoT, and Big Data. Specializes in AI-powered products, agentic interfaces, programmatic DOOH platforms, and design systems. Leads UX and design systems across a 7-product programmatic DOOH portfolio.",
+      `Design leader with ${EXPERIENCE} in UX, UI and product design for consumer, B2B SaaS and AI products, across AdTech, Construction Cloud, Healthcare, AIOps, IIoT and Big Data. Leads design strategy across a 7-product programmatic DOOH portfolio at Moving Walls and mentors 9+ designers. Designs and builds AI agents and agentic products end to end.`,
     email: "vivekanand.design@gmail.com",
     telephone: "+919071933517",
     address: {
@@ -222,7 +227,7 @@ export default function RootLayout({
         "Prototyping",
         "Design Thinking",
       ],
-      experienceRequirements: "9+ years",
+      experienceRequirements: EXPERIENCE,
     },
     sameAs: [
       "https://www.linkedin.com/in/vivekanand-choudhari-817829118/",
@@ -231,12 +236,6 @@ export default function RootLayout({
       "https://www.behance.net/vivekanand6f29C",
       SITE_URL,
     ],
-    alumniOf: [
-      {
-        "@type": "EducationalOrganization",
-        name: "Manipal Institute of Technology",
-      },
-    ],
   };
 
   const websiteJsonLd = {
@@ -244,7 +243,7 @@ export default function RootLayout({
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: SITE_NAME,
-    description: "Portfolio, case studies, research and interaction labs by Vivekanand Choudhari, a senior UI/UX and AI product designer.",
+    description: "Portfolio, case studies, live products and research by Vivekanand Choudhari, Head of Design and senior product designer.",
     inLanguage: "en",
     publisher: { "@id": PERSON_ID },
     author: { "@id": PERSON_ID },

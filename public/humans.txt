@@ -4,7 +4,7 @@
 # TEAM
 
     Designer & Developer: Vivekanand Choudhari
-    Site: https://uxvivek.netlify.app
+    Site: https://vivekdesign.netlify.app
     LinkedIn: https://www.linkedin.com/in/vivekanand-choudhari-817829118/
     Location: Bengaluru, India
 

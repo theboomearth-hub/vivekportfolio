@@ -18,7 +18,7 @@ export interface Metric {
 }
 
 export const credentials = [
-  { term: "Currently", detail: "Agentic AdTech at Moving Walls, across a 7-product DOOH portfolio" },
+  { term: "Currently", detail: "Leading UI, UX and product design across Moving Walls’ 7-product DOOH portfolio" },
   { term: "Previously", detail: "ConstructivIQ, Slate Technologies, Quinnox, Microland and Knowledge Lens" },
 ];
 
@@ -51,6 +51,31 @@ export const flagship = {
   ],
 };
 
+/**
+ * The two products where he is Head of Design, shown first in the hero and in Selected work.
+ * Only Bloom Our Earth is public; ohworks is labelled as not yet public (its screens are design-system templates).
+ */
+export const headOfDesign = [
+  {
+    slug: "bloom-our-earth",
+    name: "Bloom Our Earth",
+    status: "Live",
+    domain: "Head of Design · Live product",
+    title: "A live wellbeing and climate platform for employers, with proof behind every number",
+    url: "https://bloomourearth.com",
+    image: { src: "/work/bloom-our-earth/cover.jpg", width: 1600, height: 1000, alt: "Bloom Our Earth home page with a sample company dashboard and phone app." },
+  },
+  {
+    slug: "ohworks",
+    name: "ohworks",
+    status: "In design",
+    domain: "Head of Design · Not yet public",
+    title: "An open billboard marketplace where the media owner is always the seller",
+    url: null,
+    image: { src: "/work/ohworks/cover.jpg", width: 1600, height: 1000, alt: "ohworks listings page for Koramangala with listing cards and a map." },
+  },
+] as const;
+
 export interface ProjectCardData {
   id: CardId;
   slug: string;
@@ -59,26 +84,29 @@ export interface ProjectCardData {
   title: string;
   metrics: Metric[];
   sketch: Sketch;
+  /** A real product screen, shown instead of the stylised sketch when one can be published. */
+  screen?: { src: string; width: number; height: number; label: string };
 }
 
 export const projectCards: ProjectCardData[] = [
   {
     id: "nocode",
     slug: "nocode-platform",
-    domain: "Platform design · NoCode / LowCode",
+    domain: "Key project · Flexbuild.io",
     years: "2018–22",
-    title: "Cut engineering dependency 60% with a visual app builder",
-    metrics: [{ value: "3×", label: "faster go-to-market" }, { value: "32 → 71", label: "NPS", labelFirst: true }],
+    title: "A visual app builder that ships 80% faster",
+    metrics: [{ value: "80%", label: "faster, concept to delivery" }],
     sketch: "builder",
   },
   {
     id: "ehr",
     slug: "ehr-platform",
-    domain: "Healthcare · EHR",
+    domain: "Key project · FlexEHR",
     years: "2024–26",
     title: "Saved clinicians 2+ hours a shift in daycare surgery",
     metrics: [{ value: "7 → 2", label: "clicks to patient data" }, { value: "588", label: "procedures covered" }],
     sketch: "timeline",
+    screen: { src: "/work/gallery/flexehr/booking-slots.jpg", width: 1600, height: 1287, label: "Real screen · patient booking" },
   },
   {
     id: "civ",
@@ -92,26 +120,25 @@ export const projectCards: ProjectCardData[] = [
   {
     id: "ds",
     slug: "design-systems-scale",
-    domain: "Design systems · 6 product types",
-    years: "2023–25",
-    title: "One design-system spine for six products",
-    metrics: [{ value: "99%", label: "WCAG AA" }, { value: "−50%", label: "Handoff time", labelFirst: true }],
+    domain: "Design systems · Moving Walls",
+    years: "2025–",
+    title: "One shared design system across 7 DOOH products",
+    metrics: [{ value: "3 → 7", label: "Products", labelFirst: true }, { value: "+25%", label: "usability and satisfaction" }],
     sketch: "tokens",
   },
 ];
 
 export const DEFAULT_ORDER: CardId[] = ["nocode", "ehr", "civ", "ds"];
 
+/** Employer work first, then self-initiated concepts (labelled as concepts on their pages). */
 export const alsoProjects = [
-  { slug: "ambient-memory", label: "Ambient Memory" },
-  { slug: "hosamane", label: "Hosamane" },
-  { slug: "healthai", label: "HealthAI" },
-  { slug: "mw-activate", label: "Agentic DSP" },
-  { slug: "iiot-smart-factory", label: "IIoT Smart Factory" },
-  { slug: "ott-platform", label: "OTT Streaming" },
-  { slug: "bigdata-analytics", label: "Big Data Analytics" },
-  { slug: "ev-bike-platform", label: "EV Bike OEM" },
+  { slug: "mw-activate", label: "MW Activate DSP" },
   { slug: "mw-posterops", label: "MW PosterOps" },
+  { slug: "iiot-smart-factory", label: "IIoT Smart Factory" },
+  { slug: "bigdata-analytics", label: "Big Data Analytics" },
+  { slug: "ambient-memory", label: "Ambient Memory (concept)" },
+  { slug: "hosamane", label: "Hosamane (concept)" },
+  { slug: "healthai", label: "HealthAI (concept)" },
 ];
 
 export const processSteps = [
@@ -124,16 +151,6 @@ export const processSteps = [
 /** Labels must match the facts list rendered on the homepage (used for highlighting). */
 export type FactLabel = "Experience" | "Currently" | "Focus" | "Builds with" | "Research" | "Based in";
 
-/**
- * Footer quotes moved here. Names and companies aren’t on the site yet, so the
- * attribution is role-only until they’re added (with each person’s permission).
- */
-export const quotes = [
-  { quote: "Brings engineering discipline to design work.", role: "CTO" },
-  { quote: "Rare blend of design craft and systems thinking.", role: "Product Manager" },
-  { quote: "Transforms chaos into clarity with design rigor.", role: "Design Leader" },
-];
-
 /** What the agent changes on the page when a visitor says who they are. */
 export const roles: Record<
   RoleKey,
@@ -145,7 +162,7 @@ export const roles: Record<
     order: ["ehr", "civ", "ds", "nocode"],
     facts: ["Experience", "Currently", "Based in"],
     cta: "Share a role",
-    note: "Open to Senior and Lead design roles, full-time, in Bengaluru or remote. Replies within 24 hours.",
+    note: "Open to Head of Design, Design Lead and Senior Product Designer roles, full-time, in Bengaluru or remote. Replies within 24 hours.",
     changes: [
       "Added a hiring snapshot under the intro",
       "Highlighted experience, current role and location",
@@ -159,7 +176,7 @@ export const roles: Record<
     order: ["ds", "civ", "nocode", "ehr"],
     facts: ["Focus", "Builds with"],
     cta: "Discuss the role",
-    note: "Designs the system, writes the production React and measures the outcome. Has led teams of up to four designers.",
+    note: "Designs the system, writes the production React and measures the outcome. Leads and mentors 9+ designers at Moving Walls.",
     changes: [
       "Added a note on how he works with engineering",
       "Moved the design-systems work to the top",
@@ -173,9 +190,9 @@ export const roles: Record<
     order: ["civ", "nocode", "ehr", "ds"],
     facts: ["Builds with", "Currently"],
     cta: "Discuss a project",
-    note: "Takes products from first research to shipped code. ConstructivIQ went from zero to $1.2M ARR on his designs.",
+    note: "Takes products from first research to shipped code: Head of Design on Bloom Our Earth, live today, where he also built the React front end.",
     changes: [
-      "Added a note on zero-to-revenue work",
+      "Added a note on research-to-shipped-code work",
       "Moved the zero-to-$1.2M ARR build to the top",
       "Highlighted tools and current role",
       "Changed the contact button to “Discuss a project”",

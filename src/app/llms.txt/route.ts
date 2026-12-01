@@ -1,7 +1,7 @@
 import { getAllPosts } from "@/lib/blog";
 import { projectData } from "@/lib/work/project-data";
 import { gallerySets } from "@/lib/work/gallery";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, EXPERIENCE, HEADLINE, SITE_URL } from "@/lib/site";
 import { faqs } from "@/lib/faq";
 
 // Built once at build time from the same data the site renders, so it never drifts.
@@ -26,12 +26,14 @@ export function GET() {
 
   const body = `# Vivekanand Choudhari
 
-> Senior UI/UX & AI Product Designer in Bengaluru, India. 9+ years designing B2B SaaS and AI platforms used by over a million people. Currently designing agentic AdTech at Moving Walls across a 7-product programmatic DOOH portfolio. Previously ConstructivIQ, Slate Technologies, Quinnox, Microland and Knowledge Lens.
+> ${HEADLINE}, Bengaluru, India. ${EXPERIENCE} designing consumer, B2B SaaS and AI products used by over a million people. Currently leads design across a 7-product programmatic DOOH portfolio at Moving Walls and mentors 9+ designers. Previously ConstructivIQ, Slate Technologies, Quinnox, Microland and Knowledge Lens.
 
 Open to full-time roles and consulting. Contact: ${CONTACT_EMAIL} (replies within 24 hours).
 
 ## Case studies
 
+- [Bloom Our Earth: proof behind every number](${SITE_URL}/work/bloom-our-earth): Head of Design, live product (https://bloomourearth.com). A wellbeing, community and climate platform for employers, launching in Malaysia: product strategy, UX, the design system and the React front end, shipped on Google Cloud Run, Neon Postgres and Cloudflare.
+- [ohworks: every billboard, findable](${SITE_URL}/work/ohworks): Head of Design, not yet public. An open listings marketplace for out-of-home advertising where the media owner is always the seller: positioning, information architecture, brand identity and a coded design system. Screens are design-system templates with example data.
 - [MW-Inventory: an agent from search to debrief](${SITE_URL}/work/agentic-inventory): Agentic AI, designed and built solo (live prototype). A DOOH planning agent with 18 typed tools across discover, plan, propose, book, monitor and learn; every answer renders as an interactive view, and booking stays an explicit step the planner takes.
 - [Hosamane: an agent that does a good broker's legwork](${SITE_URL}/work/hosamane): Agentic AI for Bengaluru home search (rent and buy), designed and built end to end (design concept with a working prototype). Desk research with 300 coded App Store reviews and sourced market facts; 19 typed tools with server-checked approvals and a never list; prototype captured at four screen sizes; 30 of 30 agent tests and 34 of 34 accessible states.
 - [Try Hosamane](${SITE_URL}/hosamane): The working agent itself, running on this site. Describe a move in Bengaluru and it searches 60 fictional listings, checks them, works out the real cost and asks before contacting anyone.

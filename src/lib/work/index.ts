@@ -3,6 +3,8 @@
  * result alongside " · Vivekanand Choudhari", a description, and the topics it covers. The order matches /work.
  */
 import { projectData } from "@/lib/work/project-data";
+import { entry as bloomOurEarth } from "@/lib/work/bloom-our-earth";
+import { entry as ohworks } from "@/lib/work/ohworks";
 
 export type CaseStudyEntry = { slug: string; title: string; seoTitle: string; description: string; about: string[]; image?: string };
 
@@ -16,6 +18,8 @@ const SHORT: Record<string, string> = {
 };
 
 const custom: CaseStudyEntry[] = [
+  bloomOurEarth,
+  ohworks,
   {
     slug: "ambient-memory",
     title: "Ambient Memory: from cluttered to calm",

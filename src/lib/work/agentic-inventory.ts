@@ -164,6 +164,36 @@ export const phone = [
   img("mobile-pacing.jpg", 900, 1948, "Phone: live pacing."),
 ];
 
+/**
+ * How the agent behaves when it could be wrong: guardrails in the design, then what testing the full journey found.
+ * Each failure restates an item from `nextSteps` as what happens today; nothing here goes beyond that list and the page.
+ */
+export const guardrails = [
+  {
+    title: "It can’t spend money on its own",
+    body: "Booking is a separate step the planner asks for. The confirmation lists the order ID, flight dates, cost and every reserved screen before anything is final.",
+  },
+  {
+    title: "Numbers come from tools, not prose",
+    body: "The tool’s result arrives and renders before the explanation is written, so the figures on screen are the inventory’s, not the model’s paraphrase.",
+  },
+  {
+    title: "“This plan” means the plan on screen",
+    body: "Every request carries the last plan’s screens, saved plans and pinned queries, so a follow-up can’t quietly act on a different plan.",
+  },
+  {
+    title: "Problems surface with a fix",
+    body: "Anomalies arrive ranked by severity, each naming the affected screen and a suggested action, instead of a wall of alerts.",
+  },
+];
+
+export const failureModes = [
+  { found: "Routing matches keywords, so an ambiguous request can reach the wrong tool.", fix: "Model-based intent routing that asks a clarifying question when a request is ambiguous." },
+  { found: "When a data feed is down, a view can show zeros, which reads like a real result.", fix: "A graceful state that says what is unavailable instead of showing zeros." },
+  { found: "Amounts like “₹2 lakh” or “50k” aren’t read as the budget the planner meant.", fix: "Parse natural-language amounts into the budget the planner meant." },
+  { found: "Answers, cards and exports don’t always share one currency and number format.", fix: "One currency and number format everywhere, per market." },
+];
+
 export const nextSteps = [
   "One currency everywhere: answers, cards and exports should share the market’s currency and number format.",
   "Natural-language amounts: “₹2 lakh” or “50k” should become the budget the planner meant.",

@@ -1,6 +1,6 @@
 import { getAllPosts } from "@/lib/blog";
 import { faqs } from "@/lib/faq";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, EXPERIENCE, HEADLINE, SITE_URL } from "@/lib/site";
 import { caseStudyIndex } from "@/lib/work/index";
 import { projectData } from "@/lib/work/project-data";
 
@@ -32,7 +32,7 @@ export function GET() {
 
   const body = `# Vivekanand Choudhari: full text
 
-> Senior UI/UX & AI Product Designer in Bengaluru, India. 9+ years designing B2B SaaS and AI platforms. Contact: ${CONTACT_EMAIL}. Short map: ${SITE_URL}/llms.txt
+> ${HEADLINE}, Bengaluru, India. ${EXPERIENCE} designing consumer, B2B SaaS and AI products. Contact: ${CONTACT_EMAIL}. Short map: ${SITE_URL}/llms.txt
 
 # Questions people ask
 

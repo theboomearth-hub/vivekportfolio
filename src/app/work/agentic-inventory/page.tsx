@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { caseStudy } from "@/lib/work/index";
 import Image from "next/image";
-import { Arrow, BackLink, BulletList, CaseCta, CaseKicker, FactList, NumberedGrid, Section, Shot } from "@/components/case/CaseParts";
+import { Arrow, BackLink, CaseCta, CaseKicker, FactList, NumberedGrid, Section, Shot } from "@/components/case/CaseParts";
 import Doodle from "@/components/sketch/Doodle";
 import DrawOnView from "@/components/sketch/DrawOnView";
 import { SketchArrow } from "@/components/sketch/glyphs";
 import { Pipeline } from "@/components/sketch/structures";
-import { facts, hero, journey, LIVE_URL, nextSteps, phone, principles, stages, toolCount } from "@/lib/work/agentic-inventory";
+import { facts, failureModes, guardrails, hero, journey, LIVE_URL, phone, principles, stages, toolCount } from "@/lib/work/agentic-inventory";
 
 const entry = caseStudy("agentic-inventory")!;
 export const metadata: Metadata = pageMeta({
@@ -49,6 +49,9 @@ export default function AgenticInventoryCase() {
             Try the live prototype
             <Arrow />
             <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href="#failure" className="py-2.5 text-compact font-medium underline decoration-border-strong underline-offset-4 hover:text-accent">
+            How it handles being wrong
           </a>
           <p className="text-sm text-muted">Screens on this page use sample inventory.</p>
         </div>
@@ -155,6 +158,45 @@ export default function AgenticInventoryCase() {
         <NumberedGrid items={principles} />
       </Section>
 
+      {/* ── FAILURE ──────────────────────────────────── */}
+      <Section
+        id="failure"
+        eyebrow="When the agent gets it wrong"
+        title="Designed for the answer that’s wrong, not just the one that’s right."
+        intro="An agent that books media spends real money, so the design assumes it will sometimes misread a request or a feed. Four guardrails are built in; testing the full journey found four failures that are still open, each with the fix I’d ship next."
+      >
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h3 className="text-lg">Built-in guardrails</h3>
+            <ul className="mt-5 grid gap-4">
+              {guardrails.map((g) => (
+                <li key={g.title} className="rounded-xl bg-surface p-5 ring-1 ring-border ring-inset">
+                  <p className="font-medium">{g.title}</p>
+                  <p className="mt-1.5 text-compact leading-relaxed text-muted">{g.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg">What testing found, and the fix</h3>
+            <ol className="mt-5 grid gap-4">
+              {failureModes.map((f, i) => (
+                <li key={f.found} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 rounded-xl p-5 ring-1 ring-border ring-inset">
+                  <span className="font-mono text-xs text-accent">0{i + 1}</span>
+                  <div>
+                    <p className="leading-relaxed">{f.found}</p>
+                    <p className="mt-2 text-compact leading-relaxed text-muted">
+                      <span className="font-medium text-foreground">Fix: </span>
+                      {f.fix}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </Section>
+
       {/* ── HOW IT WORKS ─────────────────────────────── */}
       <Section
         id="architecture"
@@ -240,11 +282,6 @@ d:{"finishReason":"stop"}`}
             </li>
           ))}
         </ul>
-      </Section>
-
-      {/* ── NEXT ─────────────────────────────────────── */}
-      <Section id="next" eyebrow="What I’d do next" title="What testing the full journey taught me.">
-        <BulletList items={nextSteps} />
       </Section>
 
       <CaseCta title="Want an agent like this for your product?" />

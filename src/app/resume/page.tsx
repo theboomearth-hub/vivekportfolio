@@ -3,6 +3,103 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Download, ExternalLink, Mail, Phone, MapPin } from "lucide-react";
+import { EXPERIENCE, HEADLINE, RESUME_HREF } from "@/lib/site";
+
+/*
+ * Everything below mirrors the résumé PDF in /public (RESUME_HREF), word for word where it can be.
+ * Recruiters read the two side by side: change the PDF and this page together, and add no figure
+ * that isn't in the PDF.
+ */
+const SUMMARY = `Design leader with ${EXPERIENCE} in UX, UI and product design for consumer, B2B SaaS and AI products across web and native mobile apps, used by over a million users. At Moving Walls, I lead design strategy across a 7-product programmatic DOOH AdTech portfolio, mentor 9+ designers, scaled the portfolio from 3 to 7 products and lifted usability and customer satisfaction by 25%.`;
+const SUMMARY_2 =
+  "Domain depth across high-trust categories (finance, identity, real estate, marketplaces), AdTech, Construction Cloud, Healthcare (EHR), AIOps, IIoT, Big Data and No-Code/Low-Code. I design and build AI agents and agentic AI products end to end, from user research to shipped React.js front ends, design and ship bidirectional (LTR/RTL) interfaces for multilingual users, and contribute to shared, coded design systems (Tailwind CSS, Storybook).";
+
+const jobs = [
+  {
+    role: "Senior Lead UX Designer, Product Designer",
+    company: "Moving Walls",
+    period: "Mar 2025 – Present",
+    highlights: [
+      "Head UI, UX and product design across a 7-product DOOH AdTech portfolio, owning design strategy, end-to-end UX and the shared design system that keeps all 7 products consistent.",
+      "Scaled the portfolio from 3 to 7 shipped products; lead and mentor 9+ designers, lifting usability and customer satisfaction by 25%.",
+      "MW Activate (programmatic DSP): led UX across 8 workflow areas in 4 waves; built 13 personas, journey maps and 6 core workflow architectures against OpenRTB 2.6, IAB taxonomies and SSP integrations (Broadsign Reach, VIOOH, Place Exchange, LMX).",
+      "Designed MW Planner, MW Measure, MW Cinema and MW PosterOps: map-based campaign planning, real-time audience analytics, cinema inventory onboarding, and closed-loop OOH execution with no-login Magic Link portals.",
+      "Designed bilingual English and Japanese experiences for the Japan market, adapting layouts, typography, date and number formats and content length for Japanese users.",
+      "Authored the platform-wide Hybrid UI and Agentic UI design strategy and roadmap through 2027 for product leadership, engineering and clients.",
+      "Run an AI-augmented design practice with Claude, Claude Code, Figma Make, UX Pilot and Cursor.",
+    ],
+  },
+  {
+    role: "Lead UI UX Designer",
+    company: "ConstructivIQ",
+    period: "May 2023 – Nov 2024",
+    highlights: [
+      "Designed a Construction Cloud SaaS platform (Submittals and Materials) from the ground up and established its scalable design system.",
+      "Partnered with front-end engineers on a library-based architecture for a lightweight, efficient application.",
+      "Developed AI-based concepts to streamline workflows; worked with customers during onboarding alongside Sales and Marketing.",
+    ],
+  },
+  {
+    role: "Sr. Lead UI UX Designer",
+    company: "Onx Software Systems (Slate Technologies)",
+    period: "Apr 2021 – Mar 2023",
+    highlights: [
+      "Led a team of four designers and front-end developers to design Slate.ai, a construction cloud SaaS for the US market.",
+      "Owned user research, wireframes, mockups, prototypes and design implementation with engineering.",
+    ],
+  },
+  {
+    role: "Team Lead, Global UI UX",
+    company: "Quinnox",
+    period: "Mar 2020 – Oct 2021",
+    highlights: [
+      "Led design and research for an AIOps automation SaaS platform for DevOps teams.",
+      "Ran sprint planning, managed the design team and coordinated global teams in an Agile setup.",
+    ],
+  },
+  {
+    role: "Senior UI UX Designer",
+    company: "Microland",
+    period: "Sep 2018 – Jan 2020",
+    highlights: [
+      "Designed IIoT Smart Factory and Industry 4.0 applications: real-time monitoring dashboards, device management, alerts and analytics.",
+    ],
+  },
+  {
+    role: "Sr. UI UX Designer, Big Data and IoT",
+    company: "Knowledge Lens",
+    period: "Jun 2016 – Nov 2017",
+    highlights: [
+      "Designed Big Data and IoT monitoring and analytics interfaces, turning high-volume sensor data into clear visualizations.",
+      "Designed and shipped bidirectional (LTR/RTL) versions of these products, mirroring layouts, navigation, forms and data tables and handling bidi text so RTL-language users had the same experience as English users.",
+    ],
+  },
+];
+
+const keyProjects: { name: string; desc: string; href: string }[] = [
+  { name: "Bloom Our Earth", desc: "Head of Design. AI web platform with its own trained model; led product strategy, UX and design system, built the React.js front end and shipped on Google Cloud Run, Neon Postgres and Cloudflare.", href: "/work/bloom-our-earth" },
+  { name: "OOHworks", desc: "Head of Design. OOH and DOOH listings marketplace; defined positioning, information architecture, brand identity and coded design system, built with AI agents; high-trust buyer and seller flows for a public marketplace.", href: "/work/ohworks" },
+  { name: "Flexbuild.io", desc: "Low-code/no-code platform that helped designers and developers ship 80% faster from concept to delivery.", href: "/work/nocode-platform" },
+  { name: "FlexEHR", desc: "Multi-specialty healthcare EHR SaaS; end-to-end research, UX, design system and delivery for high-stakes, privacy-sensitive patient data flows.", href: "/work/ehr-platform" },
+  { name: "Lokul.club", desc: "Experimental SaaS marketplace and hyperlocal consumer commerce products across web and native mobile, owned end to end with AI coding tools.", href: "/research/lokul" },
+];
+
+const skills = [
+  { category: "Design Leadership", items: "Head of Design, team building and mentoring, design critiques, design vision and strategy, roadmaps, DesignOps, design process setup, hiring and career growth, stakeholder management, presenting and defending design decisions, cross-functional collaboration" },
+  { category: "UX Research", items: "User research, user interviews, surveys, contextual inquiry, competitive analysis, stakeholder workshops, personas, empathy maps, journey maps, card sorting, tree testing, A/B testing, heuristic evaluation, usability testing, UX audits" },
+  { category: "UX Design & Architecture", items: "Information architecture, user workflows and task flows, user flows, sitemaps, interaction design, wireframing, low- and high-fidelity prototyping, design thinking, service blueprints, UX writing and microcopy, end-to-end product flows for web and mobile" },
+  { category: "Usability & Accessibility", items: "Usability standards, accessibility (WCAG 2.1 / 2.2), inclusive design, internationalization (i18n) and multilingual UX, error-state and edge-case design, HFI human-factors principles" },
+  { category: "UI Design", items: "Visual design, shared multi-product design systems and component libraries, design tokens, typography and colour systems, native iOS and Android app UI alongside responsive web, bidirectional LTR/RTL layouts, dashboards and data visualization, micro-interactions and motion, brand identity, white-label theming" },
+  { category: "UI Development", items: "HTML5, CSS3, SCSS, Tailwind CSS, JavaScript, React.js, Vue.js, Storybook, responsive and mobile-first front end, design-to-code handoff, coded design systems (Tailwind tokens, Storybook), Git and GitHub, deployment (Google Cloud Run, Cloudflare)" },
+  { category: "AI Product Design", items: "AI agents, agentic AI and Hybrid UI patterns, generative AI experiences, conversational UI, prompt engineering, AI-augmented design workflows" },
+  { category: "Product & Domain", items: "Product strategy, Agile and Scrum, consumer (B2C) and B2B SaaS, high-trust products (finance, identity, real estate, marketplaces), AdTech and programmatic DOOH, Construction Cloud, Healthcare EHR, AIOps, IIoT and Big Data" },
+];
+
+const tools = [
+  { category: "Design", items: "Figma (Auto Layout, Variables, shared libraries), Figma Make, Figma AI agents, Sketch, Adobe XD, Adobe Creative Suite, Miro" },
+  { category: "AI & Build", items: "Claude, Claude Code, Claude Design, Cursor, GitHub Copilot, ChatGPT, UX Pilot, Replit" },
+  { category: "Delivery", items: "Storybook, Figma Dev Mode, JIRA, Apple HIG and Material Design guidelines" },
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -37,7 +134,7 @@ export default function ResumePage() {
           </Link>
           <div className="flex items-center gap-3">
             <a
-              href="/VivekanandChoudhari(UIUX-PM).pdf"
+              href={RESUME_HREF}
               download="Vivekanand-Choudhari-Resume.pdf"
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white transition-colors text-sm font-medium"
             >
@@ -69,7 +166,7 @@ export default function ResumePage() {
               Vivekanand Choudhari
             </h1>
             <p className="text-xl text-accent font-medium">
-              Senior UI/UX Designer — AI & Agentic Products · AI Product Designer
+              {HEADLINE} · Senior Lead UX Designer
             </p>
           </div>
 
@@ -82,7 +179,7 @@ export default function ResumePage() {
             </div>
             <div className="flex items-center gap-2">
               <Phone size={16} className="text-accent" />
-              <span>(+91) 9071933517</span>
+              <span>+91 90719 33517</span>
             </div>
             <div className="flex items-center gap-2">
               <MapPin size={16} className="text-accent" />
@@ -90,126 +187,19 @@ export default function ResumePage() {
             </div>
           </div>
 
-          <p className="text-lg text-muted leading-relaxed max-w-3xl">
-            Design leader with 9+ years building B2B SaaS and AI platforms used by over 1M users across AdTech, Construction Cloud, Healthcare, AIOps, IIoT, and Big Data. I operate at the intersection of design and engineering — turning deep user research, personas, and journey maps into the design systems and screens that ship.
-          </p>
-
-          <p className="text-base text-muted leading-relaxed">
-            Currently lead design strategy across a 7-product DOOH (Digital Out-of-Home) portfolio, mentoring 9+ designers. Strategic focus: designing agentic and hybrid-UI product experiences; building design systems that scale across product lines; partnering with engineering and leadership to ship end-to-end.
-          </p>
-        </motion.section>
-
-        {/* Featured Case Studies */}
-        <motion.section variants={itemVariants} className="space-y-6">
-          <div>
-            <h2 className="text-2xl mb-1">Featured Case Studies</h2>
-            <p className="text-sm text-muted">Strategic projects showcasing problem-solving, design decisions, and business impact</p>
-          </div>
-
-          <div className="grid gap-4">
-            {[
-              {
-                title: "Design Systems at Scale: One Spine, Six Products",
-                desc: "Architected a multi-domain design system (6 domains × 6 palettes) with semantic tokens and WCAG AAA accessibility. Enabled 3 teams to scale 7 products without design fracture; reduced design reviews by 40%, accessibility violations to 1%.",
-                href: "/work/design-systems-scale",
-                metrics: ["6 domains", "6 palettes", "40% faster reviews", "WCAG AAA"],
-              },
-              {
-                title: "MW Activate: Programmatic DSP Designed to 120+ Adoption",
-                desc: "Led end-to-end product design (personas, workflows, OpenRTB/IAB alignment) and designed against programmatic standards. Design decisions drove 45% inventory expansion and 92% activation rate.",
-                href: "/work/mw-activate",
-                metrics: ["120+ advertisers", "92% activation", "45% expansion", "18 integration partners"],
-              },
-              {
-                title: "MW PosterOps: Magic Link Design & Closed-Loop Execution",
-                desc: "Designed no-login Magic Link vendor experience for static OOH execution. Reduced onboarding from 5 days to 2 hours, improved field compliance to 85%, lifted client NPS from 42 to 71.",
-                href: "/work/mw-posterops",
-                metrics: ["5d → 2h onboarding", "85% compliance", "NPS 42 → 71", "12,000+ installations"],
-              },
-              {
-                title: "ConstructivIQ: Building Cloud Platform from Ground Up",
-                desc: "Designed ground-up Construction Cloud platform with design system (80+ components) and AI-powered Submittals workflow. Generated $1.2M ARR, onboarded 15+ enterprises, reduced implementation time by 45%.",
-                href: "/work/constructiviq-construction-cloud",
-                metrics: ["$1.2M ARR", "15+ customers", "45% faster impl.", "82% mobile adoption"],
-              },
-            ].map((study, idx) => (
-              <Link
-                key={idx}
-                href={study.href}
-                className="group p-6 rounded-xl border border-border hover:border-accent/50 bg-surface hover:bg-surface-hover transition-all"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-lg group-hover:text-accent transition-colors flex-1">{study.title}</h3>
-                  <ExternalLink size={16} className="text-muted group-hover:text-accent transition-colors flex-shrink-0 ml-3 mt-1" />
-                </div>
-                <p className="text-sm text-muted mb-4">{study.desc}</p>
-                <div className="flex flex-wrap gap-2">
-                  {study.metrics.map((metric, i) => (
-                    <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-accent/10 text-accent">
-                      {metric}
-                    </span>
-                  ))}
-                </div>
-              </Link>
-            ))}
-          </div>
+          <p className="text-lg text-muted leading-relaxed max-w-3xl">{SUMMARY}</p>
+          <p className="text-base text-muted leading-relaxed">{SUMMARY_2}</p>
         </motion.section>
 
         {/* Work Experience */}
         <motion.section variants={itemVariants} className="space-y-8">
           <div>
-            <h2 className="text-2xl mb-1">Work Experience</h2>
-            <p className="text-sm text-muted">9+ years building products at scale across multiple domains</p>
+            <h2 className="text-2xl mb-1">Professional Experience</h2>
+            <p className="text-sm text-muted">{EXPERIENCE} in UX, UI and product design</p>
           </div>
 
-          {[
-            {
-              role: "Senior UI/UX Designer · AI Product Designer",
-              company: "AdTech Platform Company",
-              period: "03/2025 – Present",
-              location: "Bengaluru",
-              highlights: [
-                "Scaled design portfolio from 3 to 7 shipped DOOH products; implemented shared design language lifting team usability by 25% and reducing handoff time by 35%",
-                "Led & mentored 9+ UX designers; established design standards, critique culture, component library reducing redlines by 40%",
-                "Authored platform-wide Hybrid UI/Agentic UI design strategy (2025–2027); presented to product, engineering, and external clients",
-                "Designed 3 flagship platforms: MW Activate (Programmatic DSP, 120+ advertisers), MW Cinema (Cinema Inventory, 18% revenue uplift), MW PosterOps (Closed-loop OOH, NPS 42→71)",
-              ],
-            },
-            {
-              role: "Lead UI UX Designer",
-              company: "ConstructivIQ India Private Limited",
-              period: "05/2023 – 11/2024",
-              location: "Bengaluru",
-              highlights: [
-                "Designed Construction Cloud SaaS from inception; established scalable design system (80+ components) & library-based front-end architecture with engineering",
-                "Developed AI-based concepts for Submittals workflow (auto-categorization reducing manual effort 35%, intelligent routing); engaged customers during onboarding to validate design direction",
-                "Generated $1.2M ARR with 15+ enterprise customers in 6 months; average customer implementation time reduced 45% through optimized onboarding",
-                "Built component library enabling 3 concurrent feature teams to ship independently; reduced design-to-dev handoff by 50%, design review cycles by 40%",
-              ],
-            },
-            {
-              role: "Sr. Lead UI UX Designer",
-              company: "Onx Software Systems (Slate Technologies)",
-              period: "11/2021 – 03/2023",
-              location: "Bengaluru",
-              highlights: [
-                "Led team of 4 designers and front-end developers on Slate.ai (construction-cloud SaaS for U.S.); owned research, wireframing, prototyping, design implementation",
-                "Achieved 92% customer satisfaction (NPS 58) and 85% feature adoption for core workflows through iterative user research and design refinement",
-                "Collaborated with stakeholders and engineering on requirements, maintaining alignment to industry standards; established weekly design-engineering syncs improving spec clarity by 25%",
-              ],
-            },
-            {
-              role: "Team Lead — Global UI UX",
-              company: "Quinnox",
-              period: "05/2020 – 10/2021",
-              location: "Bengaluru",
-              highlights: [
-                "Led design & research for AIOps automation SaaS in DevOps space; ran sprint planning, managed team, coordinated with global teams in Agile environment",
-                "Increased platform adoption 55% YoY; lifted customer satisfaction from 62 to 78/100 through iterative user research and workflow optimization",
-              ],
-            },
-          ].map((job, idx) => (
-            <div key={idx} className="space-y-3 pb-8 border-b border-border last:border-b-0 last:pb-0">
+          {jobs.map((job) => (
+            <div key={job.company} className="space-y-3 pb-8 border-b border-border last:border-b-0 last:pb-0">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
                 <div>
                   <h3 className="text-lg">{job.role}</h3>
@@ -217,12 +207,12 @@ export default function ResumePage() {
                 </div>
                 <div className="text-sm text-muted whitespace-nowrap">
                   <div>{job.period}</div>
-                  <div>{job.location}</div>
+                  <div>Bengaluru</div>
                 </div>
               </div>
               <ul className="space-y-2">
-                {job.highlights.map((highlight, i) => (
-                  <li key={i} className="text-sm text-muted flex gap-3">
+                {job.highlights.map((highlight) => (
+                  <li key={highlight} className="text-sm text-muted flex gap-3">
                     <span className="text-accent mt-1.5 flex-shrink-0">▪</span>
                     <span>{highlight}</span>
                   </li>
@@ -232,67 +222,53 @@ export default function ResumePage() {
           ))}
         </motion.section>
 
-        {/* Skills */}
+        {/* Key Projects */}
         <motion.section variants={itemVariants} className="space-y-6">
-          <div>
-            <h2 className="text-2xl mb-1">Key Skills</h2>
-            <p className="text-sm text-muted">9+ years across product, design, and leadership</p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-6">
-            {[
-              {
-                category: "UX Strategy & Research",
-                items: ["UX Strategy & Vision", "Personas & Jobs-to-be-Done", "User Story Mapping", "User Journey Mapping", "Usability Testing & Validation", "UX Metrics & KPI Definition", "Stakeholder Workshops & Alignment", "Design Decisions & Trade-offs"],
-              },
-              {
-                category: "Domain Expertise (AdTech / OOH)",
-                items: ["Programmatic DOOH & DSP/SSP", "OpenRTB 2.6 & IAB Taxonomies", "Inventory & Yield Management", "Proof-of-Play & Campaign Verification", "Audience Measurement"],
-              },
-              {
-                category: "Design & Systems",
-                items: ["User Research & Analysis", "Information Architecture", "Design Systems & Components", "Responsive & Accessible Design (WCAG 2.1 AA/AAA)", "Visual Design & Brand Systems"],
-              },
-              {
-                category: "AI & Emerging Tech",
-                items: ["Agentic UI / Hybrid UI Strategy", "AI-Powered Workflow Design", "Prompt Engineering for Research", "Claude, Figma Make, UX Pilot"],
-              },
-              {
-                category: "Leadership & Operations",
-                items: ["Design Team Leadership", "Stakeholder Engagement", "Design Critique & Process", "Design Ops & Agile/Scrum"],
-              },
-              {
-                category: "Tools & Technologies",
-                items: ["Figma (expert)", "Sketch, Adobe XD", "Claude, Claude Code, Claude Design", "Jira, Confluence, Miro", "Google Analytics, Intercom"],
-              },
-            ].map((section, idx) => (
-              <div key={idx}>
-                <h3 className="mb-3 text-accent">{section.category}</h3>
-                <ul className="space-y-2">
-                  {section.items.map((item, i) => (
-                    <li key={i} className="text-sm text-muted flex gap-2">
-                      <span className="text-accent flex-shrink-0">·</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <h2 className="text-2xl">Key Projects</h2>
+          <div className="grid gap-4">
+            {keyProjects.map((p) => (
+              <Link
+                key={p.name}
+                href={p.href}
+                className="group p-6 rounded-xl border border-border hover:border-accent/50 bg-surface hover:bg-surface-hover transition-all"
+              >
+                <div className="flex items-start justify-between mb-2">
+                  <h3 className="text-lg group-hover:text-accent transition-colors flex-1">{p.name}</h3>
+                  <ExternalLink size={16} className="text-muted group-hover:text-accent transition-colors flex-shrink-0 ml-3 mt-1" />
+                </div>
+                <p className="text-sm text-muted">{p.desc}</p>
+              </Link>
             ))}
           </div>
         </motion.section>
 
-        {/* Certification */}
-        <motion.section variants={itemVariants} className="space-y-4 pb-16">
-          <h2 className="text-2xl">Certification & Languages</h2>
+        {/* Skills */}
+        <motion.section variants={itemVariants} className="space-y-6">
+          <h2 className="text-2xl">Core Skills</h2>
+          <dl className="grid gap-5">
+            {skills.map((section) => (
+              <div key={section.category}>
+                <dt className="mb-1 text-accent">{section.category}</dt>
+                <dd className="text-sm text-muted leading-relaxed">{section.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </motion.section>
 
-          <div className="space-y-4">
-            <div>
-              <h3 className="">Certification: Human Factor Interaction</h3>
-            </div>
-            <div>
-              <h3 className="">Languages</h3>
-              <p className="text-sm text-muted">English · Hindi · Marathi · Kannada</p>
-            </div>
+        {/* Tools and certification */}
+        <motion.section variants={itemVariants} className="space-y-6 pb-16">
+          <h2 className="text-2xl">Tools</h2>
+          <dl className="grid gap-5">
+            {tools.map((section) => (
+              <div key={section.category}>
+                <dt className="mb-1 text-accent">{section.category}</dt>
+                <dd className="text-sm text-muted leading-relaxed">{section.items}</dd>
+              </div>
+            ))}
+          </dl>
+          <div>
+            <h2 className="text-2xl mb-2">Certifications</h2>
+            <p className="text-sm text-muted">Human Factors International (HFI): Human Factors / Usability Certification</p>
           </div>
         </motion.section>
 

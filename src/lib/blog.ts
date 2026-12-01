@@ -134,14 +134,14 @@ The companies that win won't be the ones with the most data — they'll be the o
 
 ---
 
-*Vivekanand Choudhari is a Lead Design Engineer specializing in AdTech, working at the intersection of design and technology in the OOH advertising space.*
+*Vivekanand Choudhari is a Head of Design and senior product designer working on programmatic DOOH and AI products.*
     `,
   },
   {
     slug: "building-design-systems-scale",
     title: "Building Design Systems That Scale",
     excerpt:
-      "Lessons learned from building and maintaining a cross-product design system used by 5+ product teams. From token architecture to adoption strategies.",
+      "Lessons from building and maintaining one design system across a 7-product DOOH portfolio. From token architecture to adoption strategies.",
     date: "2026-02-20",
     readTime: "6 min read",
     category: "Design Systems",
@@ -205,12 +205,12 @@ One source of truth isn't enough — you need **two synchronized sources of trut
 
 ## Results
 
-After 4 months of building and 6 months of adoption:
+After building it and rolling it out across the portfolio:
 
-- **40% faster** design-to-dev handoff
-- **90% reduction** in UI inconsistencies
-- **120+ components** in the shared library
-- **5 product teams** actively contributing
+- The portfolio grew from **3 to 7 shipped products** on one system
+- Handoff got simpler, because specs name tokens instead of pixel values
+- Inconsistencies became easy to spot in review
+- Usability and customer satisfaction rose **25%**
 
 ## The Secret
 

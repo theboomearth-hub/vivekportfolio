@@ -340,7 +340,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
               type="button"
               hidden={!showDock}
               onClick={openAgent}
-              className="fixed bottom-5 left-1/2 z-[75] inline-flex min-h-11 -translate-x-1/2 items-center gap-2.5 rounded-full bg-foreground py-0 pl-4 pr-2 text-sm font-medium text-background shadow-[0_12px_32px_-12px_rgb(15_15_16/0.35)] [&[hidden]]:hidden"
+              className="fixed bottom-5 right-5 z-[75] inline-flex min-h-11 items-center gap-2.5 sm:right-8 rounded-full bg-foreground py-0 pl-4 pr-2 text-sm font-medium text-background shadow-[0_12px_32px_-12px_rgb(15_15_16/0.35)] [&[hidden]]:hidden"
             >
               <Spark className="h-4 w-4" />
               Ask the agent

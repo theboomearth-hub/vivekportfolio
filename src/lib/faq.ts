@@ -2,12 +2,12 @@
  * Questions people (and answer engines) ask about Vivekanand. Shown on /about and marked up there as FAQPage,
  * so the structured data always matches what's on the page. Answer first, one or two sentences, facts only.
  */
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, EXPERIENCE } from "@/lib/site";
 
 export const faqs: { q: string; a: string }[] = [
   {
     q: "What does Vivekanand Choudhari do?",
-    a: "He is a senior UI/UX and AI product designer in Bengaluru, India. He designs B2B SaaS and AI products end to end, from research and design systems to working front-end code, and leads design across a seven-product programmatic DOOH portfolio at Moving Walls.",
+    a: "He is a Head of Design and senior product designer in Bengaluru, India. He designs consumer, B2B SaaS and AI products end to end, from research and design systems to working front-end code, and leads design across a seven-product programmatic DOOH portfolio at Moving Walls, where he mentors 9+ designers.",
   },
   {
     q: "What does he specialise in?",
@@ -15,11 +15,11 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How much experience does he have?",
-    a: "More than nine years of designing B2B SaaS and AI platforms, used by over a million people.",
+    a: `${EXPERIENCE} in UX, UI and product design for consumer, B2B SaaS and AI products, used by over a million people.`,
   },
   {
     q: "Where is he based, and is he available?",
-    a: "He is based in Bengaluru, India (IST), and is open to senior and lead design roles, full-time or remote, and to consulting.",
+    a: "He is based in Bengaluru, India (IST), and is open to Head of Design, design lead and senior product designer roles, full-time or remote, and to consulting.",
   },
   {
     q: "What tools does he design and build with?",

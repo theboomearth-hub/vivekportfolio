@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { getAllPosts } from "@/lib/blog";
@@ -6,9 +7,9 @@ import {
   anchors,
   credentials,
   flagship,
+  headOfDesign,
   processSteps,
   projectCards,
-  quotes,
   type FactLabel,
   type Metric,
 } from "@/lib/home";
@@ -25,20 +26,19 @@ import {
 import FlagshipStage from "@/components/home/FlagshipStage";
 import Sketch from "@/components/home/Sketch";
 import Doodle from "@/components/sketch/Doodle";
-import DrawOnView from "@/components/sketch/DrawOnView";
 import { StepStrip } from "@/components/sketch/flows";
 import HeroScribble from "@/components/sketch/HeroScribble";
 import s from "@/components/home/home.module.css";
 import JsonLd from "@/components/JsonLd";
 import { graph, pageMeta, PERSON_ID, webPage } from "@/lib/seo";
+import { EXPERIENCE, HEADLINE } from "@/lib/site";
 
-const HOME_DESCRIPTION =
-  "Senior UI/UX and AI product designer in Bengaluru with 9+ years in B2B SaaS, AdTech and AI. Case studies, agentic interfaces, design systems and live labs.";
+const HOME_DESCRIPTION = `Head of Design and senior product designer in Bengaluru with ${EXPERIENCE} across consumer, B2B SaaS and AI products. Case studies, live products, agentic interfaces and design systems.`;
 
 export const metadata = pageMeta({
-  title: "Vivekanand Choudhari · Senior UI/UX & AI Product Designer",
+  title: `Vivekanand Choudhari · ${HEADLINE}`,
   absoluteTitle: true,
-  ogTitle: "Senior UI/UX Designer & AI Product Designer",
+  ogTitle: HEADLINE,
   description: HOME_DESCRIPTION,
   path: "/",
   type: "profile",
@@ -107,8 +107,8 @@ export default function HomePage() {
   const posts = getAllPosts().slice(0, 3);
 
   const facts: { label: FactLabel; node: ReactNode }[] = [
-    { label: "Experience", node: "9+ years, B2B SaaS and AI" },
-    { label: "Currently", node: "Design lead, 7-product DOOH portfolio" },
+    { label: "Experience", node: `${EXPERIENCE}, consumer, B2B SaaS and AI` },
+    { label: "Currently", node: "Leads design across a 7-product DOOH portfolio, mentoring 9+ designers" },
     { label: "Focus", node: "Design systems, AI products, complex data" },
     { label: "Builds with", node: "Figma, React, TypeScript, Next.js" },
     {
@@ -135,18 +135,40 @@ export default function HomePage() {
 
   return (
     <AgentProvider>
-      <JsonLd data={graph(webPage({ path: "/", name: "Vivekanand Choudhari, Senior UI/UX & AI Product Designer", description: HOME_DESCRIPTION, type: "ProfilePage", extra: { mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } } }))} />
+      <JsonLd data={graph(webPage({ path: "/", name: `Vivekanand Choudhari, ${HEADLINE}`, description: HOME_DESCRIPTION, type: "ProfilePage", extra: { mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } } }))} />
       {/* ── HERO ─────────────────────────────────────────── */}
       <section aria-labelledby={anchors.heroTitle} className="pb-24 pt-36 md:pb-28 md:pt-48">
         <div className="container-premium relative">
           <HeroScribble className="pointer-events-none absolute top-14 right-[120px] hidden w-[400px] xl:block" />
+          {/* Only where it fits beside the text column (inside the 120px gutter); narrower screens get the text line below. */}
+          <div className={`${s.rise} absolute top-[330px] right-[120px] hidden w-[380px] min-[1380px]:block`} style={rise(360)}>
+            <p className="text-caption text-muted">Head of Design</p>
+            <ul className="mt-3 grid grid-cols-2 gap-4">
+              {headOfDesign.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/work/${p.slug}`} className={`group grid gap-2 ${s.lift}`}>
+                    <span className={`${s.frame} aspect-[16/10]`}>
+                      <Image src={p.image.src} width={p.image.width} height={p.image.height} alt="" sizes="190px" className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]" />
+                    </span>
+                    <span className="flex items-baseline justify-between gap-2 text-caption">
+                      <span className="font-medium transition-colors group-hover:text-accent">{p.name}</span>
+                      <span className="inline-flex items-center gap-1.5 text-muted">
+                        {p.status === "Live" && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                        {p.status}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className={`${s.rise} flex items-center gap-3`} style={rise(0)}>
             <span role="img" aria-label="Vivekanand Choudhari" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface font-mono text-xs text-muted ring-1 ring-border-strong ring-inset">
               VC
             </span>
             <p className="leading-snug">
               <b className="block text-compact font-medium">Vivekanand Choudhari</b>
-              <span className="block text-sm text-muted">Senior UI/UX &amp; AI Product Designer · Bengaluru</span>
+              <span className="block text-sm text-muted">{HEADLINE} · Bengaluru</span>
             </p>
           </div>
           <div className={s.rise} style={rise(80)}>
@@ -156,7 +178,7 @@ export default function HomePage() {
           </div>
           <div className={s.rise} style={rise(160)}>
             <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-muted">
-              9+ years designing B2B SaaS and AI platforms used by over a million people.
+              {EXPERIENCE} designing consumer, B2B SaaS and AI products used by over a million people.
             </p>
           </div>
           <div className={s.rise} style={rise(200)}>
@@ -167,6 +189,13 @@ export default function HomePage() {
                   <dd className="mt-0.5 max-w-[36ch] text-compact leading-normal">{c.detail}</dd>
                 </div>
               ))}
+              <div className="min-[1380px]:hidden">
+                <dt className="text-caption text-muted">Head of Design</dt>
+                <dd className="mt-0.5 max-w-[36ch] text-compact leading-normal">
+                  <Link href="/work/bloom-our-earth" className="underline decoration-border-strong underline-offset-4 hover:text-accent">Bloom Our Earth</Link> (live) and{" "}
+                  <Link href="/work/ohworks" className="underline decoration-border-strong underline-offset-4 hover:text-accent">ohworks</Link>
+                </dd>
+              </div>
             </dl>
           </div>
           <ForYouNote />
@@ -188,7 +217,7 @@ export default function HomePage() {
       {/* ── WORK ─────────────────────────────────────────── */}
       <section id="work" aria-labelledby="work-title" className="scroll-mt-24 border-t border-border py-24 md:py-28">
         <div className="container-premium">
-          <SectionHead eyebrow="Selected work" title="Products that made a measurable difference" id="work-title"
+          <SectionHead eyebrow="Selected work" title="Products I’ve led, and the decisions behind them" id="work-title"
             action={
               <div className="flex flex-wrap gap-x-6">
                 <TextLink href="/portfolio">Design gallery</TextLink>
@@ -196,6 +225,38 @@ export default function HomePage() {
               </div>
             }
           />
+
+          <Reveal className="mb-20 grid gap-10 md:grid-cols-2 md:gap-8">
+            {headOfDesign.map((p) => (
+              <article key={p.slug} aria-labelledby={`hod-${p.slug}`} className="grid content-start gap-3.5">
+                <Link href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true" className={`group block ${s.lift}`}>
+                  <span className={`${s.frame} ${s.frameCard}`}>
+                    <Image src={p.image.src} width={p.image.width} height={p.image.height} alt="" sizes="(min-width: 768px) 600px, 92vw" className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.015]" />
+                  </span>
+                </Link>
+                <p className="flex items-baseline justify-between gap-3 text-caption text-muted">
+                  <span>{p.domain}</span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    {p.status === "Live" && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                    {p.status}
+                  </span>
+                </p>
+                <h3 id={`hod-${p.slug}`} className="text-xl font-medium leading-snug tracking-[-0.02em]">
+                  <Link href={`/work/${p.slug}`} className="hover:text-accent">
+                    {p.title}
+                  </Link>
+                </h3>
+                <div className="flex flex-wrap items-center gap-x-6">
+                  <TextLink href={`/work/${p.slug}`}>Read the case study</TextLink>
+                  {p.url && (
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2.5 text-compact text-muted underline decoration-border-strong underline-offset-4 hover:text-accent">
+                      Visit the live site ↗<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </Reveal>
 
           <Reveal>
             <article id={anchors.flagship} aria-labelledby="flagship-title" className="grid gap-8">
@@ -246,7 +307,18 @@ export default function HomePage() {
                 <Reveal>
                   <Link id={anchors.card(card.id)} href={`/work/${card.slug}`} className={`group grid content-start gap-3.5 ${s.lift}`}>
                     <span aria-hidden="true" className={`${s.frame} ${s.frameCard}`}>
-                      <Sketch kind={card.sketch} />
+                      {card.screen ? (
+                        <>
+                          <span className="absolute top-1.5 right-3 z-10 rounded-full bg-background/90 px-2 py-0.5 font-mono text-[10px] leading-[14px] text-muted ring-1 ring-border sm:top-3">
+                            {card.screen.label}
+                          </span>
+                          <span className={s.mock}>
+                            <Image src={card.screen.src} width={card.screen.width} height={card.screen.height} alt="" sizes="(min-width: 768px) 560px, 92vw" className="h-auto w-full" />
+                          </span>
+                        </>
+                      ) : (
+                        <Sketch kind={card.sketch} />
+                      )}
                     </span>
                     <span className="flex items-baseline justify-between gap-3 text-caption text-muted">
                       <span>{card.domain}</span>
@@ -268,32 +340,6 @@ export default function HomePage() {
               </Link>
             ))}
           </Reveal>
-        </div>
-      </section>
-
-      {/* ── WHAT COLLEAGUES SAY ──────────────────────────── */}
-      <section aria-labelledby="quotes-title" className="bg-surface py-24 md:py-28">
-        <div className="container-premium">
-          <Reveal>
-            <h2 id="quotes-title" className={label}>
-              What colleagues say
-            </h2>
-          </Reveal>
-          {/* All three at once, as cards: short quotes read better side by side than behind a carousel. */}
-          <DrawOnView className="mt-8 grid gap-4 md:grid-cols-3">
-            {quotes.map((q, i) => (
-              <figure key={q.role} className="sk-fade m-0 flex flex-col gap-6 rounded-2xl bg-background p-7 ring-1 ring-border ring-inset" style={{ "--sk-i": i } as CSSProperties}>
-                <span aria-hidden="true" className="block h-7 font-display text-[64px] leading-[0.9] text-accent">“</span>
-                <blockquote className="flex-1 text-[clamp(1.25rem,1.9vw,1.5rem)] leading-snug tracking-[-0.015em] [text-wrap:balance]">
-                  {q.quote}
-                </blockquote>
-                <figcaption className="flex items-center gap-3 text-compact text-muted">
-                  <span aria-hidden="true" className="h-px w-6 bg-border-strong" />
-                  {q.role}
-                </figcaption>
-              </figure>
-            ))}
-          </DrawOnView>
         </div>
       </section>
 

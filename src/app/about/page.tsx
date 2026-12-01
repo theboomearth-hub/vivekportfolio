@@ -7,6 +7,7 @@ import { faqs } from "@/lib/faq";
 import Doodle from "@/components/sketch/Doodle";
 import { Ladder, StackDiagram } from "@/components/sketch/structures";
 import { tintText } from "@/lib/tint";
+import { EXPERIENCE, HEADLINE } from "@/lib/site";
 
 /* ─── The stack I work across, top (newest) to bottom, from the role lists below ─── */
 const stack = [
@@ -162,18 +163,18 @@ export default function AboutPage() {
             transition={{ duration: 0.7 }}
           >
             <p className="text-accent font-mono text-xs uppercase tracking-[0.06em] mb-4">
-              Senior UI/UX Designer · AI Product Designer · Bengaluru
+              {HEADLINE} · Bengaluru
             </p>
             <h1 className="mb-6">
-              UI/UX Designer.
+              Head of Design.
               <br />
-              <span className="text-accent">AI Product Designer.</span>
+              <span className="text-accent">Senior Product Designer.</span>
             </h1>
             <div className="space-y-4 text-base md:text-lg text-muted leading-relaxed">
               <p>
                 I&apos;m a <span className="text-foreground font-medium">design leader</span>{" "}with
-                9+ years building B2B SaaS and AI platforms used by over a million
-                people across AdTech, Construction Cloud, Healthcare, AIOps, IIoT, and Big&nbsp;Data.
+                {EXPERIENCE} in UX, UI and product design for consumer, B2B SaaS and AI products used by over a million
+                people, across AdTech, Construction Cloud, Healthcare, AIOps, IIoT, and Big&nbsp;Data.
               </p>
               <p>
                 I operate at the intersection of{" "}
@@ -185,7 +186,7 @@ export default function AboutPage() {
             </div>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-full border border-border text-muted">
-                Cert · Human Factor Interaction
+                Cert · HFI Human Factors / Usability
               </span>
               <span className="px-3 py-1.5 rounded-full border border-border text-muted">
                 MBA (IT) · BCA

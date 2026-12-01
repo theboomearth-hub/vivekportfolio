@@ -163,11 +163,12 @@ const INTENTS: Intent[] = [
       steps: ["Searching case studies for design-system evidence", "Reading the token-psychology post", "Checking the process for governance"],
       text: "There’s strong evidence for a design-systems lead:",
       list: [
-        "Architected one design-system spine across six product types, reaching 99% WCAG AA.",
-        "At ConstructivIQ, his design system let 3 feature teams ship independently and halved handoff time.",
+        "Owns the shared design system that keeps Moving Walls’ 7 DOOH products consistent, as the portfolio grew from 3 products to 7.",
+        "Leads and mentors 9+ designers there, lifting usability and customer satisfaction by 25%.",
+        "At ConstructivIQ, designed a construction cloud from the ground up and established its scalable design system.",
         "Documents token decisions together with the psychology behind each one (blog, Jul 2026).",
       ],
-      after: "He has led teams of up to four designers. Worth confirming in a call: the size of the team you’re hiring for.",
+      after: "Worth confirming in a call: the size of the team you’re hiring for and how design is run today.",
       sources: [
         { label: "Design systems", target: anchors.card("ds") },
         { label: "ConstructivIQ", target: anchors.card("civ") },
@@ -189,7 +190,7 @@ const INTENTS: Intent[] = [
     match: /health|medical|patient|clinic|doctor|hospital|\behr\b/,
     reply: () => ({
       steps: ["Reading the healthcare work"],
-      text: "Healthcare runs through his work from both sides. For clinicians: EHR workflows for daycare surgery that cut clicks to patient data from 7 to 2 and save 2+ hours a shift. For patients: HealthAI, a patient app he designed end to end, where an AI symptom check recommends a level of care, then hands off to booking, a video consultation and records, across 50 screens.",
+      text: "Healthcare runs through his work from both sides. For clinicians: FlexEHR, an EHR for daycare surgery (a key project), with workflows that cut clicks to patient data from 7 to 2 and save 2+ hours a shift. For patients: HealthAI, a patient app he designed end to end, where an AI symptom check recommends a level of care, then hands off to booking, a video consultation and records, across 50 screens.",
       sources: [
         { label: "EHR case study", target: anchors.card("ehr") },
         { label: "HealthAI case study", href: "/work/healthai" },
@@ -201,11 +202,12 @@ const INTENTS: Intent[] = [
     match: /ship|work|project|case|built|nocode|ehr|portfolio/,
     reply: () => ({
       steps: ["Reading the selected work"],
-      text: "The flagship is MW-Inventory, an agent he designed and built end to end that takes a DOOH campaign from search to debrief. Shipped highlights include a construction cloud that reached $1.2M ARR, a NoCode builder that cut engineering dependency by 60%, and EHR workflows that save clinicians 2+ hours a shift.",
+      text: "He is Head of Design on Bloom Our Earth, a live wellbeing and climate platform for employers, and on ohworks, an out-of-home marketplace still in design. At Moving Walls he designed and built MW-Inventory, an agent that takes a DOOH campaign from search to debrief. Other highlights include a construction cloud that reached $1.2M ARR, Flexbuild.io, a no-code builder that helped teams ship 80% faster, and EHR workflows that save clinicians 2+ hours a shift.",
       sources: [
+        { label: "Bloom Our Earth", href: "/work/bloom-our-earth" },
         { label: "MW-Inventory agent", target: anchors.flagship },
         { label: "ConstructivIQ", target: anchors.card("civ") },
-        { label: "NoCode", target: anchors.card("nocode") },
+        { label: "Flexbuild", target: anchors.card("nocode") },
       ],
       options: [askTour],
     }),

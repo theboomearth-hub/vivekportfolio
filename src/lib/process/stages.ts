@@ -18,7 +18,7 @@ export const stages: StageMeta[] = [
       "The 'why now' names a specific shift — not general enthusiasm",
       "Kill criteria are written before anyone is emotionally invested",
     ],
-    caseStudy: { label: "NoCode Platform — a 4-year market-signal case study", href: "/work/nocode-platform" },
+    caseStudy: { label: "Flexbuild.io: a visual app builder", href: "/work/nocode-platform" },
   },
   {
     num: "01",
@@ -52,7 +52,7 @@ export const stages: StageMeta[] = [
       "Each persona names a specific distrust — trust design starts here",
       "The key insight surprises at least one stakeholder (if nothing surprised anyone, the research just confirmed biases)",
     ],
-    caseStudy: { label: "EHR Platform — research across 16 clinical specialties", href: "/work/ehr-platform" },
+    caseStudy: { label: "FlexEHR: research across 16 clinical specialties", href: "/work/ehr-platform" },
   },
   {
     num: "03",
@@ -103,7 +103,7 @@ export const stages: StageMeta[] = [
       "The accessibility audit is live and computed, not claimed",
       "One deliberate peak moment exists per red route",
     ],
-    caseStudy: { label: "Design Systems at Scale — one spine, six products", href: "/work/design-systems-scale" },
+    caseStudy: { label: "Design Systems at Scale: one system, seven products", href: "/work/design-systems-scale" },
   },
   {
     num: "06",

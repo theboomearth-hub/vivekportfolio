@@ -59,10 +59,13 @@ const domainDoodle: Record<Domain, string> = {
 
 /* Real screenshots for the case studies that have them (the heroes in src/lib/work/*.ts). Decorative here: the card's title says what it is. */
 const covers: Record<string, { src: string; width: number; height: number; alt: string }> = {
+  "bloom-our-earth": { src: "/work/bloom-our-earth/cover.jpg", width: 1600, height: 1000, alt: "" },
+  ohworks: { src: "/work/ohworks/cover.jpg", width: 1600, height: 1000, alt: "" },
   "ambient-memory": { src: "/work/ambient-memory/cover.jpg", width: 2000, height: 1250, alt: "" },
   hosamane: { src: "/work/hosamane/hero.jpg", width: 2000, height: 1250, alt: "" },
   healthai: { src: "/work/healthai/hero.jpg", width: 2000, height: 1250, alt: "" },
   "agentic-inventory": { src: "/work/agentic-inventory/product-frame.jpg", width: 2000, height: 1250, alt: "" },
+  "ehr-platform": { src: "/work/gallery/flexehr/booking-slots.jpg", width: 1600, height: 1287, alt: "" },
 };
 
 const domainList = Object.keys(domainColors) as Domain[];
@@ -77,10 +80,46 @@ const caseStudies: Array<{
   timeline: string;
   role: string;
   status?: "in-flight" | "shipped" | "use-case";
-  featured?: boolean;
   metrics?: { label: string; value: string }[];
   image: React.ReactNode;
 }> = [
+  {
+    slug: "bloom-our-earth",
+    title: "Bloom Our Earth: proof behind every number",
+    category: "Head of Design · Live product",
+    domain: "AI",
+    description:
+      "A live wellbeing, community and climate platform for employers, launching in Malaysia. I led product strategy, UX and the design system, built the React front end and shipped it on Google Cloud Run, Neon Postgres and Cloudflare.",
+    tags: ["Product Design", "Design Systems", "Privacy by Design", "React"],
+    timeline: "Live",
+    role: "Head of Design",
+    status: "shipped",
+    image: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22V12" />
+        <path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8Z" />
+        <path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z" />
+      </svg>
+    ),
+  },
+  {
+    slug: "ohworks",
+    title: "ohworks: every billboard, findable",
+    category: "Head of Design · Not yet public",
+    domain: "AdTech",
+    description:
+      "An open listings marketplace for out-of-home advertising where the media owner is always the seller. I defined the positioning, information architecture, brand identity and a coded design system with high-trust flows for buyers and owners.",
+    tags: ["Marketplace", "Information Architecture", "Brand Identity", "Design Systems"],
+    timeline: "In design",
+    role: "Head of Design",
+    status: "in-flight",
+    image: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="10" rx="1" />
+        <path d="M12 14v6M8 20h8" />
+      </svg>
+    ),
+  },
   {
     slug: "ambient-memory",
     title: "Ambient Memory: from cluttered to calm",
@@ -91,7 +130,6 @@ const caseStudies: Array<{
     tags: ["AI Product Design", "Design Systems", "Information Architecture", "Privacy by Design"],
     timeline: "Design concept",
     role: "Product designer and strategist",
-    featured: true,
     metrics: [
       { label: "Screens, light and dark", value: "35 × 2" },
       { label: "Components, one token set", value: "59" },
@@ -114,7 +152,6 @@ const caseStudies: Array<{
     tags: ["Information Architecture", "Product Management", "IIoT", "ISA-95"],
     timeline: "Design concept",
     role: "Product manager and designer",
-    featured: true,
     metrics: [
       { label: "Machines modelled", value: "328" },
       { label: "Hierarchies per machine", value: "3" },
@@ -138,7 +175,6 @@ const caseStudies: Array<{
     timeline: "Live prototype",
     role: "Sole designer and engineer",
     status: "use-case",
-    featured: true,
     metrics: [
       { label: "Agent tools", value: "18" },
       { label: "Campaign stages", value: "6" },
@@ -163,7 +199,6 @@ const caseStudies: Array<{
     timeline: "Design concept",
     role: "Designer and builder, end to end",
     status: "use-case",
-    featured: true,
     metrics: [
       { label: "Reviews coded", value: "300" },
       { label: "Typed tools", value: "19" },
@@ -188,7 +223,6 @@ const caseStudies: Array<{
     timeline: "Design concept",
     role: "Designer, end to end",
     status: "use-case",
-    featured: true,
     metrics: [
       { label: "Screens", value: "50" },
       { label: "Screen sizes", value: "4" },
@@ -232,7 +266,7 @@ const caseStudies: Array<{
       "Designed the inventory experience onboarding cinema onto pDOOH — 5-level inventory model, dynamic slot generation from showtimes, real-time availability engine, DSP eligibility rules.",
     tags: ["pDOOH", "Cinema", "OpenRTB 2.6", "BDD Criteria"],
     timeline: "2025 — present",
-    role: "Sr. UI/UX Designer",
+    role: "Senior Lead UX Designer",
     status: "in-flight",
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -253,7 +287,7 @@ const caseStudies: Array<{
       "Defined the closed-loop static-OOH execution platform — no-login Magic Link portals for vendors, installers, and clients; geo-tagged offline-capable Proof-of-Play; payment-validation gates.",
     tags: ["OOH Ops", "Magic Link", "Proof-of-Play", "RBAC"],
     timeline: "2025 — present",
-    role: "Sr. UI/UX Designer",
+    role: "Senior Lead UX Designer",
     status: "in-flight",
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -271,7 +305,7 @@ const caseStudies: Array<{
       "Platform-wide AI strategy across 7 DOOH products — four-paradigm framework, 6-criteria decision matrix, shared trust spine, three-horizon roadmap. Presented to product, engineering, and clients.",
     tags: ["Strategy", "Agentic UI", "Hybrid UI", "Roadmap"],
     timeline: "2025 — 2027",
-    role: "Author (Sr. UI/UX & AI Product Designer)",
+    role: "Author (Senior Lead UX Designer)",
     status: "in-flight",
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -289,21 +323,16 @@ const caseStudies: Array<{
   },
   {
     slug: "nocode-platform",
-    title: "NoCode / LowCode Platform",
-    category: "Platform Design",
+    title: "Flexbuild.io: a visual app builder",
+    category: "Key project · NoCode / LowCode",
     domain: "Design Systems",
     description:
-      "A 4-year build of a visual builder for non-engineers — 60% less dev dependency, NPS 32 → 71, shipped across enterprise pilots.",
-    tags: ["Design Systems", "React", "User Research", "4-Year Program"],
+      "A low-code/no-code platform that helped designers and developers ship 80% faster from concept to delivery: a drag-and-drop builder, a visual logic editor and one design system shared by the builder and the apps it makes.",
+    tags: ["Design Systems", "React", "User Research", "NoCode"],
     timeline: "2018 — 2022",
-    role: "Design Lead",
+    role: "Lead Product Designer",
     status: "shipped",
-    featured: true,
-    metrics: [
-      { label: "Dev dependency", value: "−60%" },
-      { label: "Builder NPS", value: "32 → 71" },
-      { label: "Program length", value: "4 yrs" },
-    ],
+    metrics: [{ label: "Concept to delivery", value: "80% faster" }],
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="16 18 22 12 16 6" />
@@ -314,8 +343,8 @@ const caseStudies: Array<{
   },
   {
     slug: "ehr-platform",
-    title: "EHR for Indian Daycare Surgery",
-    category: "Healthcare UX",
+    title: "FlexEHR: an EHR for daycare surgery",
+    category: "Key project · Healthcare UX",
     domain: "Healthcare",
     description:
       "Purpose-built EHR for India's 28,000 daycare centres — 12 modules, 16 specialty overlays, ABDM-native from day one.",
@@ -323,7 +352,6 @@ const caseStudies: Array<{
     timeline: "2024 — 2026",
     role: "Design Lead",
     status: "shipped",
-    featured: true,
     metrics: [
       { label: "Daycare centres", value: "28,000" },
       { label: "Modules", value: "12" },
@@ -376,14 +404,14 @@ const caseStudies: Array<{
   },
   {
     slug: "design-systems-scale",
-    title: "Design Systems at Scale — One Spine, Six Products",
-    category: "Design Systems / Scale",
+    title: "Design Systems at Scale: one system, seven products",
+    category: "Design Systems · Moving Walls",
     domain: "Design Systems",
     description:
-      "A multi-domain token architecture spanning 6 product types and 6 palettes — let 3 concurrent design teams scale from 1 product to 7 without design fracture.",
+      "The shared design system behind Moving Walls’ 7-product DOOH portfolio: semantic tokens and accessibility built into the palette, while the portfolio grew from 3 products to 7.",
     tags: ["Design Systems", "Tokens", "Figma", "Accessibility"],
-    timeline: "2023 — 2025",
-    role: "Senior UI/UX Designer & Design Systems Architect",
+    timeline: "2025 — present",
+    role: "Senior Lead UX Designer (design system owner)",
     status: "shipped",
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -487,16 +515,62 @@ const caseStudies: Array<{
   },
 ];
 
+/*
+ * Reading order for a first visit: real, shipped work first (live products, then employer work with outcomes),
+ * self-initiated concepts last and labelled as such. Recruiters skim, so the first five carry the case.
+ */
+const START_HERE = ["bloom-our-earth", "agentic-inventory", "ohworks", "constructiviq-construction-cloud", "design-systems-scale"];
+const CONCEPTS = new Set(["ambient-memory", "takt", "hosamane", "healthai", "ott-platform"]);
+
+type CaseStudy = (typeof caseStudies)[number];
+
+function Meta({ cs }: { cs: CaseStudy }) {
+  return (
+    <div className="mt-3 flex items-center gap-3 text-xs text-muted font-mono px-1">
+      <span>{cs.role}</span>
+      <span className="w-1 h-1 rounded-full bg-muted/40" />
+      <span>{cs.timeline}</span>
+    </div>
+  );
+}
+
+function Grid({ items }: { items: CaseStudy[] }) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+      {items.map((cs, i) => (
+        <div key={cs.slug} className="relative">
+          <ProjectCard
+            title={cs.title}
+            category={cs.category}
+            description={cs.description}
+            tags={cs.tags}
+            image={cs.image}
+            href={`/work/${cs.slug}`}
+            index={i}
+            domain={cs.domain}
+            domainColor={domainColors[cs.domain]}
+            cover={covers[cs.slug]}
+            doodle={<Doodle name={domainDoodle[cs.domain]} className="h-9 w-9 text-foreground" />}
+          />
+          <Meta cs={cs} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function WorkIndexPage() {
   const [activeDomain, setActiveDomain] = useState<Domain | "All">("All");
 
   const showSpotlight = activeDomain === "All";
-  const featuredItems = caseStudies.filter((cs) => cs.featured);
+  const featuredItems = START_HERE.map((slug) => caseStudies.find((cs) => cs.slug === slug)).filter((cs): cs is CaseStudy => Boolean(cs));
   const filtered =
     activeDomain === "All"
       ? caseStudies
       : caseStudies.filter((cs) => cs.domain === activeDomain);
-  const gridItems = showSpotlight ? filtered.filter((cs) => !cs.featured) : filtered;
+  const rest = showSpotlight ? filtered.filter((cs) => !START_HERE.includes(cs.slug)) : filtered;
+  const shippedItems = rest.filter((cs) => !CONCEPTS.has(cs.slug));
+  const conceptItems = rest.filter((cs) => CONCEPTS.has(cs.slug));
 
   return (
     <div className="min-h-screen pt-24 sm:pt-32">
@@ -513,12 +587,11 @@ export default function WorkIndexPage() {
             Case studies, in depth.
           </h1>
           <p className="text-lg text-muted leading-relaxed">
-            {caseStudies.length}{" "}
-            case studies across programmatic DOOH, cinema advertising, OOH ops,
-            platform AI strategy, healthcare, IoT, construction, design systems,
-            and entertainment — each with the role I played, the decisions that
-            shaped it, and what I&apos;d do differently. Client work under NDA is
-            shown as stylised recreations.
+            Start with the five below: Bloom Our Earth, a live product I lead as Head of Design; ohworks,
+            a marketplace I&apos;m designing as Head of Design; and the agent, platform and design-system
+            work behind Moving Walls and ConstructivIQ. Each case study
+            names the role I played, the decisions that shaped it and what I&apos;d do differently.
+            Concepts are labelled as concepts, and client work under NDA is shown as stylised recreations.
           </p>
           <p className="mt-4 text-compact text-muted">
             Want the actual screens?{" "}
@@ -568,7 +641,7 @@ export default function WorkIndexPage() {
         {showSpotlight && featuredItems.length > 0 && (
           <div className="mb-16 space-y-8">
             <h2 className="text-xs font-mono font-normal text-muted uppercase tracking-[0.06em]">
-              Flagship Case Studies
+              Start here
             </h2>
             {featuredItems.map((cs, i) => (
               <div key={cs.slug} className="relative">
@@ -587,47 +660,33 @@ export default function WorkIndexPage() {
                   cover={covers[cs.slug]}
                   doodle={<Doodle name={domainDoodle[cs.domain]} className="h-9 w-9 text-foreground" />}
                 />
-                <div className="mt-3 flex items-center gap-3 text-xs text-muted font-mono px-1">
-                  <span>{cs.role}</span>
-                  <span className="w-1 h-1 rounded-full bg-muted/40" />
-                  <span>{cs.timeline}</span>
-                </div>
+                <Meta cs={cs} />
               </div>
             ))}
           </div>
         )}
 
-        <SectionHeader
-          eyebrow={`${gridItems.length} Case Stud${gridItems.length === 1 ? "y" : "ies"}`}
-          title="Products that made an impact."
-        />
+        {shippedItems.length > 0 && (
+          <div className="mb-16">
+            <SectionHeader
+              eyebrow={showSpotlight ? "Client and shipped work" : `${filtered.length} case stud${filtered.length === 1 ? "y" : "ies"}`}
+              title={showSpotlight ? "More products I designed for employers and clients." : "Products that made an impact."}
+            />
+            <Grid items={shippedItems} />
+          </div>
+        )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-          {gridItems.map((cs, i) => (
-            <div key={cs.slug} className="relative">
-              <ProjectCard
-                title={cs.title}
-                category={cs.category}
-                description={cs.description}
-                tags={cs.tags}
-                image={cs.image}
-                href={`/work/${cs.slug}`}
-                index={i}
-                domain={cs.domain}
-                domainColor={domainColors[cs.domain]}
-                cover={covers[cs.slug]}
-                doodle={<Doodle name={domainDoodle[cs.domain]} className="h-9 w-9 text-foreground" />}
-              />
-              <div className="mt-3 flex items-center gap-3 text-xs text-muted font-mono px-1">
-                <span>{cs.role}</span>
-                <span className="w-1 h-1 rounded-full bg-muted/40" />
-                <span>{cs.timeline}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+        {conceptItems.length > 0 && (
+          <div>
+            <SectionHeader
+              eyebrow="Concepts and prototypes"
+              title="Self-initiated work, labelled as such."
+            />
+            <Grid items={conceptItems} />
+          </div>
+        )}
 
-        {gridItems.length === 0 && (
+        {filtered.length === 0 && (
           <p className="text-sm text-muted font-mono py-16 text-center">
             No case studies in this domain yet — try another filter.
           </p>

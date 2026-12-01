@@ -242,9 +242,9 @@ const experiments: Experiment[] = [
     ),
   },
   {
-    title: "NoCode Platform Visual Builder",
+    title: "Flexbuild.io Visual Builder",
     description:
-      "Built the interaction model and component library for a visual app builder — drag-and-drop canvas, property panels, real-time preview. Reduced dev dependency by 60% for standard apps.",
+      "Built the interaction model and component library for a visual app builder: drag-and-drop canvas, property panels, real-time preview. Helped designers and developers ship 80% faster from concept to delivery.",
     category: "Real-World Use Cases",
     tags: ["NoCode", "LowCode", "Visual Builder", "Interaction Design", "React"],
     status: "archived",
