@@ -134,8 +134,11 @@ export function Plot({ label, xLabel, yLabel, x, y, xTicks, yTicks, xFormat = fm
   const iw = width - m.l - m.r;
   const ih = height - m.t - m.b;
   const ly = (v: number) => (logY ? Math.log10(Math.max(v, 1e-9)) : v);
-  const sx = (v: number) => m.l + ((v - x[0]) / (x[1] - x[0])) * iw;
-  const sy = (v: number) => m.t + ih - ((ly(v) - ly(y[0])) / (ly(y[1]) - ly(y[0]))) * ih;
+  // Rounded to hundredths: log and division results can differ in the last digits between the server and the
+  // browser, which made the server-rendered SVG fail to hydrate. A hundredth of a pixel is invisible.
+  const r2 = (v: number) => Math.round(v * 100) / 100;
+  const sx = (v: number) => r2(m.l + ((v - x[0]) / (x[1] - x[0])) * iw);
+  const sy = (v: number) => r2(m.t + ih - ((ly(v) - ly(y[0])) / (ly(y[1]) - ly(y[0]))) * ih);
   const yt = yTicks ?? niceTicks(y[0], y[1], 4);
   const xt = xTicks ?? niceTicks(x[0], x[1], 5);
   const color = (t: Tone) => (t === "accent" ? "var(--color-accent)" : BASE);

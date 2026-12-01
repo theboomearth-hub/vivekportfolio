@@ -12,8 +12,6 @@ export default function TiltCard({ children, className = "" }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
-  const [glareX, setGlareX] = useState(50);
-  const [glareY, setGlareY] = useState(50);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
@@ -22,8 +20,6 @@ export default function TiltCard({ children, className = "" }: TiltCardProps) {
     const y = (e.clientY - rect.top) / rect.height;
     setRotateX((y - 0.5) * -12);
     setRotateY((x - 0.5) * 12);
-    setGlareX(x * 100);
-    setGlareY(y * 100);
   };
 
   const handleMouseLeave = () => {

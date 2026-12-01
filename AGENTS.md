@@ -5,14 +5,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 <!-- END:nextjs-agent-rules -->
 
 ## Goal
-- Build a portfolio site with a dynamic Design Systems Studio lab, a Forma research deep-dive, polished home page, and fix UI issues as reported.
+- A recruiter-ready portfolio for a Head of Design / Senior Product Designer: real, shipped work first, few clicks, more visuals than text, and an agent that answers from the site. Live at https://vivekdesign.netlify.app (Netlify builds `main`).
 
 ## Constraints & Preferences
-- Next.js 16 App Router, React 19, Tailwind CSS v4, Framer Motion, dark theme
-- Emojis must not be used in SVG icons — replaced with lucide-react components on Forma page
-- No strategic roadmap section on Forma research page
-- Page should be scrollable to the bottom without CSS clipping
-- Design system page should feel like a studio canvas (art board) with interactive controls
+- Next.js 16 App Router, React 19, Tailwind CSS v4, Framer Motion; light theme, Poppins + JetBrains Mono
+- **Only figures that appear on the résumé PDF** (`public/Vivekanand_Choudhari-ProductDesigner.pdf`). Anything else is removed or flagged to the user; never invent metrics, team sizes, dates or quotes.
+- Headline and experience come from `HEADLINE` / `EXPERIENCE` in `src/lib/site.ts`; change them with the résumé.
+- Emojis must not be used in SVG icons (lucide-react or the sketch doodles)
+- Page should be scrollable to the bottom without CSS clipping; content must never be hidden until scrolled (animations move, never fade)
 
 ## Progress
 ### Done
@@ -45,40 +45,40 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - **Ambient Memory case study** (`/work/ambient-memory`, 18 Nov 2026): built from the user's Figma export (15 PDFs, 142 boards, rasterised; rendered with a Swift PDFKit script, phone frames cropped by bbox). Data `src/lib/work/ambient-memory.ts` + `ambient-memory-images.json`; page in the Takt/Hosamane style with 16 sections; new `src/components/case/ThemeJourney.tsx` (Light/Dark switch over 35 screens, 8 chapters) and `src/components/case/ambient-memory/Parts.tsx` (SVG positioning map, direction cards, token swatches, contrast table computed from the tokens, method timeline); `CardSort` gained a `name` prop and a dynamic group-column count. Images in `public/work/ambient-memory/` (89 files: 35 phone screens × light/dark, wireframes, extension, tablet, desktop, watch, large text, RTL, v1 draft, hero rows, composed cover). Registered in `src/lib/work/index.ts` (first), `WorkIndex.tsx` (new "AI" domain, featured, cover), `home.ts` alsoProjects. Everything labelled as a concept: studies prepared, not run. Build clean (35 routes).
 
+- **Résumé alignment (Dec 2026)**: site matches the December résumé: headline, 10 years, 9+ designers; NoCode → Flexbuild.io and EHR → FlexEHR (key projects); NoCode and design-systems studies keep only résumé figures (design-systems study rewritten around the Moving Walls 7-product system); unattributed testimonials and unsourced About leadership figures removed; `/resume` mirrors the PDF; old PM-titled PDF path redirects (`next.config.ts`); canonical domain fixed to vivekdesign.netlify.app. New case studies: Bloom Our Earth (live) and ohworks (not yet public; **ohworks.com is an unrelated company**). `/work` = "Start here" five, client work, then labelled concepts. MW-Inventory gained "When the agent gets it wrong".
+- **Dashboard shell (Dec 2026)**: left menu, sticky top bar, page, pinned footer, site-wide agent on the right (`src/components/shell/`, `src/components/agent/Agent.tsx`). Old `Navbar.tsx` deleted; the agent moved out of the home page.
+- **Fewer clicks, less text (Dec 2026)**: phone tab bar (Home, Work, Ask, Résumé, Contact); "Next case study" + ‹ n / N › in the top bar (reading order in `src/lib/work/start-here.ts`); email + copy in the footer; career timeline (`CareerTimeline`, data in `src/lib/career.ts`), résumé number tiles, flagship Problem → Approach → Result strip; `/work` cards: whole card clickable, no tags, two-line descriptions.
+- **Deploy fixes (Dec 2026)**: IBM Plex Sans on `/work/ohworks` loads from a stylesheet link (next/font/google fails for it on Netlify's build servers); layout makes room for Netlify's "Powered by Netlify" badge instead of hiding it.
+
 ### In Progress
 - (none)
 
 ### Blocked
-- (none)
+- Self-hosting IBM Plex Sans needs the `@fontsource/ibm-plex-sans` package; its install was blocked by the permission system, so ask the user first.
 
 ## Key Decisions
-- Experiments page: inline data, single page without detail routes (no MDX needed)
-- Forma research page: all data from real Forma docs, interactive elements (expandable layers, filterable use cases, clickable personas)
-- Design system studio: CSS custom variables on wrapper div + inline style references for dynamic customization — avoids context/prop threading overhead
-- StudioPanel: right-side floating panel with collapsible toggle in toolbar — keeps canvas clean when not in use
-- Split view: two independent theme objects rendered side-by-side when toggled — second domain/palette pickers in StudioPanel
-- `SectionRenderer` component keeps section logic DRY — single switch instead of 8 conditionals both in single view and split view
-- `SliderControl` accepts `colors` prop to avoid closure scope issues
+- **App shell**: column widths are CSS variables on `<html>` (`--sb-w`, `--ag-w`, `--gutter`, `--footer-h`, `--badge-w/h`), set by media queries plus `data-sb` / `data-ag`; rules in the APP SHELL section of `globals.css`. Side columns are sticky and the page scrolls normally (print, deep links and Lenis keep working). Fixed layers line up with the main column via those variables.
+- Breakpoints: < 1024 drawer + tab bar + agent sheet; 1024–1279 icon menu, agent rail; 1280–1535 open menu, agent rail (opens over the page); ≥ 1536 agent docked. Collapse choices persist in localStorage, read through `useStoredPref`.
+- **Agent**: one conversation for the whole site; knows the page (`pageInfos()` in `src/lib/agent/pages.ts`, computed on the server in the root layout). Questions go to Claude (`/api/agent`, told the current path) with scripted fallbacks (`pageReply`, then the site script); anything that acts (tour, tailoring, drafts, time slots) stays scripted.
+- **Netlify badge**: never hidden (plan requirement); `:root:has(#nl-badge-frame)` reserves its 202 × 64 corner.
+- Hero and other wide layouts use container queries (`@container`), because the main column is narrower than the viewport.
 
-## Next Steps
-1. Polish any edge cases in the studio panel (mobile responsiveness, touch sliders)
-2. Verify all section components render correctly with customized tokens
-3. Consider adding shareable URL encoding for studio state
+## Next Steps (need the user)
+1. Résumé PDF: the "OOHworks (ohworks.com)" link points to an unrelated company; Quinnox (to Oct 2021) and Slate (from Apr 2021) overlap; "own trained model" for Bloom contradicts the live site (it runs on Claude).
+2. Confirm or drop figures not on the résumé: ConstructivIQ ($1.2M ARR, 15+ contracts, 12 → 7 weeks), FlexEHR (2+ hours a shift, 7 → 2 clicks, team of 3 + 1); EV Bike (2026–present) and Construction AI (2025–26) dates overlap Moving Walls.
+3. Real (redacted) screens for the Flexbuild, ConstructivIQ and design-system cards; leadership-page notes; Japanese/RTL screens; named quotes.
+4. ohworks design system: white on #e8561f is 3.6:1 (fails AA for button text).
 
 ## Critical Context
-- Build compiles successfully — 32 static routes including `/design-system`
-- Design system page uses `"use client"` with Framer Motion animations; 6 domains × 6 palettes = 36 live theme combinations
-- Card component uses `borderRadius: "var(--ds-radius-xl, 1rem)"` and `boxShadow: "0 0 0 1px ..., 0 calc(4px * var(--ds-shadow, 1)) calc(24px * var(--ds-shadow, 1)) ..."` for floating panel look
-- Studio tokens: borderRadius, fontHeading, fontBody, baseFontSize, shadowIntensity, spacingScale, saturationShift, lightnessShift
+- Dev server: `npx next dev -p 3001` (port 3000 is another project). If dev serves stale CSS or crashes in Turbopack's code-frame printer, stop it, delete `.next/dev`, restart.
+- Netlify builds `main` on Node 20 with Turbopack; check deploys at app.netlify.com/projects/vivekdesign/deploys. `next/font/google` with width-axis variable fonts (IBM Plex Sans) fails there even when local builds pass.
+- 59 static pages; verify with `npx tsc --noEmit`, `npx eslint src` (clean) and `npx next build`.
 
 ## Relevant Files
-- `src/app/design-system/page.tsx`: main studio page (~1725 lines) — toolbar, tool palette, StudioPanel, SectionRenderer, split view, CSS variable wrapper, 8 section components
-- `src/app/design-system/layout.tsx`: metadata for design system page (removed notFound)
-- `src/lib/design-system/types.ts`: DesignSystem, ColorPalette, ResearchEntry, StudioTokens interfaces + defaults
-- `src/lib/design-system/domains.ts`: 6 domain definitions (OOH, Data Science, AI, Design Engineering, FinTech, Consumer)
-- `src/lib/design-system/palettes.ts`: 6 color palette definitions
-- `src/lib/design-system/research.ts`: research entries per domain (rationale, decisions, references, tradeoffs)
-- `src/app/research/forma/page.tsx`: Forma research page (emojis replaced, duplicate key fixed)
-- `src/components/Navbar.tsx`: nav links (Experiments removed, DS Lab added)
-- `src/app/layout.tsx`: overflow-x-clip wrapper for scroll fix
-- `src/app/experiments/page.tsx`: 16 experiments in 4 categories with filtering (still accessible at /experiments)
+- `src/components/shell/AppShell.tsx`: shell, top bar (breadcrumb, prev/next), drawer, "Next case study"
+- `src/components/shell/Sidebar.tsx`, `src/components/shell/toc.ts`: menu, "On this page", media/preference hooks
+- `src/components/agent/Agent.tsx`: agent provider, docked panel/rail/sheet, turns, cards
+- `src/components/Footer.tsx`: pinned desktop bar + phone tab bar
+- `src/lib/agent/` (`script.ts`, `pages.ts`, `knowledge.ts`, `model.ts`) and `src/app/api/agent/route.ts`
+- `src/lib/site.ts` (headline, résumé path, domain), `src/lib/career.ts`, `src/lib/home.ts`, `src/lib/work/start-here.ts`, `src/lib/work/index.ts`, `src/lib/work/project-data.ts`
+- `src/app/globals.css`: APP SHELL section

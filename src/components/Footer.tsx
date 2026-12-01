@@ -62,7 +62,7 @@ function CopyEmail() {
 
 function DesktopBar() {
   return (
-    <div className="container-premium hidden h-full items-center justify-between gap-4 text-caption lg:flex">
+    <div className="shell-footer-inner container-premium hidden h-full items-center justify-between gap-4 text-caption lg:flex">
       <p className="flex min-w-0 items-center gap-3 text-muted">
         <span className="whitespace-nowrap">© {new Date().getFullYear()} Vivekanand Choudhari</span>
         <span aria-hidden="true" className="h-3 w-px bg-border-strong" />

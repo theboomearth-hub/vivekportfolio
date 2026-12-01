@@ -337,6 +337,9 @@ html.lenis body {
   --ag-open: 380px;
   --topbar-h: 56px;
   --footer-h: 60px; /* the tab bar on phones and tablets; 44px bar from 1024px */
+  /* Netlify's free-plan badge (an iframe it injects, fixed bottom-right, 202 × 64). Zero when it isn't there. */
+  --badge-w: 0px;
+  --badge-h: 0px;
   --gutter: 24px;
 }
 @media (min-width: 640px) {
@@ -355,6 +358,12 @@ html.lenis body {
 }
 @media (min-width: 1536px) {
   :root:not([data-ag="closed"]) { --ag-w: var(--ag-open); }
+}
+
+/* Make room for the Netlify badge instead of hiding it: the plan requires it, and it sits above everything. */
+:root:has(#nl-badge-frame) {
+  --badge-w: 202px;
+  --badge-h: 64px;
 }
 
 .shell { min-height: 100dvh; }
@@ -416,7 +425,7 @@ html.lenis body {
   :root:not([data-ag="closed"]) .shell-agent-panel {
     display: flex;
     position: absolute;
-    inset: 0;
+    inset: 0 0 var(--badge-h) 0; /* the composer stays clear of the badge */
     border-left: 1px solid var(--color-border);
   }
 }
@@ -428,7 +437,7 @@ html.lenis body {
     z-index: 85;
     top: 12px;
     right: 12px;
-    bottom: 12px;
+    bottom: calc(12px + var(--badge-h));
     width: min(420px, calc(100vw - 24px));
     border-radius: 16px;
     box-shadow: 0 0 0 1px var(--color-border-strong), 0 30px 80px -24px rgb(15 15 16 / 0.25);
@@ -440,7 +449,7 @@ html.lenis body {
     top: auto;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: var(--badge-h);
     width: auto;
     height: 88dvh;
     border-radius: 16px 16px 0 0;
@@ -462,8 +471,16 @@ html.lenis body {
   position: sticky;
   bottom: 0;
   z-index: 30;
-  height: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px) + var(--footer-badge, 0px));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--footer-badge, 0px));
+}
+/* Phones and tablets: the tab bar sits above the badge, so no tab is ever covered. */
+@media (max-width: 1023.98px) {
+  :root:has(#nl-badge-frame) { --footer-badge: var(--badge-h); }
+}
+/* Desktop: the footer's links stop short of the badge where it reaches into the main column. */
+@media (min-width: 1024px) {
+  .shell-footer-inner { padding-right: max(var(--gutter), calc(var(--badge-w) - var(--ag-w) + 16px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

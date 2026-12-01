@@ -27,7 +27,7 @@ export default function BackToTop() {
       // Hidden buttons leave the tab order too, not just the screen.
       tabIndex={isVisible ? 0 : -1}
       aria-hidden={!isVisible}
-      className={`fixed bottom-[calc(var(--footer-h)+16px)] right-[calc(var(--ag-w)+20px)] sm:right-[calc(var(--ag-w)+32px)] z-40 w-11 h-11 rounded-full bg-surface border border-border text-muted hover:text-foreground hover:border-accent/40 transition-all duration-300 ${
+      className={`fixed bottom-[calc(var(--footer-h)+var(--badge-h)+16px)] right-[calc(var(--ag-w)+20px)] sm:right-[calc(var(--ag-w)+32px)] z-40 w-11 h-11 rounded-full bg-surface border border-border text-muted hover:text-foreground hover:border-accent/40 transition-all duration-300 ${
         isVisible
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 translate-y-2 pointer-events-none"

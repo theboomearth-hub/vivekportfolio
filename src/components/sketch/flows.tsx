@@ -45,7 +45,7 @@ export function StepStrip({ steps }: { steps: { label: string; title: string; te
     <DrawOnView>
       <ol className={`grid gap-4 ${bp.ol}`}>
         {steps.map((s, i) => (
-          <li key={s.label} className={`flex min-w-0 flex-col ${bp.li}`}>
+          <li key={`${s.label}-${s.title}`} className={`flex min-w-0 flex-col ${bp.li}`}>
             {(() => {
               const body = (
                 <>

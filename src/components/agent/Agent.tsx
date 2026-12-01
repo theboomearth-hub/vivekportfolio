@@ -413,7 +413,7 @@ export function AgentProvider({ children, pages }: { children: ReactNode; pages:
                 role="region"
                 aria-label="Guided tour"
                 style={MAIN_CENTRE}
-                className="fixed bottom-[calc(var(--footer-h)+12px)] z-[76] flex w-[min(640px,calc(100vw-var(--sb-w)-var(--ag-w)-24px))] -translate-x-1/2 flex-wrap items-center gap-x-3.5 gap-y-2 rounded-[14px] bg-foreground py-2.5 pl-4 pr-2.5 text-background shadow-[0_16px_40px_-12px_rgb(15_15_16/0.4)] sm:flex-nowrap"
+                className="fixed bottom-[calc(var(--footer-h)+var(--badge-h)+12px)] z-[76] flex w-[min(640px,calc(100vw-var(--sb-w)-var(--ag-w)-24px))] -translate-x-1/2 flex-wrap items-center gap-x-3.5 gap-y-2 rounded-[14px] bg-foreground py-2.5 pl-4 pr-2.5 text-background shadow-[0_16px_40px_-12px_rgb(15_15_16/0.4)] sm:flex-nowrap"
               >
                 <span className="whitespace-nowrap font-mono text-xs">
                   {tourStop + 1} / {TOUR.length}
