@@ -21,7 +21,7 @@ export function FlowRows({ head, rows, emphasis = -1 }: { head: string[]; rows: 
           <li key={i} className={`sk-fade grid gap-3 rounded-2xl bg-background p-4 ring-1 ring-border ring-inset md:bg-transparent md:p-0 md:ring-0 ${grid}`} style={{ ...vars, ...sk(i) }}>
             {r.map((c, j) => (
               <div key={j} className="relative grid gap-1">
-                <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted md:hidden">{head[j]}</span>
+                <span className="font-mono text-xs uppercase tracking-[0.06em] text-muted md:hidden">{head[j]}</span>
                 <p className={`text-compact break-words md:flex md:h-full md:items-center md:rounded-xl md:px-4 md:py-3.5 md:ring-1 md:ring-inset ${j === emphasis ? "font-medium md:bg-accent-light/50 md:ring-accent/25" : j === 0 ? "md:bg-background md:ring-border" : "text-muted md:bg-background md:ring-border"}`}>{c}</p>
                 {j < r.length - 1 && <SketchArrow className="absolute top-1/2 -right-8 hidden h-4 w-7 -translate-y-1/2 text-muted md:block" i={i} />}
               </div>
@@ -80,7 +80,7 @@ export function BeforeAfter({ before, after }: { before: { label: string; title?
         {p.doodle && <span className="h-12 w-12 shrink-0 text-foreground">{p.doodle}</span>}
         <p className={`font-mono text-xs uppercase tracking-[0.06em] ${isAfter ? "text-accent" : "text-muted"}`}>{p.label}</p>
       </div>
-      {p.title && <p className="text-[clamp(1.15rem,1.8vw,1.35rem)] leading-snug tracking-[-0.015em]">{p.title}</p>}
+      {p.title && <p className="text-subtitle leading-snug tracking-[-0.015em]">{p.title}</p>}
       <ul className="grid gap-2.5">
         {p.items.map((it, n) => (
           <li key={n} className="flex gap-3 text-compact">

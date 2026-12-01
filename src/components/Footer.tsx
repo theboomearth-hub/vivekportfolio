@@ -92,7 +92,7 @@ function DesktopBar() {
 function TabBar() {
   const pathname = usePathname() ?? "/";
   const { openAgent, open } = useAgent();
-  const tab = "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-none transition-colors";
+  const tab = "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-xs leading-none transition-colors";
   const on = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
   const cls = (active: boolean) => `${tab} ${active ? "text-foreground" : "text-muted hover:text-foreground"}`;
   return (

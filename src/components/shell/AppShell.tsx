@@ -299,7 +299,7 @@ function NextCase({ pathname, pages, order }: { pathname: string; pages: PageCon
         </p>
         <Link href={next.href} className="group mt-5 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-10">
           <div className="min-w-0">
-            <p className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-accent">{next.label}</p>
+            <p className="text-title font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-accent">{next.label}</p>
             {next.summary && <p className="mt-3 line-clamp-2 max-w-[52ch] text-muted">{next.summary}</p>}
             <span className="mt-5 inline-flex items-center gap-2 font-medium underline decoration-foreground underline-offset-[6px] group-hover:text-accent group-hover:decoration-accent">
               Read it

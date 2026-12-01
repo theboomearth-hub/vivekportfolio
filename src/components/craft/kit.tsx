@@ -71,7 +71,7 @@ export function Btn({ kind = "primary", active = false, className = "", ...props
 export function Readout({ value, label, note }: { value: React.ReactNode; label: string; note?: React.ReactNode }) {
   return (
     <div className="rounded-xl bg-surface p-4">
-      <p className="text-[clamp(1.5rem,2.6vw,1.875rem)] font-medium leading-none tracking-[-0.02em] tabular-nums">{value}</p>
+      <p className="text-title font-medium leading-none tracking-[-0.02em] tabular-nums">{value}</p>
       <p className="mt-2 text-sm">{label}</p>
       {note && <p className="mt-1 text-caption text-muted">{note}</p>}
     </div>

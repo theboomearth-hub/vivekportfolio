@@ -38,7 +38,7 @@ export function StatTiles({ items, cols = "sm:grid-cols-2 lg:grid-cols-4" }: { i
     <DrawOnView className={`grid gap-4 ${cols} [&>*]:min-w-0`}>
       {items.map((s, i) => (
         <div key={s.label} className="sk-fade rounded-2xl bg-background p-5 ring-1 ring-border ring-inset" style={sk(i)}>
-          <p className="relative inline-block text-[clamp(1.75rem,3vw,2.25rem)] font-medium leading-none tracking-[-0.03em] tabular-nums">
+          <p className="relative inline-block text-title font-medium leading-none tracking-[-0.03em] tabular-nums">
             <CountUp value={s.value} />
             <UnderlineMark className="absolute -bottom-2.5 left-0 h-2.5 w-full" i={i + 1} />
           </p>
@@ -77,7 +77,7 @@ export function MarketCircles({ rings, note }: { rings: { name: string; value: s
           <li key={ring.name} className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-4 border-t border-border pt-4">
             <p className={`font-mono text-xs uppercase tracking-[0.06em] ${i === 0 ? "text-accent" : "text-muted"}`}>{ring.name}</p>
             <div>
-              <p className="text-[clamp(1.4rem,2.4vw,1.75rem)] font-medium leading-none tracking-[-0.02em] tabular-nums">{ring.size}</p>
+              <p className="text-title font-medium leading-none tracking-[-0.02em] tabular-nums">{ring.size}</p>
               <p className="mt-1.5 text-compact">{ring.value}</p>
               <p className="mt-0.5 text-caption text-muted">{ring.desc}</p>
             </div>

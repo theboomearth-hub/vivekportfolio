@@ -49,7 +49,7 @@ const index = [
 ];
 
 const sk = (i: number) => ({ "--sk-i": i }) as React.CSSProperties;
-const lensLabel = "font-mono text-[11px] uppercase tracking-[0.06em]";
+const lensLabel = "font-mono text-xs uppercase tracking-[0.06em]";
 
 /** Small marker for which hat a section is written in. */
 function Lens({ kind }: { kind: "Product" | "Design" | "Product and design" }) {
@@ -147,7 +147,7 @@ export default function TaktCase() {
           </div>
           <DrawOnView className="self-center">
             <p className={caseLabel}>Design question</p>
-            <p className="mt-3 text-[clamp(1.4rem,2.6vw,1.9rem)] leading-snug tracking-[-0.02em]">
+            <p className="mt-3 text-title leading-snug tracking-[-0.02em]">
               How might one model of four plants let anyone on any shift find, understand and act on what&apos;s happening,{" "}
               <span className="relative inline-block">in words they already use?<UnderlineMark className="absolute -bottom-2 left-0 h-3 w-full" i={4} /></span>
             </p>
@@ -187,7 +187,7 @@ export default function TaktCase() {
             />
             <DrawOnView className="self-center">
               <p className={caseLabel}>The rule</p>
-              <p className="mt-3 text-[clamp(1.25rem,2.2vw,1.6rem)] leading-snug tracking-[-0.015em]">Takt reads every level, writes only drafted work orders at level 3 after a person approves, and writes nothing below.</p>
+              <p className="mt-3 text-subtitle leading-snug tracking-[-0.015em]">Takt reads every level, writes only drafted work orders at level 3 after a person approves, and writes nothing below.</p>
             </DrawOnView>
           </div>
           <div className="mt-10"><CompareMatrix columns={landscape.columns} rows={landscape.rows} caption="My reading of each category of product, not a review of any vendor" /></div>

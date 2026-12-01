@@ -60,7 +60,7 @@ const sk = (i: number) => ({ "--sk-i": i }) as React.CSSProperties;
 /** Small tag for the status of a step: prepared, measured or waiting for participants. */
 function Status({ kind }: { kind: "Prepared" | "Needs participants" | "Measured" | "Hypothesis" }) {
   const dark = kind === "Needs participants";
-  return <p className={`mb-6 inline-flex rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] ring-1 ring-inset ${dark ? "bg-foreground text-background ring-foreground" : "bg-background text-muted ring-border"}`}>{kind}</p>;
+  return <p className={`mb-6 inline-flex rounded-full px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] ring-1 ring-inset ${dark ? "bg-foreground text-background ring-foreground" : "bg-background text-muted ring-border"}`}>{kind}</p>;
 }
 
 function Table({ head, rows, caption, minWidth = "min-w-[640px]" }: { head: string[]; rows: (string | number)[][]; caption: string; minWidth?: string }) {
@@ -131,7 +131,7 @@ export default function AmbientMemoryCase() {
         <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] [&>*]:min-w-0">
           <DrawOnView className="flex flex-col gap-4 rounded-2xl bg-foreground p-6 text-background">
             <p className="font-mono text-xs uppercase tracking-[0.06em] opacity-70">Problem statement</p>
-            <p className="text-[clamp(1.2rem,2vw,1.5rem)] leading-snug tracking-[-0.015em]">{problem}</p>
+            <p className="text-subtitle leading-snug tracking-[-0.015em]">{problem}</p>
           </DrawOnView>
           <div className="grid content-start gap-3 rounded-2xl bg-surface p-6">
             <p className={caseLabel}>Success looks like</p>
@@ -140,7 +140,7 @@ export default function AmbientMemoryCase() {
         </div>
         <DrawOnView className="mt-12 max-w-[48ch]">
           <p className={caseLabel}>Design question</p>
-          <p className="mt-3 text-[clamp(1.4rem,2.6vw,1.9rem)] leading-snug tracking-[-0.02em]">
+          <p className="mt-3 text-title leading-snug tracking-[-0.02em]">
             How might we capture a whole day without making people feel watched, and let them verify what the AI remembers{" "}
             <span className="relative inline-block">in one glance?<UnderlineMark className="absolute -bottom-2 left-0 h-3 w-full" i={4} /></span>
           </p>
@@ -232,7 +232,7 @@ export default function AmbientMemoryCase() {
             <article key={s.strand} className="sk-fade flex flex-col gap-3 rounded-2xl bg-background p-5 ring-1 ring-border ring-inset" style={sk(i)}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg">{s.strand}</h3>
-                <span className="rounded-full bg-accent-light/60 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em]">{s.strength}</span>
+                <span className="rounded-full bg-accent-light/60 px-2 py-0.5 font-mono text-xs uppercase tracking-[0.06em]">{s.strength}</span>
               </div>
               <p className="text-compact">{s.finding}</p>
               <p className="text-caption text-muted">Evidence: {s.evidence}</p>
@@ -265,7 +265,7 @@ export default function AmbientMemoryCase() {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] [&>*]:min-w-0">
           <DrawOnView className="flex flex-col gap-3 rounded-2xl bg-foreground p-6 text-background">
             <p className="font-mono text-xs uppercase tracking-[0.06em] opacity-70">North Star</p>
-            <p className="text-[clamp(1.3rem,2.2vw,1.7rem)] leading-snug tracking-[-0.015em] text-accent-light">{northStar.metric}</p>
+            <p className="text-subtitle leading-snug tracking-[-0.015em] text-accent-light">{northStar.metric}</p>
             <p className="text-compact opacity-80">{northStar.why}</p>
           </DrawOnView>
           <div className="rounded-2xl bg-background p-5 ring-1 ring-border ring-inset">
@@ -308,7 +308,7 @@ export default function AmbientMemoryCase() {
             <div key={s.name} className={`sk-fade flex flex-col gap-3 rounded-2xl p-5 ring-1 ring-inset ${s.kind === "Action" ? "bg-accent-light/45 ring-accent/30" : "bg-background ring-border"}`} style={sk(i)}>
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-lg">{s.name}</h3>
-                <span className="rounded-full bg-surface px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">{s.kind}</span>
+                <span className="rounded-full bg-surface px-2 py-0.5 font-mono text-xs uppercase tracking-[0.06em] text-muted">{s.kind}</span>
               </div>
               <p className="text-caption text-muted">{s.note}</p>
               <ul className="grid gap-1.5 border-t border-border pt-3 text-compact">{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
@@ -645,7 +645,7 @@ export default function AmbientMemoryCase() {
         <div className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] [&>*]:min-w-0">
           <DrawOnView className="rounded-2xl bg-surface p-6">
             <p className={caseLabel}>Positioning statement · candidate, to test</p>
-            <p className="mt-3 text-[clamp(1.15rem,1.8vw,1.4rem)] leading-snug tracking-[-0.01em]">{positioningStatement}</p>
+            <p className="mt-3 text-subtitle leading-snug tracking-[-0.01em]">{positioningStatement}</p>
           </DrawOnView>
           <div className="grid content-start gap-5 rounded-2xl bg-surface p-6">
             <div><p className={caseLabel}>Messaging pillars</p><ol className="mt-2 grid gap-1.5 text-compact">{pillars.map((p, i) => <li key={p}><span className="font-mono text-xs text-accent">{i + 1} </span>{p}</li>)}</ol></div>

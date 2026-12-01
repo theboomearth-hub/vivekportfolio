@@ -88,7 +88,7 @@ export default function OhworksCase() {
         </ul>
         <div className="mt-10 max-w-[44ch]">
           <p className={caseLabel}>Design question</p>
-          <p className="mt-3 text-[clamp(1.4rem,2.6vw,1.9rem)] leading-snug tracking-[-0.02em]">
+          <p className="mt-3 text-title leading-snug tracking-[-0.02em]">
             How might a buyer find and check any site in a minute, while the owner stays the seller and keeps the client?
           </p>
         </div>

@@ -189,7 +189,7 @@ export default function Sketch({ kind }: { kind: SketchKind }) {
   if (!body) return null;
   return (
     <>
-      <span className={`absolute top-1.5 right-3 z-10 rounded-full bg-background/90 px-2 py-0.5 text-[10px] leading-[14px] text-muted ring-1 ring-border sm:top-3 ${mono}`}>Stylized</span>
+      <span className={`absolute top-1.5 right-3 z-10 rounded-full bg-background/90 px-2 py-0.5 text-xs leading-[14px] text-muted ring-1 ring-border sm:top-3 ${mono}`}>Stylized</span>
       <div className={`${s.mock} flex flex-col overflow-hidden`}>{body}</div>
     </>
   );

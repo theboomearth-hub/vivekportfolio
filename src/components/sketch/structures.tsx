@@ -3,6 +3,25 @@ import { Frown, SketchArrow, Spark, Tick } from "@/components/sketch/glyphs";
 
 const sk = (i: number) => ({ "--sk-i": i }) as React.CSSProperties;
 
+/** A code identifier that may wrap only after an underscore (get_campaign_ / confidence), never inside a word. */
+function Ident({ name }: { name: string }) {
+  const parts = name.split("_");
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {i < parts.length - 1 && (
+            <>
+              _<wbr />
+            </>
+          )}
+        </span>
+      ))}
+    </>
+  );
+}
+
 /**
  * An autonomy ladder: each rung lets the agent do more, and needs more from the person.
  * Drawn as rising steps on wide screens, a plain list on phones.
@@ -59,7 +78,7 @@ export function Pipeline({ stages }: { stages: { name: string; text?: string; it
             {s.text && <p className="text-compact text-muted">{s.text}</p>}
             {s.items.length > 0 && (
               <ul className="mt-1 flex flex-wrap gap-1.5">
-                {s.items.map((t) => <li key={t} className="max-w-full rounded-md bg-surface px-2 py-1 font-mono text-[11px] ring-1 ring-border ring-inset [overflow-wrap:anywhere]">{t}</li>)}
+                {s.items.map((t) => <li key={t} className="max-w-full rounded-md bg-surface px-2 py-1 font-mono text-xs ring-1 ring-border ring-inset [overflow-wrap:normal]"><Ident name={t} /></li>)}
               </ul>
             )}
           </li>
@@ -110,13 +129,13 @@ export function StackDiagram({ layers, taper = true }: { layers: { name: string;
             <span className="h-10 w-10 text-foreground">{l.doodle}</span>
             <div className="self-center">
               <p className="text-lg leading-snug">{l.name}</p>
-              {l.tag && <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">{l.tag}</p>}
+              {l.tag && <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.06em] text-muted">{l.tag}</p>}
             </div>
             <div className="col-span-2 self-center sm:col-span-1">
               <p className="text-compact text-muted">{l.text}</p>
               {l.items && l.items.length > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {l.items.map((t) => <li key={t} className="rounded-md bg-surface px-2 py-1 font-mono text-[11px] ring-1 ring-border ring-inset">{t}</li>)}
+                  {l.items.map((t) => <li key={t} className="max-w-full rounded-md bg-surface px-2 py-1 font-mono text-xs ring-1 ring-border ring-inset [overflow-wrap:normal]"><Ident name={t} /></li>)}
                 </ul>
               )}
             </div>
@@ -152,23 +171,23 @@ export function DecisionTree({ context, options, choice, result }: { context: st
   return (
     <DrawOnView className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.1fr)_auto_minmax(0,1fr)] lg:items-center">
       <div className="sk-fade rounded-xl bg-background p-4 ring-1 ring-border ring-inset" style={sk(0)}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">Context</p>
+        <p className="font-mono text-xs uppercase tracking-[0.06em] text-muted">Context</p>
         <p className="mt-1 text-compact">{context}</p>
       </div>
       <SketchArrow className="mx-auto h-5 w-8 rotate-90 text-muted lg:rotate-0" i={1} />
       <div className="grid gap-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">Options weighed</p>
+        <p className="font-mono text-xs uppercase tracking-[0.06em] text-muted">Options weighed</p>
         {options.map((o, i) => (
           <p key={i} className="sk-fade rounded-lg border border-dashed border-border-strong px-3 py-2 text-caption text-muted" style={sk(2 + i)}>{o}</p>
         ))}
         <div className="sk-fade relative rounded-xl bg-accent-light/50 p-4 ring-1 ring-accent/30 ring-inset" style={sk(2 + options.length)}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-accent">The call</p>
+          <p className="font-mono text-xs uppercase tracking-[0.06em] text-accent">The call</p>
           <p className="mt-1 text-compact">{choice}</p>
         </div>
       </div>
       <SketchArrow className="mx-auto h-5 w-8 rotate-90 text-muted lg:rotate-0" i={3 + options.length} />
       <div className="sk-fade rounded-xl bg-background p-4 ring-1 ring-border ring-inset" style={sk(4 + options.length)}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">Result</p>
+        <p className="font-mono text-xs uppercase tracking-[0.06em] text-muted">Result</p>
         <p className="mt-1 text-compact">{result}</p>
       </div>
     </DrawOnView>

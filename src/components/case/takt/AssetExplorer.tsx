@@ -34,7 +34,7 @@ function TreeView({ nodes, open, toggle, selected, select, depth = 0 }: { nodes:
             >
               <svg viewBox="0 0 24 24" className={`h-3.5 w-3.5 shrink-0 text-muted transition-transform ${open.has(node.id) ? "rotate-90" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
               <span className="min-w-0 flex-1 truncate">{node.label}</span>
-              <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted">{node.count}</span>
+              <span className="shrink-0 font-mono text-xs tabular-nums text-muted">{node.count}</span>
             </button>
             {open.has(node.id) && node.children && <TreeView nodes={node.children} open={open} toggle={toggle} selected={selected} select={select} depth={depth + 1} />}
           </li>
@@ -177,7 +177,7 @@ export default function AssetExplorer() {
             {LENSES.map((l) => (
               <button key={l.id} type="button" aria-pressed={lens === l.id} onClick={() => switchLens(l.id)} className={`grid min-h-11 content-center rounded-lg px-2 text-center ${lens === l.id ? "bg-foreground text-background" : "hover:bg-surface"}`}>
                 <span className="text-sm font-medium">{l.label}</span>
-                <span className={`hidden text-[11px] sm:block ${lens === l.id ? "opacity-75" : "text-muted"}`}>{l.hint}</span>
+                <span className={`hidden text-xs sm:block ${lens === l.id ? "opacity-75" : "text-muted"}`}>{l.hint}</span>
               </button>
             ))}
           </div>

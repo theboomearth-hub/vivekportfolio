@@ -87,7 +87,7 @@ export default function BloomOurEarthCase() {
         </ul>
         <div className="mt-10 max-w-[44ch]">
           <p className={caseLabel}>Design question</p>
-          <p className="mt-3 text-[clamp(1.4rem,2.6vw,1.9rem)] leading-snug tracking-[-0.02em]">
+          <p className="mt-3 text-title leading-snug tracking-[-0.02em]">
             How might a company run a programme its people keep doing, and report it without ever saying more than the evidence?
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function BloomOurEarthCase() {
               <li key={d.title} className={`grid items-center gap-8 lg:gap-14 ${isPhone ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"} [&>*]:min-w-0`}>
                 <div className={i % 2 === 1 && !isPhone ? "lg:order-2" : ""}>
                   <p className="font-mono text-xs tracking-[0.06em] text-accent">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-2 text-[clamp(1.3rem,2.2vw,1.6rem)] leading-snug">{d.title}</h3>
+                  <h3 className="mt-2 text-subtitle leading-snug">{d.title}</h3>
                   <p className="mt-4 text-compact leading-relaxed">{d.choice}</p>
                   <p className="mt-3 text-compact leading-relaxed text-muted">
                     <span className="font-medium text-foreground">Why: </span>

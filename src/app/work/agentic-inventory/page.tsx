@@ -91,7 +91,7 @@ export default function AgenticInventoryCase() {
               <Doodle name="chat" className="h-12 w-12 text-foreground" i={3} />
               <p className="font-mono text-xs uppercase tracking-[0.06em] text-accent">After · one conversation</p>
             </div>
-            <p className="text-[clamp(1.25rem,2vw,1.5rem)] leading-snug tracking-[-0.02em]">“What do you want to do?”</p>
+            <p className="text-subtitle leading-snug tracking-[-0.02em]">“What do you want to do?”</p>
             <p className="mt-auto text-compact text-muted">An agent with a typed tool for every step of the campaign, and an interface that shows each result in the shape the decision needs.</p>
           </div>
         </DrawOnView>

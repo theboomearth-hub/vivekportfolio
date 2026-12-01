@@ -316,7 +316,7 @@ export default function HomePage() {
                     <span aria-hidden="true" className={`${s.frame} ${s.frameCard}`}>
                       {card.screen ? (
                         <>
-                          <span className="absolute top-1.5 right-3 z-10 rounded-full bg-background/90 px-2 py-0.5 font-mono text-[10px] leading-[14px] text-muted ring-1 ring-border sm:top-3">
+                          <span className="absolute top-1.5 right-3 z-10 rounded-full bg-background/90 px-2 py-0.5 font-mono text-xs leading-[14px] text-muted ring-1 ring-border sm:top-3">
                             {card.screen.label}
                           </span>
                           <span className={s.mock}>

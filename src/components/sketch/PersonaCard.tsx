@@ -39,7 +39,7 @@ export default function PersonaCard({ persona, i = 0 }: { persona: Persona; i?: 
             />
           ))}
         </div>
-        <p className="absolute top-4 left-4 rounded-full bg-background px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-muted ring-1 ring-border">
+        <p className="absolute top-4 left-4 rounded-full bg-background px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] text-muted ring-1 ring-border">
           {persona.role}
         </p>
       </div>

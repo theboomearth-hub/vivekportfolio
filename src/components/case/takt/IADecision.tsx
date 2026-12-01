@@ -7,7 +7,7 @@ import DrawOnView from "@/components/sketch/DrawOnView";
 import { Cross, SketchArrow, Tick } from "@/components/sketch/glyphs";
 
 type Option = { title: string; text: string; why: string; chosen: boolean };
-const label = "font-mono text-[11px] uppercase tracking-[0.06em]";
+const label = "font-mono text-xs uppercase tracking-[0.06em]";
 const sk = (i: number) => ({ "--sk-i": i }) as React.CSSProperties;
 
 export default function IADecision({ context, options, choice, result }: { context: string; options: Option[]; choice: string; result: string }) {

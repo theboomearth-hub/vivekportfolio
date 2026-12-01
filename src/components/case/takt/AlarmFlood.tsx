@@ -110,7 +110,7 @@ export default function AlarmFlood() {
               <div className="h-full rounded-full bg-background transition-[width] duration-150" style={{ width: `${Math.min(100, (visible.length / 40) * 100)}%` }} />
               {[1, 2, 10].map((v) => <span key={v} className="absolute top-0 h-full w-px bg-accent" style={{ left: `${(v / 40) * 100}%` }} />)}
             </div>
-            <p className="font-mono text-[11px] opacity-70">Marks: 1 acceptable · 2 most manageable · 10 a flood. Tonight: {visible.length}, {Math.round(visible.length / 2)}× the manageable rate.</p>
+            <p className="font-mono text-xs opacity-70">Marks: 1 acceptable · 2 most manageable · 10 a flood. Tonight: {visible.length}, {Math.round(visible.length / 2)}× the manageable rate.</p>
           </div>
         </div>
 

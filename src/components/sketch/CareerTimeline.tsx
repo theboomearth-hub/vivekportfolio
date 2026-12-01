@@ -18,7 +18,7 @@ export default function CareerTimeline({ detailed = false, className = "" }: { d
                 <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${now ? "bg-accent ring-4 ring-accent/15" : "bg-foreground"}`} />
                 <span className={`ml-1.5 h-px flex-1 ${last ? "border-t border-dashed border-accent bg-transparent" : "bg-border-strong"}`} />
               </div>
-              <p className={`mt-2.5 font-mono text-[11px] tracking-[0.04em] ${now ? "text-accent" : "text-muted"}`}>
+              <p className={`mt-2.5 font-mono text-xs tracking-[0.04em] ${now ? "text-accent" : "text-muted"}`}>
                 {c.from}
                 {now ? " · now" : ""}
               </p>

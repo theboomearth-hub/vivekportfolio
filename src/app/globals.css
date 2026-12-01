@@ -86,24 +86,33 @@
    JetBrains Mono only for labels, codes and numbers in tables. Use these roles, not
    pixel values; 12px is the floor, and sentences are never smaller than 14px.
 
-     h1          36→60px  base h1 style (no size classes on h1)
-     display     32→48px  text-display   closing calls to action, pull quotes
-     h2          26→32px  base h2 style  section titles
-     h3          20→24px  base h3 style, or text-lg for card titles
+     h1          36→56px  base h1 style (no size classes on h1)
+     display     32→44px  text-display   closing calls to action, pull quotes
+     h2 / title  24→32px  base h2 style, or text-title for big numbers and lead lines
+     h3 / sub    19→24px  base h3 style, or text-subtitle (text-lg for card titles)
      lead        18px     text-lg
      body        16px     text-base
      compact     15px     text-compact   dense body: cards, lists, tables
      ui          14px     text-sm        secondary text, controls
      caption     13px     text-caption   captions, metadata
-     label       12px     text-xs        mono uppercase labels (tracking 0.06em), codes, chips */
+     label       12px     text-xs        mono uppercase labels (tracking 0.06em), codes, chips
+
+   Fluid sizes follow the main column (--main-w), not the viewport: the menu and the agent share the row.
+   Paragraphs stop at about 75 characters a line. Tiny text inside decorative mock screens is exempt. */
 @theme {
-  --text-display: clamp(2rem, 4.2vw, 3rem);
+  --text-display: clamp(2rem, calc(var(--main-w) * 0.04), 2.75rem);
   --text-display--line-height: 1.1;
   --text-display--letter-spacing: -0.022em;
   --text-compact: 0.9375rem;
   --text-compact--line-height: 1.6;
   --text-caption: 0.8125rem;
   --text-caption--line-height: 1.5;
+  --text-title: clamp(1.5rem, calc(var(--main-w) * 0.028), 2rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.018em;
+  --text-subtitle: clamp(1.2rem, calc(var(--main-w) * 0.02), 1.5rem);
+  --text-subtitle--line-height: 1.3;
+  --text-subtitle--letter-spacing: -0.012em;
 }
 
 :root {
@@ -225,18 +234,18 @@ html.lenis body {
      Pages that set their own size/weight classes still win (utilities layer). */
   h1 {
     font-family: var(--font-display), system-ui, sans-serif;
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-size: clamp(2.25rem, calc(var(--main-w) * 0.05), 3.5rem);
     font-weight: 500;
     line-height: 1.08;
     letter-spacing: -0.025em; /* Poppins is geometric: less negative tracking than Inter needed */
   }
 
   h2 {
-    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    font-size: var(--text-title);
   }
 
   h3 {
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-size: var(--text-subtitle);
   }
 
   h4 {
@@ -264,6 +273,17 @@ html.lenis body {
 
   h1, h2, h3 {
     text-wrap: balance;
+  }
+
+  /* Comfortable measure: about 75 characters a line, and no one-word last lines. Flex and grid paragraphs are
+     layout rows, not prose, so they're left alone; size utilities (max-w-*) still win from the utilities layer. */
+  p:where(:not(.flex, .inline-flex, .grid)) {
+    max-width: 75ch;
+    text-wrap: pretty;
+  }
+  :where(.text-center) p,
+  p.text-center {
+    margin-inline: auto;
   }
 
   /* Inline emphasis uses the heading weight, not browser bold. */
@@ -340,6 +360,8 @@ html.lenis body {
   /* Netlify's free-plan badge (an iframe it injects, fixed bottom-right, 202 × 64). Zero when it isn't there. */
   --badge-w: 0px;
   --badge-h: 0px;
+  /* The main column's width: fluid type scales with this, not with the viewport. */
+  --main-w: calc(100vw - var(--sb-w) - var(--ag-w));
   --gutter: 24px;
 }
 @media (min-width: 640px) {

@@ -52,7 +52,7 @@ const itemClass = (active: boolean) =>
     active ? "bg-surface font-medium text-foreground" : "text-muted hover:bg-surface hover:text-foreground"
   }`;
 
-const groupLabel = "sb-wide px-[10px] pb-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-muted";
+const groupLabel = "sb-wide px-[10px] pb-1.5 font-mono text-xs uppercase tracking-[0.06em] text-muted";
 
 /** The page's sections, and which one is being read. Re-read after each navigation. */
 function useOutline(pathname: string) {
@@ -140,7 +140,7 @@ export default function Sidebar({
                 </Link>
                 {href === "/work" && (
                   <div className="sb-wide mb-2 mt-1 ml-[18px] border-l border-border pl-3">
-                    <p className="pb-1 pt-1 text-[11px] font-medium uppercase tracking-[0.06em] text-muted">Start here</p>
+                    <p className="pb-1 pt-1 text-xs font-medium uppercase tracking-[0.06em] text-muted">Start here</p>
                     <ul className="grid">
                       {START_HERE.map((c) => {
                         const cur = pathname === `/work/${c.slug}`;
@@ -156,7 +156,7 @@ export default function Sidebar({
                             >
                               <span className="truncate">{c.label}</span>
                               {c.status === "Live" && (
-                                <span className="inline-flex shrink-0 items-center gap-1 text-[11px] text-accent">
+                                <span className="inline-flex shrink-0 items-center gap-1 text-xs text-accent">
                                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                                   Live
                                 </span>

@@ -43,7 +43,7 @@ export function DirectionCards() {
         <article key={d.id} className={`sk-fade flex flex-col gap-4 rounded-2xl bg-background p-5 ring-1 ring-inset ${d.chosen ? "ring-accent" : "ring-border"}`} style={sk(i)}>
           <div className="flex items-center justify-between gap-3">
             <p className="font-mono text-xs uppercase tracking-[0.06em] text-muted">{d.id} · {d.name}</p>
-            {d.chosen && <span className="rounded-full bg-accent-light/60 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-foreground">Chosen as base</span>}
+            {d.chosen && <span className="rounded-full bg-accent-light/60 px-2 py-0.5 font-mono text-xs uppercase tracking-[0.06em] text-foreground">Chosen as base</span>}
           </div>
           <div className="rounded-xl p-5" style={{ background: d.bg, color: d.fg }} aria-hidden="true">
             <div className="flex gap-2">{d.dots.map((c) => <span key={c} className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: c }} />)}</div>
@@ -72,7 +72,7 @@ export function TokenSwatches() {
         <div key={t.name} className="sk-fade grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-xl bg-background px-3 py-2 ring-1 ring-border ring-inset" style={sk(Math.min(i, 10))}>
           <p className="truncate font-mono text-xs">{t.name}</p>
           {(["light", "dark"] as const).map((m) => (
-            <p key={m} className="flex items-center gap-1.5 font-mono text-[11px] text-muted" title={`${m}: ${t[m]}`}>
+            <p key={m} className="flex items-center gap-1.5 font-mono text-xs text-muted" title={`${m}: ${t[m]}`}>
               <span aria-hidden="true" className="h-5 w-5 rounded-md ring-1 ring-border-strong" style={{ background: t[m] }} />
               <span className="sr-only">{m} </span>{t[m].replace("#", "")}
             </p>
@@ -92,7 +92,7 @@ export function ContrastTable() {
         <span className="inline-flex items-center gap-2">
           <span aria-hidden="true" className="inline-flex h-7 w-10 items-center justify-center rounded-md text-xs font-medium ring-1 ring-border-strong" style={{ background: c.bg, color: c.fg }}>Aa</span>
           <span className="font-mono text-sm tabular-nums">{c.ratio.toFixed(1)}:1</span>
-          <span className={`rounded-full px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] ${pass ? "bg-accent-light/60 text-foreground" : "bg-foreground text-background"}`}>{pass ? "Pass" : "Fail"}</span>
+          <span className={`rounded-full px-2 py-0.5 font-mono text-xs uppercase tracking-[0.06em] ${pass ? "bg-accent-light/60 text-foreground" : "bg-foreground text-background"}`}>{pass ? "Pass" : "Fail"}</span>
         </span>
       </td>
     );

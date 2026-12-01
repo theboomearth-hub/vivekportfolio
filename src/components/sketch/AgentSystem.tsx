@@ -99,7 +99,7 @@ export default function AgentSystem({ steps, caption }: { steps: Step[]; caption
       <ol className="grid gap-3 lg:sr-only">
         {steps.map((s, i) => (
           <li key={i} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1">
-            <span className={`mt-0.5 inline-flex h-6 items-center justify-self-start rounded-full px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] ${s.lane === "code" ? "bg-foreground text-background" : s.lane === "model" ? "bg-accent-light text-foreground" : "text-foreground ring-1 ring-border-strong ring-inset"}`}>
+            <span className={`mt-0.5 inline-flex h-6 items-center justify-self-start rounded-full px-2.5 font-mono text-xs uppercase tracking-[0.06em] ${s.lane === "code" ? "bg-foreground text-background" : s.lane === "model" ? "bg-accent-light text-foreground" : "text-foreground ring-1 ring-border-strong ring-inset"}`}>
               {LANES.find((l) => l.id === s.lane)!.label}
             </span>
             <span className="text-compact">{s.text}</span>
