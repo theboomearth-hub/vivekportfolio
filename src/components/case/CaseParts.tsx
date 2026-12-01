@@ -105,7 +105,7 @@ export function Section({
   tone?: "plain" | "tint";
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-24 py-24 md:py-28 ${tone === "tint" ? "bg-surface" : "border-t border-border"}`}>
+    <section id={id} data-toc={eyebrow} aria-labelledby={`${id}-title`} className={`scroll-mt-24 py-24 md:py-28 ${tone === "tint" ? "bg-surface" : "border-t border-border"}`}>
       <div className="container-premium">
         {/* The heading block rises in once, eyebrow first. */}
         <DrawOnView>

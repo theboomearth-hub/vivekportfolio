@@ -49,6 +49,7 @@ const custom: CaseStudyEntry[] = [
     seoTitle: "Hosamane: an agentic home search",
     description: "An agentic-first home search for Bengaluru, renting and buying: desk research with 300 coded reviews, an agent with typed tools and approvals, and a working prototype.",
     about: ["Agentic UI", "PropTech", "UX research", "AI product design"],
+    image: "/work/hosamane/hero.jpg",
   },
   {
     slug: "healthai",
@@ -56,6 +57,7 @@ const custom: CaseStudyEntry[] = [
     seoTitle: "HealthAI: an AI-first patient app",
     description: "An AI-first patient app for India: symptom check, triage, booking, UPI payment, video consultation and records, designed across phone, tablet and web.",
     about: ["Healthcare UX", "AI product design", "Service design", "Information architecture"],
+    image: "/work/healthai/hero.jpg",
   },
 ];
 

@@ -1,15 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Poppins } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import PageTransition from "@/components/PageTransition";
-import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
-import BackToTop from "@/components/BackToTop";
 import MotionProvider from "@/components/MotionProvider";
-import { SiteOnly } from "@/components/SiteChrome";
+import AppShell from "@/components/shell/AppShell";
 import SketchDefs from "@/components/sketch/SketchDefs";
+import { caseOrder, pageInfos } from "@/lib/agent/pages";
 import { EXPERIENCE, HEADLINE, SITE_URL } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { graph, ogImage, PERSON_ID, SITE_NAME, WEBSITE_ID } from "@/lib/seo";
@@ -276,21 +272,9 @@ export default function RootLayout({
         </a>
         <SketchDefs />
         <MotionProvider>
-          <div className="relative overflow-x-clip">
-            <SmoothScroll />
-            {/* Hidden on full-screen app routes (/hosamane), which bring their own navigation. */}
-            <SiteOnly>
-              <ScrollProgress />
-              <Navbar />
-            </SiteOnly>
-            <main id="main-content" className="flex-1">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <SiteOnly>
-              <Footer />
-              <BackToTop />
-            </SiteOnly>
-          </div>
+          <SmoothScroll />
+          {/* Menu, page and agent; full-screen app routes (/hosamane) render bare. */}
+          <AppShell pages={pageInfos()} order={caseOrder()}>{children}</AppShell>
         </MotionProvider>
       </body>
     </html>

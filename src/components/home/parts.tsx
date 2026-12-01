@@ -4,10 +4,9 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import { motion, useReducedMotion } from "framer-motion";
 import { anchors, DEFAULT_ORDER, roles, type CardId, type FactLabel } from "@/lib/home";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { SendButton, Spark, useAgent } from "./Agent";
-import s from "./home.module.css";
+import { SendButton, Spark, useAgent } from "@/components/agent/Agent";
 
-/* ── Quiet entrance: opacity + 8px, once ─────────────────────────── */
+/* ── Quiet entrance: a small rise, once ─────────────────────────── */
 /**
  * A gentle rise as a section scrolls in. Movement only, never a fade: content must be readable
  * without scrolling, so print-to-PDF, full-page screenshots and no-JS visitors see every section.
@@ -237,94 +236,5 @@ export function ContactActions() {
         Find a time with the agent
       </button>
     </div>
-  );
-}
-
-/* ── Inline "Summarize" for the flagship case study ─────────────── */
-const SUMMARY_STEPS = ["Reading the case study", "Writing a three-line brief"];
-
-export function Summarize({ lines }: { lines: string[] }) {
-  const reduce = useReducedMotion();
-  const [open, setOpen] = useState(false);
-  const [started, setStarted] = useState(false);
-  const [stepsDone, setStepsDone] = useState(0);
-  const [shown, setShown] = useState<string[]>([]);
-  const steps = SUMMARY_STEPS;
-  const done = shown.length === lines.length && shown.at(-1) === lines.at(-1);
-
-  useEffect(() => {
-    if (!started) return;
-    let cancelled = false;
-    const wait = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
-    (async () => {
-      for (let i = 0; i < SUMMARY_STEPS.length; i++) {
-        await wait(480);
-        if (cancelled) return;
-        setStepsDone(i + 1);
-      }
-      for (let n = 0; n < lines.length; n++) {
-        const line = lines[n];
-        for (let c = 0; c <= line.length; c += 3) {
-          if (!reduce) await wait(12);
-          if (cancelled) return;
-          setShown((sh) => [...sh.slice(0, n), line.slice(0, Math.min(line.length, c + 3))]);
-        }
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [started, reduce, lines]);
-
-  return (
-    <>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="flagship-summary"
-        onClick={() => {
-          setOpen((o) => !o);
-          setStarted(true);
-        }}
-        className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm ring-1 ring-border-strong ring-inset transition-colors hover:bg-surface"
-      >
-        <Spark className="h-3.5 w-3.5 text-accent" />
-        {open && done ? "Hide summary" : "Summarize"}
-      </button>
-      <div
-        id="flagship-summary"
-        hidden={!open}
-        aria-live="polite"
-        aria-busy={open && !done}
-        className="mt-4 grid max-w-[520px] basis-full gap-2.5 rounded-xl bg-surface p-4"
-      >
-        <div className="grid gap-1">
-          <p className="text-caption text-muted">{stepsDone < steps.length ? <span className={s.shimmer}>Working</span> : "Done in 2 steps"}</p>
-          <ol className="grid gap-1">
-            {steps.slice(0, Math.min(steps.length, stepsDone + 1)).map((step, i) => (
-              <li key={step} className="flex items-center gap-2 text-caption text-muted">
-                {i < stepsDone ? (
-                  <span aria-hidden="true" className="grid h-3.5 w-3.5 place-items-center rounded-full bg-foreground text-background">
-                    <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                  </span>
-                ) : (
-                  <span aria-hidden="true" className={`h-3.5 w-3.5 rounded-full ${s.spinner}`} />
-                )}
-                {step}
-              </li>
-            ))}
-          </ol>
-        </div>
-        {shown.length > 0 && (
-          <ul className="grid list-disc gap-1.5 pl-5 text-compact marker:text-muted">
-            {shown.map((line, i) => (
-              <li key={i}>{line}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </>
   );
 }

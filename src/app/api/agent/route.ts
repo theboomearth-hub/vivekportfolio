@@ -1,8 +1,10 @@
 import { roles, type RoleKey } from "@/lib/home";
 import { answerWithModel, MODEL, modelEnabled, type Turn } from "@/lib/agent/model";
+import { PAGES } from "@/lib/agent/knowledge";
 
 /**
- * The homepage agent's model endpoint. POST { text, history, role } → { reply, next } or { fallback, why }.
+ * The site agent's model endpoint. POST { text, history, role, path } → { reply, next } or { fallback, why }.
+ * `path` is the page the visitor is reading, so "this page" resolves to it; only the site's own pages are accepted.
  *
  * On a fallback the page answers with its script, so a visitor never sees an error: no key configured, a limit
  * reached, a refusal, a timeout, or anything unexpected. This is a public page, so model answers are limited per
@@ -41,7 +43,7 @@ const fallback = (why: string) => Response.json({ fallback: true, why }, { heade
 export async function POST(req: Request) {
   if (!modelEnabled()) return fallback("no-key");
 
-  let body: { text?: unknown; history?: unknown; role?: unknown };
+  let body: { text?: unknown; history?: unknown; role?: unknown; path?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -50,6 +52,7 @@ export async function POST(req: Request) {
   const text = String(body.text ?? "").trim().slice(0, MAX_MESSAGE);
   if (!text) return Response.json({ error: "Empty message" }, { status: 400 });
   const role = typeof body.role === "string" && body.role in roles ? (body.role as RoleKey) : null;
+  const page = typeof body.path === "string" ? PAGES.find((p) => p.href === body.path) ?? null : null;
   const history: Turn[] = Array.isArray(body.history)
     ? body.history.slice(-6).map((h: { role?: unknown; text?: unknown }): Turn => ({ role: h?.role === "user" ? "user" : "agent", text: String(h?.text ?? "").slice(0, 600) })).filter((h) => h.text)
     : [];
@@ -58,7 +61,7 @@ export async function POST(req: Request) {
   if (!gate.ok) return fallback(gate.why);
 
   try {
-    const result = await answerWithModel({ text, history, role });
+    const result = await answerWithModel({ text, history, role, page });
     if (!result) return fallback("model-declined");
     return Response.json(result, { headers: { "Cache-Control": "no-store", "X-Portfolio-Agent": MODEL } });
   } catch (e) {

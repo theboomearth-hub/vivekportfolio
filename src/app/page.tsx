@@ -5,7 +5,7 @@ import { getAllPosts } from "@/lib/blog";
 import {
   alsoProjects,
   anchors,
-  credentials,
+  domains,
   flagship,
   headOfDesign,
   processSteps,
@@ -13,7 +13,6 @@ import {
   type FactLabel,
   type Metric,
 } from "@/lib/home";
-import { AgentProvider } from "@/components/home/Agent";
 import {
   ContactActions,
   Facts,
@@ -21,12 +20,14 @@ import {
   HeroAsk,
   ProjectGrid,
   Reveal,
-  Summarize,
 } from "@/components/home/parts";
 import FlagshipStage from "@/components/home/FlagshipStage";
 import Sketch from "@/components/home/Sketch";
 import Doodle from "@/components/sketch/Doodle";
 import { StepStrip } from "@/components/sketch/flows";
+import { StatTiles } from "@/components/sketch/charts";
+import CareerTimeline from "@/components/sketch/CareerTimeline";
+import { numbers } from "@/lib/career";
 import HeroScribble from "@/components/sketch/HeroScribble";
 import s from "@/components/home/home.module.css";
 import JsonLd from "@/components/JsonLd";
@@ -134,82 +135,82 @@ export default function HomePage() {
   ];
 
   return (
-    <AgentProvider>
+    <>
       <JsonLd data={graph(webPage({ path: "/", name: `Vivekanand Choudhari, ${HEADLINE}`, description: HOME_DESCRIPTION, type: "ProfilePage", extra: { mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } } }))} />
       {/* ── HERO ─────────────────────────────────────────── */}
-      <section aria-labelledby={anchors.heroTitle} className="pb-24 pt-36 md:pb-28 md:pt-48">
-        <div className="container-premium relative">
-          <HeroScribble className="pointer-events-none absolute top-14 right-[120px] hidden w-[400px] xl:block" />
-          {/* Only where it fits beside the text column (inside the 120px gutter); narrower screens get the text line below. */}
-          <div className={`${s.rise} absolute top-[330px] right-[120px] hidden w-[380px] min-[1380px]:block`} style={rise(360)}>
-            <p className="text-caption text-muted">Head of Design</p>
-            <ul className="mt-3 grid grid-cols-2 gap-4">
-              {headOfDesign.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/work/${p.slug}`} className={`group grid gap-2 ${s.lift}`}>
-                    <span className={`${s.frame} aspect-[16/10]`}>
-                      <Image src={p.image.src} width={p.image.width} height={p.image.height} alt="" sizes="190px" className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]" />
-                    </span>
-                    <span className="flex items-baseline justify-between gap-2 text-caption">
-                      <span className="font-medium transition-colors group-hover:text-accent">{p.name}</span>
-                      <span className="inline-flex items-center gap-1.5 text-muted">
-                        {p.status === "Live" && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />}
-                        {p.status}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className={`${s.rise} flex items-center gap-3`} style={rise(0)}>
-            <span role="img" aria-label="Vivekanand Choudhari" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface font-mono text-xs text-muted ring-1 ring-border-strong ring-inset">
-              VC
-            </span>
-            <p className="leading-snug">
-              <b className="block text-compact font-medium">Vivekanand Choudhari</b>
-              <span className="block text-sm text-muted">{HEADLINE} · Bengaluru</span>
-            </p>
-          </div>
-          <div className={s.rise} style={rise(80)}>
-            <h1 id={anchors.heroTitle} className="mt-6 max-w-[17ch]">
-              Design languages that make complex products feel simple.
-            </h1>
-          </div>
-          <div className={s.rise} style={rise(160)}>
-            <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-muted">
-              {EXPERIENCE} designing consumer, B2B SaaS and AI products used by over a million people.
-            </p>
-          </div>
-          <div className={s.rise} style={rise(200)}>
-            <dl className="mt-8 flex flex-wrap gap-x-14 gap-y-3">
-              {credentials.map((c) => (
-                <div key={c.term}>
-                  <dt className="text-caption text-muted">{c.term}</dt>
-                  <dd className="mt-0.5 max-w-[36ch] text-compact leading-normal">{c.detail}</dd>
-                </div>
-              ))}
-              <div className="min-[1380px]:hidden">
-                <dt className="text-caption text-muted">Head of Design</dt>
-                <dd className="mt-0.5 max-w-[36ch] text-compact leading-normal">
+      {/* Sized by its own width (a container query), not the screen's: the menu and the agent share the row. */}
+      <section aria-labelledby={anchors.heroTitle} className="pb-20 pt-28 md:pb-24 md:pt-32">
+        <div className="container-premium @container">
+          <div className="grid gap-12 @min-[960px]:grid-cols-[minmax(0,1fr)_272px] @min-[960px]:gap-14">
+            <div className="min-w-0">
+              <div className={`${s.rise} flex items-center gap-3`} style={rise(0)}>
+                <span role="img" aria-label="Vivekanand Choudhari" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface font-mono text-xs text-muted ring-1 ring-border-strong ring-inset">
+                  VC
+                </span>
+                <p className="leading-snug">
+                  <b className="block text-compact font-medium">Vivekanand Choudhari</b>
+                  <span className="block text-sm text-muted">{HEADLINE} · Bengaluru</span>
+                </p>
+              </div>
+              <div className={s.rise} style={rise(80)}>
+                <h1 id={anchors.heroTitle} className="mt-6 max-w-[17ch]">
+                  Design languages that make complex products feel simple.
+                </h1>
+              </div>
+              <div className={s.rise} style={rise(160)}>
+                <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-muted">
+                  {EXPERIENCE} designing consumer, B2B SaaS and AI products used by over a million people.
+                </p>
+              </div>
+              {/* Ten years as a line, not two paragraphs. */}
+              <div className={s.rise} style={rise(200)}>
+                <CareerTimeline className="mt-9 max-w-[640px]" />
+                {/* Where the thumbnails beside the text don't fit, the same two products as a line. */}
+                <p className="mt-5 text-compact @min-[960px]:hidden">
+                  <span className="text-muted">Head of Design: </span>
                   <Link href="/work/bloom-our-earth" className="underline decoration-border-strong underline-offset-4 hover:text-accent">Bloom Our Earth</Link> (live) and{" "}
                   <Link href="/work/ohworks" className="underline decoration-border-strong underline-offset-4 hover:text-accent">ohworks</Link>
-                </dd>
+                </p>
               </div>
-            </dl>
-          </div>
-          <ForYouNote />
-          <div className={s.rise} style={rise(240)}>
-            <HeroAsk />
-          </div>
-          <div className={`${s.rise} mt-10 flex flex-wrap items-center gap-x-8 gap-y-2`} style={rise(320)}>
-            <p className="flex items-center gap-2.5 text-sm text-muted">
-              <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-accent" />
-              Available for full-time roles and consulting
-            </p>
-            <TextLink href="#work" down>
-              Or browse selected work
-            </TextLink>
+              <ForYouNote />
+              <div className={s.rise} style={rise(240)}>
+                <HeroAsk />
+              </div>
+              <div className={`${s.rise} mt-10 flex flex-wrap items-center gap-x-8 gap-y-2`} style={rise(320)}>
+                <p className="flex items-center gap-2.5 text-sm text-muted">
+                  <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-accent" />
+                  Available for full-time roles and consulting
+                </p>
+                <TextLink href="#work" down>
+                  Or browse selected work
+                </TextLink>
+              </div>
+            </div>
+
+            <aside aria-label="Head of Design" className="hidden @min-[960px]:block">
+              <HeroScribble className="pointer-events-none w-full" />
+              <div className={`${s.rise} mt-8`} style={rise(360)}>
+                <p className="text-caption text-muted">Head of Design</p>
+                <ul className="mt-3 grid gap-5">
+                  {headOfDesign.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/work/${p.slug}`} className={`group grid gap-2 ${s.lift}`}>
+                        <span className={`${s.frame} aspect-[16/10]`}>
+                          <Image src={p.image.src} width={p.image.width} height={p.image.height} alt="" sizes="272px" className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]" />
+                        </span>
+                        <span className="flex items-baseline justify-between gap-2 text-caption">
+                          <span className="font-medium transition-colors group-hover:text-accent">{p.name}</span>
+                          <span className="inline-flex items-center gap-1.5 text-muted">
+                            {p.status === "Live" && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                            {p.status}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -282,10 +283,8 @@ export default function HomePage() {
                       {flagship.title}
                     </Link>
                   </h3>
-                  <p className="mt-3 max-w-[46ch] text-muted">{flagship.desc}</p>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+                  <div className="mt-3">
                     <TextLink href={`/work/${flagship.slug}`}>Read the case study</TextLink>
-                    <Summarize lines={flagship.summary} />
                   </div>
                 </div>
                 <dl className="grid gap-4 sm:grid-cols-3 sm:gap-6">
@@ -297,6 +296,14 @@ export default function HomePage() {
                   ))}
                 </dl>
               </div>
+              {/* The story at a glance: no paragraph, no "Summarize" click. */}
+              <StepStrip
+                steps={flagship.steps.map((st, i) => ({
+                  label: st.label,
+                  title: st.title,
+                  doodle: <Doodle name={st.doodle} className="h-12 w-12" i={i} />,
+                }))}
+              />
             </article>
           </Reveal>
 
@@ -371,19 +378,26 @@ export default function HomePage() {
             <h2 id="about-title" className={label}>
               About
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
-              I work where <strong className="font-medium text-foreground">design and engineering</strong> meet. I design the system, write the React that makes it real, and measure whether it worked.
+            <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-muted">
+              I design the system, write the React that makes it real, and measure whether it worked.
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              My work spans AdTech, Construction Cloud, Healthcare, AIOps, IIoT and Big Data, for products used by over a million people.
-            </p>
-            <div className="mt-3">
+            <ul aria-label="Domains" className="mt-6 flex flex-wrap gap-2">
+              {domains.map((d) => (
+                <li key={d} className="rounded-full px-3 py-1.5 text-caption text-muted ring-1 ring-border-strong ring-inset">
+                  {d}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4">
               <TextLink href="/about">More about me</TextLink>
             </div>
           </Reveal>
           <Reveal delay={80}>
             <Facts rows={facts} />
           </Reveal>
+          <div className="md:col-span-2">
+            <StatTiles items={numbers} />
+          </div>
         </div>
       </section>
 
@@ -419,6 +433,6 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
-    </AgentProvider>
+    </>
   );
 }

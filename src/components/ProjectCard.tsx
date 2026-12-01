@@ -11,7 +11,8 @@ interface ProjectCardProps {
   title: string;
   category: string;
   description: string;
-  tags: string[];
+  /** Kept for callers; cards no longer show tags (less text, faster scanning). */
+  tags?: string[];
   image: ReactNode;
   href: string;
   index: number;
@@ -221,7 +222,6 @@ export default function ProjectCard({
   title,
   category,
   description,
-  tags,
   image,
   href,
   index,
@@ -244,8 +244,9 @@ export default function ProjectCard({
     <motion.div
       ref={cardRef}
       className="relative"
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      // Movement only: cards must read in print and full-page captures before they scroll into view.
+      initial={{ y: 40 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.7, delay: index * 0.15 }}
     >
@@ -322,18 +323,13 @@ export default function ProjectCard({
 
             {/* Content */}
             <div className={`p-4 sm:p-6 lg:p-8 ${featured ? "lg:w-3/5 lg:flex lg:flex-col lg:justify-center" : ""}`}>
-              {featured && (
-                <p className="text-xs font-mono uppercase tracking-[0.06em] text-accent mb-1.5">
-                  Flagship Case Study
-                </p>
-              )}
               <p className="text-accent font-mono text-xs uppercase tracking-[0.06em] mb-2">
                 {category}
               </p>
               <h3 className={`font-medium mb-3 group-hover:text-accent transition-colors ${featured ? "text-2xl" : "text-xl"}`}>
                 {title}
               </h3>
-              <p className="text-muted leading-relaxed mb-6">{description}</p>
+              <p className="text-muted leading-relaxed mb-5 line-clamp-2">{description}</p>
               {featured && metrics && metrics.length > 0 && (
                 <div className="grid grid-cols-3 gap-3 mb-6">
                   {metrics.map((m) => (
@@ -346,22 +342,12 @@ export default function ProjectCard({
                   ))}
                 </div>
               )}
-              <div className="flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 text-xs font-mono rounded-full bg-background border border-border text-muted"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              {/* CTA */}
+              {/* CTA: its hit area stretches over the whole card, so one click anywhere opens the case study. */}
               <Link
                 href={href}
-                className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-accent/10 border border-accent/20 text-accent text-sm font-medium hover:bg-accent/20 transition-all group/btn"
+                className="inline-flex items-center gap-2 mt-1 px-5 py-2.5 rounded-xl bg-accent/10 border border-accent/20 text-accent text-sm font-medium hover:bg-accent/20 transition-all group/btn after:absolute after:inset-0 after:rounded-2xl after:content-['']"
               >
-                View Case Study
+                Read the case study
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="transition-transform group-hover/btn:translate-x-1">
                   <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

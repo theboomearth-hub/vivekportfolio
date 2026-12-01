@@ -43,7 +43,7 @@ export interface Reply {
 }
 
 export const GREETING =
-  "Hi. I’m Vivekanand’s portfolio agent. I answer only from what’s on this site and show my sources. I can also do things for you: give you a tour, tailor this page to you, or draft an email for you to approve.";
+  "Hi. I’m Vivekanand’s portfolio agent, and I stay with you on every page. Ask about the page you’re reading, or let me do something for you: give you a tour, find a time to talk, or draft an email for you to approve. I answer only from this site and show my sources.";
 
 export const SUGGESTIONS = [
   { label: "2-minute tour", text: "Give me a 2-minute tour" },
@@ -53,6 +53,93 @@ export const SUGGESTIONS = [
   { label: "Find a time", text: "Find a time to talk" },
   { label: "How he uses AI", text: "How does he use AI?" },
 ];
+
+/** What the shell knows about the page being read (src/lib/agent/pages.ts). */
+export interface PageContext {
+  href: string;
+  label: string;
+  summary?: string;
+  role?: string;
+  /** Case studies: the cover image, for "Next case study" cards. */
+  image?: string;
+}
+
+/** A section of the current page, read from the DOM (sidebar "On this page" uses the same list). */
+export interface PageSection {
+  id: string;
+  label: string;
+}
+
+type Suggestion = { label: string; text: string };
+const FIND_TIME: Suggestion = { label: "Find a time", text: "Find a time to talk" };
+
+/**
+ * Suggested requests for the page being read. Avoid the words that start a scripted action
+ * ("overview" starts the tour, "for me" starts tailoring) unless that's the point.
+ */
+export function suggestionsFor(path: string): Suggestion[] {
+  if (path === "/") return SUGGESTIONS;
+  if (path === "/work")
+    return [
+      { label: "Where to start?", text: "Which case study should I read first?" },
+      { label: "What has he shipped?", text: "What has he shipped?" },
+      { label: "AI and agentic work", text: "Show me his AI and agentic work" },
+      FIND_TIME,
+    ];
+  if (path.startsWith("/work/"))
+    return [
+      { label: "Summarise this", text: "Summarise this case study" },
+      { label: "His role here", text: "What was his role on this project?" },
+      { label: "On this page", text: "What’s on this page?" },
+      FIND_TIME,
+    ];
+  if (path.startsWith("/blog/"))
+    return [
+      { label: "Summarise this post", text: "Summarise this post" },
+      { label: "Related work", text: "Which case study relates to this post?" },
+      FIND_TIME,
+    ];
+  if (path === "/resume" || path === "/about" || path === "/contact")
+    return [
+      { label: "Is he available?", text: "Is he available?" },
+      { label: "His experience", text: "Summarise his experience" },
+      { label: "Draft an intro email", text: "Draft an intro email" },
+      FIND_TIME,
+    ];
+  return [
+    { label: "Summarise this page", text: "Summarise this page" },
+    { label: "What has he shipped?", text: "What has he shipped?" },
+    FIND_TIME,
+  ];
+}
+
+/**
+ * Answers about the page being read, from what the shell knows about it. Used when the model is unavailable,
+ * before the site-wide script, so "summarise this" never gets a generic reply.
+ */
+export function pageReply(text: string, page: PageContext | undefined, sections: PageSection[]): Reply | null {
+  const t = text.toLowerCase();
+  const jump = sections.slice(0, 3).map((sec) => ({ label: sec.label, target: sec.id }));
+  if (page?.role && /role|his part|what did he (?:do|own)|responsib/.test(t))
+    return {
+      steps: [`Reading ${page.label}`],
+      text: `His role on ${page.label}: ${page.role}`,
+      ...(jump.length ? { sources: jump } : {}),
+    };
+  if (/on this page|sections|outline|contents/.test(t) && sections.length)
+    return {
+      steps: ["Reading the page outline"],
+      text: `${page?.label ?? "This page"} has ${sections.length} sections. Pick one to jump to it:`,
+      sources: sections.slice(0, 8).map((sec) => ({ label: sec.label, target: sec.id })),
+    };
+  if (page?.summary && /summar|tl;?dr|short version|this (?:page|post|case study)|experience/.test(t))
+    return {
+      steps: [`Reading ${page.label}`],
+      text: page.summary,
+      ...(jump.length ? { sources: jump } : {}),
+    };
+  return null;
+}
 
 const TOPIC: Record<RoleKey, string> = {
   recruiter: "a Senior or Lead design role",

@@ -13,8 +13,9 @@ export function Section({ children, className = "", id }: SectionProps) {
   return (
     <motion.section
       id={id}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      // Movement only: content must read in print and full-page captures before it scrolls into view.
+      initial={{ y: 24 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
       className={`py-16 md:py-24 lg:py-32 ${className}`}

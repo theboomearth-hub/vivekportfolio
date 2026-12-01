@@ -7,6 +7,7 @@ import { Section, SectionHeader } from "@/components/Section";
 import ProjectCard from "@/components/ProjectCard";
 import Doodle from "@/components/sketch/Doodle";
 import { tintText } from "@/lib/tint";
+import { CONCEPTS, START_HERE as START_HERE_LIST } from "@/lib/work/start-here";
 
 /*
  * Case study index. Slugs and metadata are the single source of truth here;
@@ -519,8 +520,7 @@ const caseStudies: Array<{
  * Reading order for a first visit: real, shipped work first (live products, then employer work with outcomes),
  * self-initiated concepts last and labelled as such. Recruiters skim, so the first five carry the case.
  */
-const START_HERE = ["bloom-our-earth", "agentic-inventory", "ohworks", "constructiviq-construction-cloud", "design-systems-scale"];
-const CONCEPTS = new Set(["ambient-memory", "takt", "hosamane", "healthai", "ott-platform"]);
+const START_HERE = START_HERE_LIST.map((c) => c.slug);
 
 type CaseStudy = (typeof caseStudies)[number];
 
@@ -587,18 +587,11 @@ export default function WorkIndexPage() {
             Case studies, in depth.
           </h1>
           <p className="text-lg text-muted leading-relaxed">
-            Start with the five below: Bloom Our Earth, a live product I lead as Head of Design; ohworks,
-            a marketplace I&apos;m designing as Head of Design; and the agent, platform and design-system
-            work behind Moving Walls and ConstructivIQ. Each case study
-            names the role I played, the decisions that shaped it and what I&apos;d do differently.
-            Concepts are labelled as concepts, and client work under NDA is shown as stylised recreations.
-          </p>
-          <p className="mt-4 text-compact text-muted">
-            Want the actual screens?{" "}
+            Start with the five below. Concepts are labelled; NDA work is shown as stylised recreations, and the{" "}
             <Link href="/portfolio" className="text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent">
-              Browse the design gallery
-            </Link>
-            .
+              design gallery
+            </Link>{" "}
+            has real screens.
           </p>
         </motion.div>
 

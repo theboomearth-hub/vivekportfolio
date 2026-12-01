@@ -21,10 +21,10 @@ export default function ReadingProgress() {
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 right-0 h-0.5 bg-accent origin-left z-50"
+        className="fixed top-0 right-[var(--ag-w)] left-[var(--sb-w)] z-50 h-0.5 origin-left bg-accent"
         style={{ scaleX: smoothProgress }}
       />
-      <div className="fixed top-24 right-5 sm:right-8 z-40 rounded-full border border-border bg-surface/90 backdrop-blur px-3 py-1.5 text-xs font-mono text-muted">
+      <div className="fixed top-24 right-[calc(var(--ag-w)+20px)] sm:right-[calc(var(--ag-w)+32px)] z-40 rounded-full border border-border bg-surface/90 backdrop-blur px-3 py-1.5 text-xs font-mono text-muted">
         {percentage}%
       </div>
     </>

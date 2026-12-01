@@ -7,7 +7,9 @@ import { faqs } from "@/lib/faq";
 import Doodle from "@/components/sketch/Doodle";
 import { Ladder, StackDiagram } from "@/components/sketch/structures";
 import { tintText } from "@/lib/tint";
-import { EXPERIENCE, HEADLINE } from "@/lib/site";
+import { HEADLINE } from "@/lib/site";
+import CareerTimeline from "@/components/sketch/CareerTimeline";
+import { StatTiles } from "@/components/sketch/charts";
 
 /* ─── The stack I work across, top (newest) to bottom, from the role lists below ─── */
 const stack = [
@@ -170,20 +172,12 @@ export default function AboutPage() {
               <br />
               <span className="text-accent">Senior Product Designer.</span>
             </h1>
-            <div className="space-y-4 text-base md:text-lg text-muted leading-relaxed">
-              <p>
-                I&apos;m a <span className="text-foreground font-medium">design leader</span>{" "}with
-                {EXPERIENCE} in UX, UI and product design for consumer, B2B SaaS and AI products used by over a million
-                people, across AdTech, Construction Cloud, Healthcare, AIOps, IIoT, and Big&nbsp;Data.
-              </p>
-              <p>
-                I operate at the intersection of{" "}
-                <span className="text-foreground font-medium">design and engineering</span>
-                {" "}— turning research and journey maps into the systems that ship. Currently I lead
-                design strategy across a <span className="text-foreground font-medium">7-product DOOH portfolio</span>,
-                mentoring 9+ designers, with an AI-augmented practice spanning Claude, Figma Make, and Cursor.
-              </p>
-            </div>
+            <p className="text-base md:text-lg text-muted leading-relaxed">
+              A <span className="text-foreground font-medium">design leader</span> who works where design and engineering meet:
+              research, then the system, then the React that ships it.
+            </p>
+            {/* Ten years as a line instead of a paragraph. */}
+            <CareerTimeline detailed className="mt-10 text-left" />
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-full border border-border text-muted">
                 Cert · HFI Human Factors / Usability
@@ -220,8 +214,8 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Leader Column */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 24 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             className="p-6 sm:p-8 rounded-2xl bg-surface border border-border"
           >
@@ -260,8 +254,8 @@ export default function AboutPage() {
 
           {/* Practitioner Column */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 24 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="p-6 sm:p-8 rounded-2xl bg-surface border border-border"
@@ -310,15 +304,14 @@ export default function AboutPage() {
           {principles.map((p, i) => (
             <motion.div
               key={p.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 24 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
               className="p-5 sm:p-8 rounded-2xl bg-surface border border-border hover:border-accent/20 transition-all"
             >
-              <div className="mb-6"><Doodle name={principleDoodles[i] ?? "signal"} className="h-12 w-12 text-foreground" i={i} /></div>
-              <h3 className="text-xl mb-3">{p.title}</h3>
-              <p className="text-muted leading-relaxed">{p.description}</p>
+              <div className="mb-5"><Doodle name={principleDoodles[i] ?? "signal"} className="h-12 w-12 text-foreground" i={i} /></div>
+              <h3 className="text-xl">{p.title}</h3>
             </motion.div>
           ))}
         </div>
@@ -331,51 +324,15 @@ export default function AboutPage() {
           title="Building teams, not just products."
           description="Design leadership is measured by the designers you grow, the systems you build, and the org velocity you unlock."
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[
-            {
-              title: "Team Building",
-              icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
-              desc: "Hired and mentored 12 designers across 3 organizations — 6 progressed from mid to senior level under my coaching, with critique rituals and career ladders that became org-wide standards.",
-              iconBg: "bg-accent/10",
-            },
-            {
-              title: "Design Systems at Scale",
-              icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>,
-              desc: "Led the design system serving 40+ engineers and 8 product teams, reducing design-to-dev handoff time by 55% through governance and automated Figma-to-code sync.",
-              iconBg: "bg-primary/10",
-            },
-            {
-              title: "Stakeholder Alignment",
-              icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
-              desc: "Ran bi-weekly design reviews with C-suite and product leadership across 7 products, using research and opportunity-cost data to earn trust and cut late-stage scope churn by 40%.",
-              iconBg: "bg-accent/10",
-            },
-            {
-              title: "Velocity Engineering",
-              icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
-              desc: "Introduced design sprints and Figma-to-code workflows that cut delivery cycles from 8 weeks to 3 — the org shipped 3x more features per quarter without adding headcount.",
-              iconBg: "bg-primary/10",
-            },
-          ].map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="p-6 sm:p-8 rounded-2xl bg-surface border border-border"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className={`w-12 h-12 rounded-xl ${item.iconBg} flex items-center justify-center`}>
-                  {item.icon}
-                </div>
-                <h3 className="text-xl">{item.title}</h3>
-              </div>
-              <p className="text-muted leading-relaxed">{item.desc}</p>
-            </motion.div>
-          ))}
-        </div>
+        {/* Résumé figures only (Moving Walls), as tiles instead of paragraphs. */}
+        <StatTiles
+          items={[
+            { value: "9+", label: "designers led and mentored" },
+            { value: "3 → 7", label: "shipped products in the portfolio" },
+            { value: "+25%", label: "usability and customer satisfaction" },
+            { value: "2027", label: "Hybrid and Agentic UI roadmap, authored" },
+          ]}
+        />
       </Section>
 
       {/* Skills */}
@@ -389,8 +346,8 @@ export default function AboutPage() {
           {skills.map((cat, i) => (
             <motion.div
               key={cat.category}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
               className="p-5 rounded-2xl bg-surface border border-border"
@@ -418,8 +375,8 @@ export default function AboutPage() {
       <Section>
         <SectionHeader
           eyebrow="Thought Leadership"
-          title="Talks & Writing."
-          description="Sharing knowledge through articles, talks, and community contributions."
+          title="Writing."
+          description="Notes from the work."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
@@ -454,8 +411,8 @@ export default function AboutPage() {
           ].map((item, i) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
             >
@@ -495,8 +452,8 @@ export default function AboutPage() {
           {aiCategories.map((cat, catIdx) => (
             <motion.div
               key={cat.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: catIdx * 0.08 }}
             >
@@ -530,8 +487,8 @@ export default function AboutPage() {
       <Section>
         <div className="max-w-3xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 24 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
           >
             <h2 className="mb-6">
@@ -557,8 +514,8 @@ export default function AboutPage() {
               ].map((principle, pi) => (
                 <motion.div
                   key={principle.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 20 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
                   className="p-5 rounded-2xl bg-surface border border-border"
                 >
@@ -596,16 +553,16 @@ export default function AboutPage() {
       <Section>
         <div className="text-center">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             className="text-display mb-6"
           >
             Want to work together?
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="text-muted text-lg mb-8 max-w-lg mx-auto"
@@ -614,8 +571,8 @@ export default function AboutPage() {
             and interesting projects.
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >

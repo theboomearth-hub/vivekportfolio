@@ -309,17 +309,172 @@ html.lenis body {
    12-column grid with 8px base unit, premium spacing
    ───────────────────────────────────────────────────────────────── */
 
-/* Container with premium margins */
+/* Container with premium margins. The gutter follows the main column's width, not the viewport's,
+   because the app shell puts a menu on the left and the agent on the right (see APP SHELL below). */
 .container-premium {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 120px;
+  padding: 0 var(--gutter);
 }
 
-@media (max-width: 1024px) {
-  .container-premium {
-    padding: 0 48px;
+/* ─────────────────────────────────────────────────────────────────
+   APP SHELL (src/components/shell)
+   Left: menu · centre: the page, top bar and footer · right: the agent.
+   Column widths live on <html> so portalled layers (tour bar, toasts,
+   progress bars) can line up with the main column. Defaults follow the
+   viewport; data-sb / data-ag on <html> record the visitor's choice.
+     < 1024     menu is a drawer, agent is a bottom sheet
+     1024–1279  menu is an icon rail (opens over the page), agent is a rail
+     1280–1535  menu is open, agent is a rail (opens over the page)
+     ≥ 1536     menu is open, agent is docked open
+   Both side columns are sticky; the page itself scrolls, so print,
+   deep links, full-page captures and smooth scrolling keep working.
+   ───────────────────────────────────────────────────────────────── */
+:root {
+  --sb-w: 0px;
+  --ag-w: 0px;
+  --sb-open: 248px;
+  --ag-open: 380px;
+  --topbar-h: 56px;
+  --footer-h: 60px; /* the tab bar on phones and tablets; 44px bar from 1024px */
+  --gutter: 24px;
+}
+@media (min-width: 640px) {
+  :root { --gutter: 40px; }
+}
+@media (min-width: 1024px) {
+  :root {
+    --sb-w: 64px;
+    --ag-w: 56px;
+    --footer-h: 44px;
+    --gutter: clamp(32px, calc((100vw - var(--sb-w) - var(--ag-w)) * 0.06), 88px);
   }
+}
+@media (min-width: 1280px) {
+  :root:not([data-sb="rail"]) { --sb-w: var(--sb-open); }
+}
+@media (min-width: 1536px) {
+  :root:not([data-ag="closed"]) { --ag-w: var(--ag-open); }
+}
+
+.shell { min-height: 100dvh; }
+.shell-main { display: flex; min-width: 0; min-height: 100dvh; flex-direction: column; }
+
+/* Side columns: zero-height placeholders on phones (their panels are fixed overlays there). */
+.shell-side,
+.shell-agent { position: relative; height: 0; }
+.shell-rail { display: none; }
+
+@media (min-width: 1024px) {
+  .shell {
+    display: grid;
+    grid-template-columns: var(--sb-w) minmax(0, 1fr) var(--ag-w);
+    transition: grid-template-columns 320ms var(--ease-out-expo);
+  }
+  .shell-side,
+  .shell-agent { position: sticky; top: 0; z-index: 45; height: 100dvh; align-self: start; }
+}
+
+/* ── Menu ── */
+.shell-menu {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: var(--sb-w);
+  background: var(--color-background);
+  border-right: 1px solid var(--color-border);
+  transition: width 320ms var(--ease-out-expo), box-shadow 320ms var(--ease-out-expo);
+}
+@media (max-width: 1023.98px) {
+  .shell-menu { display: none; }
+}
+/* 1024–1279: opening the menu lays it over the page instead of squeezing the content. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  :root[data-sb="open"] .shell-menu {
+    width: var(--sb-open);
+    box-shadow: 0 30px 80px -24px rgb(15 15 16 / 0.25);
+  }
+}
+/* Collapsed menu: labels stay in the accessibility tree, only the icons show. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  :root:not([data-sb="open"]) .sb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :root:not([data-sb="open"]) .sb-wide { display: none; }
+}
+@media (min-width: 1280px) {
+  :root[data-sb="rail"] .sb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :root[data-sb="rail"] .sb-wide { display: none; }
+}
+
+/* ── Agent ── */
+.shell-agent-panel { display: none; }
+@media (min-width: 1024px) {
+  .shell-rail { display: flex; }
+}
+/* Docked: the panel fills the right column. */
+@media (min-width: 1536px) {
+  :root:not([data-ag="closed"]) .shell-rail { display: none; }
+  :root:not([data-ag="closed"]) .shell-agent-panel {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    border-left: 1px solid var(--color-border);
+  }
+}
+/* Below 1536 an opened agent slides over the page; below 1024 it is a bottom sheet. */
+@media (max-width: 1535.98px) {
+  :root[data-ag="open"] .shell-agent-panel {
+    display: flex;
+    position: fixed;
+    z-index: 85;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: min(420px, calc(100vw - 24px));
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--color-border-strong), 0 30px 80px -24px rgb(15 15 16 / 0.25);
+    animation: shell-in 280ms var(--ease-out-expo);
+  }
+}
+@media (max-width: 1023.98px) {
+  :root[data-ag="open"] .shell-agent-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 88dvh;
+    border-radius: 16px 16px 0 0;
+  }
+}
+@keyframes shell-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+/* ── Top bar: overlays the page's top padding, as the old fixed navbar did, so page spacing is unchanged. ── */
+.shell-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-h);
+  margin-bottom: calc(var(--topbar-h) * -1);
+}
+
+/* ── Footer: a slim bar pinned to the bottom of the main column; at the end of the page it sits after the content. ── */
+.shell-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  height: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell, .shell-menu { transition: none; }
+  :root[data-ag="open"] .shell-agent-panel { animation: none; }
+}
+
+@media print {
+  .shell { display: block; }
+  .shell-side, .shell-agent, .shell-topbar { display: none !important; }
+  .shell-footer { position: static; }
 }
 
 /* ─────────────────────────────────────────────────────────────────
@@ -432,11 +587,6 @@ html.lenis body {
   }
 }
 
-@media (max-width: 768px) {
-  .container-premium {
-    padding: 0 24px;
-  }
-}
 
 /* 12-column bento grid */
 .bento-grid {

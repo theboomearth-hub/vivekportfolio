@@ -13,24 +13,35 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
+import { PanelRightClose, X } from "lucide-react";
 import { anchors, roles, type RoleKey } from "@/lib/home";
 import { CONTACT_EMAIL } from "@/lib/site";
 import {
   GREETING,
-  SUGGESTIONS,
   nextOptions,
+  pageReply,
   replyFor,
   routeIntent,
   slotEmailReply,
+  suggestionsFor,
   tailorReply,
   type AgentAction,
   type AgentCard,
+  type PageContext,
   type Reply,
   type Source,
 } from "@/lib/agent/script";
-import s from "./home.module.css";
+import { readSections, setStoredPref, useMedia, useStoredPref } from "@/components/shell/toc";
+import s from "@/components/home/home.module.css";
+
+/*
+ * The site agent. One conversation that stays with the visitor on every page: it lives in the app shell's right
+ * column (docked on wide screens, a rail that opens over the page on narrower ones, a bottom sheet on phones),
+ * knows which page is being read, and answers from this site only. Questions go to Claude with the script as the
+ * fallback; anything that acts on the page (tour, tailoring, drafts, time slots) stays scripted.
+ */
 
 /* ───────────────────────── context ───────────────────────── */
 
@@ -46,7 +57,12 @@ const greeting = (id: number): Message => ({
   settled: true,
 });
 
+/** "auto" follows the screen (docked from 1536px, a rail below); "open" and "closed" are the visitor's choice. */
+type Mode = "auto" | "open" | "closed";
+const DOCK_KEY = "agent-docked";
+
 interface AgentState {
+  /** The panel is showing (docked, over the page, or as a sheet). */
   open: boolean;
   openAgent: () => void;
   closeAgent: () => void;
@@ -55,9 +71,32 @@ interface AgentState {
   busy: boolean;
   role: RoleKey | null;
   clearRole: () => void;
+  /** What the shell knows about the page being read. */
+  page: PageContext | undefined;
+}
+
+interface DockState {
+  open: boolean;
+  wide: boolean;
+  messages: Message[];
+  busy: boolean;
+  focusTick: number;
+  pathname: string;
+  page: PageContext | undefined;
+  openAgent: () => void;
+  closeAgent: () => void;
+  respond: (text: string) => void;
+  turnDone: () => void;
+  setRole: (r: RoleKey) => void;
+  runAction: (a: AgentAction) => void;
+  startTour: () => void;
+  pickSlot: (mine: string, ist: string) => void;
+  clearRole: () => void;
+  notify: (msg: string) => void;
 }
 
 const AgentContext = createContext<AgentState | null>(null);
+const DockContext = createContext<DockState | null>(null);
 
 const noopSubscribe = () => () => {};
 
@@ -86,29 +125,46 @@ const TOUR = [
   },
 ];
 
+/** Centres a fixed layer on the main column, between the menu and the agent. */
+const MAIN_CENTRE = { left: "calc(var(--sb-w) + (100vw - var(--sb-w) - var(--ag-w)) / 2)" } as const;
+
 /* ───────────────────────── provider ───────────────────────── */
 
-export function AgentProvider({ children }: { children: ReactNode }) {
+export function AgentProvider({ children, pages }: { children: ReactNode; pages: PageContext[] }) {
   const reduce = useReducedMotion();
-  const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const router = useRouter();
+  const pathname = usePathname() ?? "/";
+  const wide = useMedia("(min-width: 1536px)");
+  // "open" only while the visitor has it open over the page; collapsing the docked agent is saved instead.
+  const [overlayOpen, setOverlayOpen] = useState(false);
+  const [messages, setMessages] = useState<Message[]>(() => [greeting(0)]);
   const [busy, setBusy] = useState(false);
   const [role, setRole] = useState<RoleKey | null>(null);
   const [tourStop, setTourStop] = useState<number | null>(null);
+  const [pendingTour, setPendingTour] = useState(false);
   const [notice, setNotice] = useState("");
-  const [heroOut, setHeroOut] = useState(false);
-  const [footerIn, setFooterIn] = useState(false);
-  const nextId = useRef(0);
+  const [focusTick, setFocusTick] = useState(0);
+  const nextId = useRef(1);
   const lastFocus = useRef<HTMLElement | null>(null);
   const tourNextRef = useRef<HTMLButtonElement>(null);
-  const noticeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined,
-  );
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // A copy of the conversation for building the model's history; read in handlers, never during render.
   const messagesRef = useRef<Message[]>([]);
   useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
+
+  const dockClosed = useStoredPref(DOCK_KEY) === "closed";
+  const mode: Mode = overlayOpen ? "open" : dockClosed ? "closed" : "auto";
+  const open = mode === "open" || (mode === "auto" && wide);
+  const page = useMemo(() => pages.find((p) => p.href === pathname), [pages, pathname]);
+
+  // The shell's CSS reads the choice from <html data-ag>; "auto" leaves it to the screen width.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (mode === "auto") html.removeAttribute("data-ag");
+    else html.setAttribute("data-ag", mode);
+  }, [mode]);
 
   const notify = useCallback((msg: string) => {
     setNotice(msg);
@@ -118,19 +174,29 @@ export function AgentProvider({ children }: { children: ReactNode }) {
 
   const openAgent = useCallback(() => {
     if (!open) lastFocus.current = document.activeElement as HTMLElement | null;
-    setOpen(true);
-    setMessages((ms) => (ms.length ? ms : [greeting(++nextId.current)]));
-  }, [open]);
+    // Wide: dock it again (and forget the collapse). Narrower: open it over the page.
+    if (wide) setStoredPref(DOCK_KEY, null);
+    else setOverlayOpen(true);
+    setFocusTick((t) => t + 1);
+  }, [open, wide]);
 
-  const closeAgent = useCallback((restoreFocus = true) => {
-    setOpen(false);
-    // After the re-render, so a trigger that was hidden while open (the dock) is focusable again.
-    setTimeout(() => {
-      const el = lastFocus.current;
-      if (restoreFocus && el && document.contains(el))
-        el.focus({ preventScroll: true });
-    }, 0);
-  }, []);
+  const closeAgent = useCallback(
+    (restoreFocus = true) => {
+      if (wide) {
+        // Docked: collapse to the rail, and remember it on the next visit.
+        setOverlayOpen(false);
+        setStoredPref(DOCK_KEY, "closed");
+        return;
+      }
+      setOverlayOpen(false);
+      // After the re-render, so the trigger is focusable again.
+      setTimeout(() => {
+        const el = lastFocus.current;
+        if (restoreFocus && el && document.contains(el)) el.focus({ preventScroll: true });
+      }, 0);
+    },
+    [wide],
+  );
 
   // One turn at a time: the visitor's message, then the agent's reply.
   const converse = useCallback(
@@ -138,9 +204,8 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       if (busy) return;
       setBusy(true);
       setMessages((ms) => {
-        const out = ms.length ? [...ms] : [greeting(++nextId.current)];
-        if (userText)
-          out.push({ id: ++nextId.current, from: "user", text: userText });
+        const out = [...ms];
+        if (userText) out.push({ id: ++nextId.current, from: "user", text: userText });
         out.push({ id: ++nextId.current, from: "agent", reply });
         return out;
       });
@@ -148,9 +213,8 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     [busy],
   );
 
-  // Questions go to Claude (/api/agent), grounded in this site, with the script as the fallback: no key, a limit,
-  // an error or a refusal all end in the scripted reply. Anything that acts on the page (tour, tailoring, drafts,
-  // time slots) stays scripted, so the model never drives the page.
+  // Questions go to Claude (/api/agent), grounded in this site and told which page is open, with the script as the
+  // fallback: no key, a limit, an error or a refusal all end in a scripted reply (about this page first, if it can).
   const respond = useCallback(
     async (userText: string) => {
       if (busy) return;
@@ -169,18 +233,17 @@ export function AgentProvider({ children }: { children: ReactNode }) {
             ? { role: "user", text: m.text }
             : { role: "agent", text: [m.reply.text, ...(m.reply.list ?? [])].filter(Boolean).join("\n") },
         );
-      setMessages((ms) => {
-        const out = ms.length ? [...ms] : [greeting(++nextId.current)];
-        out.push({ id: ++nextId.current, from: "user", text: userText });
-        out.push({ id: pendingId, from: "agent", reply: { steps: ["Reading this site"], pending: true } });
-        return out;
-      });
+      setMessages((ms) => [
+        ...ms,
+        { id: ++nextId.current, from: "user", text: userText },
+        { id: pendingId, from: "agent", reply: { steps: [page ? `Reading ${page.label}` : "Reading this site"], pending: true } },
+      ]);
       let reply: Reply | null = null;
       try {
         const res = await fetch("/api/agent", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: userText, history, role }),
+          body: JSON.stringify({ text: userText, history, role, path: pathname }),
         });
         if (res.ok) {
           const data = (await res.json()) as { reply?: Reply; next?: string[] };
@@ -189,10 +252,10 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       } catch {
         // Network trouble: the script answers below.
       }
-      const final = reply ?? routed?.reply ?? replyFor(userText, role);
+      const final = reply ?? pageReply(userText, page, readSections()) ?? routed?.reply ?? replyFor(userText, role);
       setMessages((ms) => ms.map((m) => (m.id === pendingId ? { id: ++nextId.current, from: "agent", reply: final } : m)));
     },
-    [busy, role, converse],
+    [busy, role, converse, page, pathname],
   );
 
   const ask = useCallback(
@@ -218,11 +281,33 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     });
   }, [notify]);
 
+  // The tour walks the home page; from anywhere else it goes home first.
   const startTour = useCallback(() => {
-    closeAgent(false);
+    if (!wide) closeAgent(false);
+    if (pathname !== "/") {
+      setPendingTour(true);
+      router.push("/");
+      return;
+    }
     setTourStop(0);
     setTimeout(() => tourNextRef.current?.focus({ preventScroll: true }), 80);
-  }, [closeAgent]);
+  }, [closeAgent, pathname, router, wide]);
+
+  useEffect(() => {
+    if (!pendingTour || pathname !== "/") return;
+    const t = setTimeout(() => {
+      setPendingTour(false);
+      setTourStop(0);
+    }, 450);
+    return () => clearTimeout(t);
+  }, [pendingTour, pathname]);
+
+  // Leaving the home page ends a tour that's under way.
+  const [tourPath, setTourPath] = useState(pathname);
+  if (tourPath !== pathname) {
+    setTourPath(pathname);
+    if (tourStop !== null && pathname !== "/") setTourStop(null);
+  }
 
   const endTour = useCallback(() => {
     setTourStop(null);
@@ -230,8 +315,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   }, [notify]);
 
   const pickSlot = useCallback(
-    (mine: string, ist: string) =>
-      converse(`${mine} works`, slotEmailReply(role, mine, ist)),
+    (mine: string, ist: string) => converse(`${mine} works`, slotEmailReply(role, mine, ist)),
     [converse, role],
   );
 
@@ -242,45 +326,20 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     if (!el) return;
     el.classList.add(s.spot);
     const tall = el.offsetHeight > window.innerHeight * 0.55;
-    el.scrollIntoView({
-      behavior: reduce ? "auto" : "smooth",
-      block: tall ? "start" : "center",
-    });
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: tall ? "start" : "center" });
     return () => el.classList.remove(s.spot);
   }, [tourStop, reduce]);
 
-  // The dock shows between the hero prompt and the footer, never over either.
-  useEffect(() => {
-    const hero = document.getElementById(anchors.heroAsk);
-    const footer = document.querySelector("footer");
-    const observers: IntersectionObserver[] = [];
-    if (hero) {
-      const o = new IntersectionObserver(([e]) =>
-        setHeroOut(!e.isIntersecting),
-      );
-      o.observe(hero);
-      observers.push(o);
-    }
-    if (footer) {
-      const o = new IntersectionObserver(([e]) =>
-        setFooterIn(e.isIntersecting),
-      );
-      o.observe(footer);
-      observers.push(o);
-    }
-    return () => observers.forEach((o) => o.disconnect());
-  }, []);
-
-  // ⌘K / Ctrl+K toggles the agent; Escape closes it or ends the tour.
+  // ⌘K / Ctrl+K opens the agent (or closes it when it covers the page); Escape closes it or ends the tour.
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      if (open) closeAgent();
+      if (open && !wide) closeAgent();
       else openAgent();
       return;
     }
     if (e.key !== "Escape") return;
-    if (open) closeAgent();
+    if (open && !wide) closeAgent();
     else if (tourStop !== null) endTour();
   });
   useEffect(() => {
@@ -290,8 +349,31 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<AgentState>(
-    () => ({ open, openAgent, closeAgent, ask, busy, role, clearRole }),
-    [open, openAgent, closeAgent, ask, busy, role, clearRole],
+    () => ({ open, openAgent, closeAgent, ask, busy, role, clearRole, page }),
+    [open, openAgent, closeAgent, ask, busy, role, clearRole, page],
+  );
+
+  const dock = useMemo<DockState>(
+    () => ({
+      open,
+      wide,
+      messages,
+      busy,
+      focusTick,
+      pathname,
+      page,
+      openAgent,
+      closeAgent,
+      respond,
+      turnDone: () => setBusy(false),
+      setRole,
+      runAction,
+      startTour,
+      pickSlot,
+      clearRole,
+      notify,
+    }),
+    [open, wide, messages, busy, focusTick, pathname, page, openAgent, closeAgent, respond, runAction, startTour, pickSlot, clearRole, notify],
   );
 
   const isClient = useSyncExternalStore(
@@ -299,72 +381,44 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     () => true,
     () => false,
   );
-  const showDock = heroOut && !footerIn && !open && tourStop === null;
-  const tailored = role ? roles[role] : null;
+  const tailored = role && pathname === "/" ? roles[role] : null;
 
   return (
     <AgentContext.Provider value={value}>
-      {children}
+      <DockContext.Provider value={dock}>{children}</DockContext.Provider>
 
-      {/* Overlays render into <body>: the page-transition wrapper applies a transform,
-          which would otherwise make these `position: fixed` layers scroll with the page. */}
+      {/* Overlays render into <body>: the page-transition wrapper applies a transform, which would otherwise make
+          these `position: fixed` layers scroll with the page. They line up with the main column via --sb-w / --ag-w. */}
       {isClient &&
         createPortal(
           <>
             {tailored && (
-              <div className="fixed inset-x-0 top-[72px] z-40 border-y border-border bg-background text-sm text-muted">
+              <div className="fixed top-[var(--topbar-h)] right-[var(--ag-w)] left-[var(--sb-w)] z-40 border-y border-border bg-background text-sm text-muted">
                 <div className="container-premium flex min-h-11 items-center justify-between gap-3">
                   <p className="flex items-center gap-2">
                     <Spark className="h-3.5 w-3.5 text-accent" />
                     <span>
-                      Tailored for{" "}
-                      <b className="font-medium text-foreground">
-                        {tailored.label}
-                      </b>{" "}
-                      · {tailored.changes.length} changes highlighted
+                      Tailored for <b className="font-medium text-foreground">{tailored.label}</b> · {tailored.changes.length} changes highlighted
                     </span>
                   </p>
-                  <button
-                    type="button"
-                    onClick={clearRole}
-                    className="py-2.5 font-medium text-foreground underline underline-offset-4"
-                  >
+                  <button type="button" onClick={clearRole} className="py-2.5 font-medium text-foreground underline underline-offset-4">
                     Undo
                   </button>
                 </div>
               </div>
             )}
 
-            {/* Stays mounted (hidden) so focus can return to it when the panel closes. */}
-            <button
-              type="button"
-              hidden={!showDock}
-              onClick={openAgent}
-              className="fixed bottom-5 right-5 z-[75] inline-flex min-h-11 items-center gap-2.5 sm:right-8 rounded-full bg-foreground py-0 pl-4 pr-2 text-sm font-medium text-background shadow-[0_12px_32px_-12px_rgb(15_15_16/0.35)] [&[hidden]]:hidden"
-            >
-              <Spark className="h-4 w-4" />
-              Ask the agent
-              <kbd
-                aria-hidden="true"
-                className="hidden rounded-[5px] px-1.5 py-1 font-mono text-xs leading-none ring-1 ring-background/35 ring-inset sm:inline"
-              >
-                ⌘K
-              </kbd>
-            </button>
-
             {tourStop !== null && (
               <div
                 role="region"
                 aria-label="Guided tour"
-                className="fixed bottom-3 left-1/2 z-[76] flex w-[min(640px,calc(100vw-24px))] -translate-x-1/2 flex-wrap items-center gap-x-3.5 gap-y-2 rounded-[14px] bg-foreground py-2.5 pl-4 pr-2.5 text-background shadow-[0_16px_40px_-12px_rgb(15_15_16/0.4)] sm:bottom-5 sm:flex-nowrap"
+                style={MAIN_CENTRE}
+                className="fixed bottom-[calc(var(--footer-h)+12px)] z-[76] flex w-[min(640px,calc(100vw-var(--sb-w)-var(--ag-w)-24px))] -translate-x-1/2 flex-wrap items-center gap-x-3.5 gap-y-2 rounded-[14px] bg-foreground py-2.5 pl-4 pr-2.5 text-background shadow-[0_16px_40px_-12px_rgb(15_15_16/0.4)] sm:flex-nowrap"
               >
                 <span className="whitespace-nowrap font-mono text-xs">
                   {tourStop + 1} / {TOUR.length}
                 </span>
-                <p
-                  aria-live="polite"
-                  className="order-2 basis-full text-sm leading-snug sm:order-none sm:flex-1 sm:basis-auto"
-                >
+                <p aria-live="polite" className="order-2 basis-full text-sm leading-snug sm:order-none sm:flex-1 sm:basis-auto">
                   {TOUR[tourStop].text}
                 </p>
                 <div className="order-3 ml-auto flex gap-1.5 sm:order-none sm:ml-0">
@@ -379,11 +433,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
                   <button
                     ref={tourNextRef}
                     type="button"
-                    onClick={() =>
-                      tourStop < TOUR.length - 1
-                        ? setTourStop(tourStop + 1)
-                        : endTour()
-                    }
+                    onClick={() => (tourStop < TOUR.length - 1 ? setTourStop(tourStop + 1) : endTour())}
                     className="min-h-9 rounded-lg bg-background px-3 text-sm font-medium text-foreground focus-visible:outline-background"
                   >
                     {tourStop < TOUR.length - 1 ? "Next" : "Finish"}
@@ -399,24 +449,10 @@ export function AgentProvider({ children }: { children: ReactNode }) {
               </div>
             )}
 
-            <AgentPanel
-              open={open}
-              onClose={() => closeAgent()}
-              messages={messages}
-              busy={busy}
-              onSend={(text) => respond(text)}
-              onTurnDone={() => setBusy(false)}
-              onAct={(r) => setRole(r)}
-              onAction={runAction}
-              onStartTour={startTour}
-              onPickSlot={pickSlot}
-              onUndo={clearRole}
-              notify={notify}
-            />
-
             <p
               role="status"
-              className={`pointer-events-none fixed left-1/2 top-6 z-[95] -translate-x-1/2 rounded-lg bg-foreground px-4 py-2.5 text-sm text-background transition-opacity ${notice ? "opacity-100" : "opacity-0"}`}
+              style={MAIN_CENTRE}
+              className={`pointer-events-none fixed top-6 z-[95] -translate-x-1/2 rounded-lg bg-foreground px-4 py-2.5 text-sm text-background transition-opacity ${notice ? "opacity-100" : "opacity-0"}`}
             >
               {notice}
             </p>
@@ -427,37 +463,49 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/* ───────────────────────── panel ───────────────────────── */
+/* ───────────────────────── the right column: rail + panel ───────────────────────── */
 
-interface PanelProps {
-  open: boolean;
-  onClose: () => void;
-  messages: Message[];
-  busy: boolean;
-  onSend: (text: string) => void;
-  onTurnDone: () => void;
-  onAct: (role: RoleKey) => void;
-  onAction: (a: AgentAction) => void;
-  onStartTour: () => void;
-  onPickSlot: (mine: string, ist: string) => void;
-  onUndo: () => void;
-  notify: (msg: string) => void;
+/** Placed in the shell's right column. The CSS decides what shows: the rail, the docked panel, an overlay or a sheet. */
+export function AgentDock() {
+  const d = useContext(DockContext);
+  if (!d) throw new Error("AgentDock must be used inside <AgentProvider>");
+  return (
+    <>
+      <button
+        type="button"
+        onClick={d.openAgent}
+        aria-label="Open the portfolio agent"
+        aria-expanded={d.open}
+        aria-controls="agent-panel"
+        className="shell-rail h-full w-full flex-col items-center gap-4 border-l border-border bg-background pt-5 text-muted transition-colors hover:bg-surface hover:text-foreground"
+      >
+        <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-[10px] bg-foreground text-background">
+          <Spark className="h-4 w-4" />
+        </span>
+        <span aria-hidden="true" className="text-caption tracking-[0.02em] [writing-mode:vertical-rl]">
+          Ask the agent
+        </span>
+        <kbd aria-hidden="true" className="rounded-[5px] px-1.5 py-1 font-mono text-[10px] leading-none ring-1 ring-border-strong ring-inset">
+          ⌘K
+        </kbd>
+      </button>
+      <AgentPanel d={d} />
+    </>
+  );
 }
 
-function AgentPanel(p: PanelProps) {
+function AgentPanel({ d }: { d: DockState }) {
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  // Move focus into the composer each time the panel opens (after it becomes visible).
-  useEffect(() => {
-    if (!p.open) return;
-    const t = setTimeout(
-      () => inputRef.current?.focus({ preventScroll: true }),
-      60,
-    );
-    return () => clearTimeout(t);
-  }, [p.open]);
   const [draft, setDraft] = useState("");
+  const suggestions = suggestionsFor(d.pathname);
+
+  // Move focus into the composer when the visitor opens the agent (not when it docks open on load).
+  useEffect(() => {
+    if (!d.focusTick) return;
+    const t = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 60);
+    return () => clearTimeout(t);
+  }, [d.focusTick]);
 
   // Keep the newest content in view while the agent streams.
   useEffect(() => {
@@ -472,59 +520,44 @@ function AgentPanel(p: PanelProps) {
 
   return (
     <aside
-      role="dialog"
-      aria-modal="false"
+      id="agent-panel"
       aria-labelledby="agent-title"
-      inert={!p.open}
+      inert={!d.open}
       // Let the chat log and draft fields scroll natively; Lenis would otherwise scroll the page.
       data-lenis-prevent
-      className={`fixed z-[85] flex flex-col bg-background shadow-[0_0_0_1px_var(--color-border-strong),0_30px_80px_-24px_rgb(15_15_16/0.25)] transition-[transform,opacity,visibility] duration-300 ease-[cubic-bezier(.22,.61,.36,1)]
-        inset-x-0 bottom-0 h-[88dvh] rounded-t-2xl
-        sm:inset-x-auto sm:bottom-3 sm:right-3 sm:top-3 sm:h-auto sm:w-[min(440px,calc(100vw-24px))] sm:rounded-2xl
-        ${p.open ? "visible translate-x-0 translate-y-0 opacity-100" : "invisible translate-y-full opacity-0 sm:translate-x-[calc(100%+24px)] sm:translate-y-0"}`}
+      className="shell-agent-panel flex-col overflow-hidden bg-background"
     >
-      <div className="flex items-start justify-between gap-3 border-b border-border py-4 pl-5 pr-3">
-        <div>
+      <div className="flex items-start justify-between gap-3 border-b border-border py-3.5 pl-5 pr-3">
+        <div className="min-w-0">
           <p id="agent-title" className="flex items-center gap-2 font-medium">
             <Spark className="h-4 w-4 text-accent" />
             Portfolio agent
           </p>
-          <p className="mt-0.5 text-caption text-muted">
-            Answers only from this site, with sources
+          <p className="mt-0.5 truncate text-caption text-muted">
+            {d.page ? (
+              <>
+                Reading <span className="text-foreground">{d.page.label}</span> · answers from this site
+              </>
+            ) : (
+              "Answers only from this site, with sources"
+            )}
           </p>
         </div>
         <button
           type="button"
-          onClick={p.onClose}
-          aria-label="Close agent"
+          onClick={() => d.closeAgent()}
+          aria-label={d.wide ? "Collapse the agent" : "Close the agent"}
+          title={d.wide ? "Collapse" : "Close"}
           className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-muted hover:bg-surface hover:text-foreground"
         >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          {d.wide ? <PanelRightClose className="h-4 w-4" aria-hidden="true" /> : <X className="h-4 w-4" aria-hidden="true" />}
         </button>
       </div>
 
-      <div
-        ref={logRef}
-        aria-live="polite"
-        aria-busy={p.busy}
-        className="flex flex-1 flex-col gap-5 overflow-y-auto p-5"
-      >
-        {p.messages.map((m) =>
+      <div ref={logRef} aria-live="polite" aria-busy={d.busy} className="flex flex-1 flex-col gap-5 overflow-y-auto p-5">
+        {d.messages.map((m) =>
           m.from === "user" ? (
-            <p
-              key={m.id}
-              className="max-w-[85%] self-end rounded-xl rounded-br-sm bg-surface px-3.5 py-2 text-compact"
-            >
+            <p key={m.id} className="max-w-[85%] self-end rounded-xl rounded-br-sm bg-surface px-3.5 py-2 text-compact">
               {m.text}
             </p>
           ) : (
@@ -532,35 +565,31 @@ function AgentPanel(p: PanelProps) {
               key={m.id}
               reply={m.reply}
               settled={m.settled}
-              busy={p.busy}
-              onDone={p.onTurnDone}
-              onAct={p.onAct}
-              onAction={p.onAction}
-              onStartTour={p.onStartTour}
-              onPickSlot={p.onPickSlot}
-              onUndo={p.onUndo}
+              busy={d.busy}
+              onDone={d.turnDone}
+              onAct={d.setRole}
+              onAction={d.runAction}
+              onStartTour={d.startTour}
+              onPickSlot={d.pickSlot}
+              onUndo={d.clearRole}
               onBeforeJump={() => {
-                // On phones the panel covers the page, so get out of the way.
-                if (window.innerWidth < 640) p.onClose();
+                // When the agent covers the page, get out of the way.
+                if (!d.wide) d.closeAgent();
               }}
-              notify={p.notify}
+              notify={d.notify}
             />
           ),
         )}
       </div>
 
       <div className="grid gap-2.5 border-t border-border px-4 pb-4 pt-3">
-        <div
-          role="group"
-          aria-label="Suggested requests"
-          className="flex gap-1.5 overflow-x-auto p-0.5 [scrollbar-width:none]"
-        >
-          {SUGGESTIONS.map((sug) => (
+        <div role="group" aria-label="Suggested requests" className="flex flex-wrap gap-1.5 p-0.5">
+          {suggestions.map((sug) => (
             <button
               key={sug.text}
               type="button"
-              disabled={p.busy}
-              onClick={() => p.onSend(sug.text)}
+              disabled={d.busy}
+              onClick={() => d.respond(sug.text)}
               className="min-h-8 shrink-0 rounded-full px-3 text-caption text-muted ring-1 ring-border ring-inset hover:bg-surface hover:text-foreground disabled:cursor-default"
             >
               {sug.label}
@@ -572,9 +601,9 @@ function AgentPanel(p: PanelProps) {
           onSubmit={(e) => {
             e.preventDefault();
             const text = draft.trim();
-            if (!text || p.busy) return;
+            if (!text || d.busy) return;
             setDraft("");
-            p.onSend(text);
+            d.respond(text);
           }}
         >
           <label htmlFor="agent-input" className="sr-only">
@@ -586,8 +615,8 @@ function AgentPanel(p: PanelProps) {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             autoComplete="off"
-            placeholder="Ask, or tell it what to do…"
-            className="min-h-9 min-w-0 flex-1 bg-transparent text-compact outline-none placeholder:text-muted"
+            placeholder={d.page && d.pathname !== "/" ? "Ask about this page…" : "Ask, or tell it what to do…"}
+            className="min-h-9 min-w-0 flex-1 bg-transparent text-compact outline-none placeholder:text-muted focus-visible:outline-none"
           />
           <SendButton small />
         </form>
@@ -680,10 +709,15 @@ function AgentTurn({
       return;
     }
     const el = src.target ? document.getElementById(src.target) : null;
-    if (!el) return;
+    if (!el) {
+      // A home-page section cited from another page: go there.
+      if (src.target) router.push(`/#${src.target}`);
+      return;
+    }
+    // Short targets (a card) centre; long ones (a whole section) start at the top, under the top bar.
     el.scrollIntoView({
       behavior: reduce ? "auto" : "smooth",
-      block: "center",
+      block: el.offsetHeight > window.innerHeight * 0.6 ? "start" : "center",
     });
     el.classList.add(s.spot);
     setTimeout(() => el.classList.remove(s.spot), 1800);

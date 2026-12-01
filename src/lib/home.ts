@@ -44,6 +44,12 @@ export const flagship = {
     { value: "6", label: "stages in one conversation" },
     { value: "Solo", label: "design and engineering" },
   ],
+  /** The same story as `summary`, short enough to read at a glance (shown as a three-step strip). */
+  steps: [
+    { label: "Problem", title: "Six tools to plan one campaign", doodle: "windows" },
+    { label: "Approach", title: "One conversation, 18 typed tools", doodle: "chat" },
+    { label: "Result", title: "Search to debrief, in a working prototype", doodle: "rise" },
+  ],
   summary: [
     "Problem: planning one DOOH campaign meant juggling inventory sheets, maps, audience data, rate cards, proposals and pacing reports across tools.",
     "Approach: one conversation backed by 18 typed tools. Every answer renders as an interactive view with next steps, and booking stays an explicit step the planner takes.",
@@ -140,6 +146,9 @@ export const alsoProjects = [
   { slug: "hosamane", label: "Hosamane (concept)" },
   { slug: "healthai", label: "HealthAI (concept)" },
 ];
+
+/** Domains from the résumé, shown as chips instead of a sentence. */
+export const domains = ["AdTech · DOOH", "AI agents", "Construction cloud", "Healthcare EHR", "AIOps", "IIoT", "Big data", "No-code"];
 
 export const processSteps = [
   { n: "01", title: "Understand", body: "Check the problem is real, write the brief with its kill criteria, then research." },
