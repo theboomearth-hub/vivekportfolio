@@ -72,9 +72,9 @@ function StageSection({ stage, index }: Readonly<{ stage: (typeof stages)[number
 
 export default function ProcessPage() {
   return (
-    <div className="pt-24">
+    <div className="page-top">
       {/* Hero */}
-      <Section>
+      <Section first>
         <div className="max-w-3xl">
           <p className="text-accent font-mono text-xs uppercase tracking-[0.06em] mb-4">
             The Process
@@ -118,9 +118,9 @@ export default function ProcessPage() {
             </Link>
             <Link
               href="/contact"
-              className="px-5 py-2.5 rounded-xl bg-surface-hover border border-border text-sm font-medium text-foreground hover:border-accent/30 transition-colors"
+              className="inline-flex min-h-11 items-center rounded-lg px-5 text-compact font-medium ring-1 ring-border-strong ring-inset transition-colors hover:bg-surface"
             >
-              Get in Touch
+              Get in touch
             </Link>
           </div>
         </div>

@@ -133,7 +133,7 @@ export default function CaseStudyClient({ slug }: { slug: string }) {
 
   if (!project) {
     return (
-      <div className="min-h-screen pt-32 text-center">
+      <div className="min-h-screen page-top text-center">
         <h1 className="mb-4">Project not found</h1>
         <Link href="/" className="text-accent hover:underline">
           Back to home
@@ -146,9 +146,9 @@ export default function CaseStudyClient({ slug }: { slug: string }) {
   if (project.story) {
     const uniqueYears = [...new Set(project.story.map((c) => c.year.split(/\s*[–—]\s*/)[0]))];
     return (
-      <div className="min-h-screen pt-24 sm:pt-32">
+      <div className="min-h-screen page-top">
         {/* Back link */}
-        <Section>
+        <Section first>
           <Link
             href="/work"
             className="inline-flex items-center gap-2 py-2.5 text-sm text-muted hover:text-foreground transition-colors mb-6"
@@ -452,9 +452,9 @@ export default function CaseStudyClient({ slug }: { slug: string }) {
   const impactTiles = tiled.length >= 2 ? tiled.map((f) => f.fig!) : [];
   const impactRest = impactTiles.length ? figures.filter((f) => !tiled.includes(f)).map((f) => f.item) : project.impact;
   return (
-    <div className="min-h-screen pt-24 sm:pt-32">
+    <div className="min-h-screen page-top">
       {/* Back link */}
-      <Section>
+      <Section first>
         <Link
           href="/work"
           className="inline-flex items-center gap-2 py-2.5 text-sm text-muted hover:text-foreground transition-colors mb-6"

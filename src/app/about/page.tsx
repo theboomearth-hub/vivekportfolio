@@ -155,10 +155,10 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <div className="pt-24">
+    <div className="page-top">
       {/* Hero */}
-      <Section>
-        <div className="max-w-3xl mx-auto text-center">
+      <Section first>
+        <div className="max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -177,8 +177,8 @@ export default function AboutPage() {
               research, then the system, then the React that ships it.
             </p>
             {/* Ten years as a line instead of a paragraph. */}
-            <CareerTimeline detailed className="mt-10 text-left" />
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
+            <CareerTimeline detailed className="mt-10" />
+            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-full border border-border text-muted">
                 Cert · HFI Human Factors / Usability
               </span>
@@ -189,12 +189,12 @@ export default function AboutPage() {
                 EN · HI · MR · KN
               </span>
             </div>
-            <div className="mt-8 flex justify-center gap-4">
+            <div className="mt-8 flex gap-4">
               <Link
                 href="/contact"
-                className="px-6 py-3 bg-accent text-accent-foreground font-medium rounded-xl hover:bg-accent/90 transition-all"
+                className="btn-primary"
               >
-                Get in Touch
+                Get in touch
               </Link>
             </div>
           </motion.div>
@@ -578,7 +578,7 @@ export default function AboutPage() {
           >
             <Link
               href="/contact"
-              className="inline-block px-6 py-3 sm:px-8 sm:py-4 bg-accent text-accent-foreground font-medium rounded-xl hover:bg-accent/90 transition-all hover:shadow-lg hover:shadow-accent/20"
+              className="btn-primary"
             >
               Let&apos;s Talk
             </Link>

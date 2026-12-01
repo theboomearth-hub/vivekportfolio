@@ -395,10 +395,10 @@ export default function ExperimentsPage() {
   );
 
   return (
-    <div className="pt-24">
+    <div className="page-top">
       {/* Hero */}
-      <Section>
-        <div className="max-w-3xl mx-auto text-center">
+      <Section first>
+        <div className="max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

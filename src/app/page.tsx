@@ -139,7 +139,7 @@ export default function HomePage() {
       <JsonLd data={graph(webPage({ path: "/", name: `Vivekanand Choudhari, ${HEADLINE}`, description: HOME_DESCRIPTION, type: "ProfilePage", extra: { mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } } }))} />
       {/* ── HERO ─────────────────────────────────────────── */}
       {/* Sized by its own width (a container query), not the screen's: the menu and the agent share the row. */}
-      <section aria-labelledby={anchors.heroTitle} className="pb-20 pt-28 md:pb-24 md:pt-32">
+      <section aria-labelledby={anchors.heroTitle} className="page-top pb-20 md:pb-24">
         <div className="container-premium @container">
           <div className="grid gap-12 @min-[960px]:grid-cols-[minmax(0,1fr)_272px] @min-[960px]:gap-14">
             <div className="min-w-0">
@@ -187,7 +187,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <aside aria-label="Head of Design" className="hidden @min-[960px]:block">
+            <div role="group" aria-label="Head of Design" className="hidden @min-[960px]:block">
               <HeroScribble className="pointer-events-none w-full" />
               <div className={`${s.rise} mt-8`} style={rise(360)}>
                 <p className="text-caption text-muted">Head of Design</p>
@@ -210,13 +210,13 @@ export default function HomePage() {
                   ))}
                 </ul>
               </div>
-            </aside>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── WORK ─────────────────────────────────────────── */}
-      <section id="work" aria-labelledby="work-title" className="scroll-mt-24 border-t border-border py-24 md:py-28">
+      <section id="work" aria-labelledby="work-title" className="border-t border-border py-20 md:py-24">
         <div className="container-premium">
           <SectionHead eyebrow="Selected work" title="Products I’ve led, and the decisions behind them" id="work-title"
             action={
@@ -351,7 +351,7 @@ export default function HomePage() {
       </section>
 
       {/* ── PROCESS ──────────────────────────────────────── */}
-      <section aria-labelledby="process-title" className="border-t border-border py-24 md:py-28">
+      <section aria-labelledby="process-title" className="border-t border-border py-20 md:py-24">
         <div className="container-premium">
           <SectionHead eyebrow="Process" title="Design run like an engineering discipline" id="process-title" />
           <div id={anchors.processSteps}>
@@ -372,7 +372,7 @@ export default function HomePage() {
       </section>
 
       {/* ── ABOUT ────────────────────────────────────────── */}
-      <section aria-labelledby="about-title" className="border-t border-border py-24 md:py-28">
+      <section aria-labelledby="about-title" className="border-t border-border py-20 md:py-24">
         <div className="container-premium grid gap-12 md:grid-cols-2 md:gap-16">
           <Reveal>
             <h2 id="about-title" className={label}>
@@ -402,7 +402,7 @@ export default function HomePage() {
       </section>
 
       {/* ── WRITING ──────────────────────────────────────── */}
-      <section aria-labelledby="writing-title" className="border-t border-border py-24 md:py-28">
+      <section aria-labelledby="writing-title" className="border-t border-border py-20 md:py-24">
         <div className="container-premium">
           <SectionHead eyebrow="Writing" title="Notes from the work" id="writing-title" action={<TextLink href="/blog">All posts</TextLink>} />
           <Reveal>
@@ -422,7 +422,7 @@ export default function HomePage() {
       </section>
 
       {/* ── CONTACT ──────────────────────────────────────── */}
-      <section aria-labelledby={anchors.contactTitle} className="border-t border-border py-28 md:py-36">
+      <section aria-labelledby={anchors.contactTitle} className="border-t border-border py-24 md:py-28">
         <div className="container-premium">
           <Reveal>
             <p className={label}>Contact</p>

@@ -57,7 +57,7 @@ const templateNote = "Design-system template, rendered with the system's example
 
 export default function OhworksCase() {
   return (
-    <article className="pt-28 md:pt-36">
+    <article className="page-top">
       {/* React hoists this stylesheet into <head>. */}
       <link rel="stylesheet" href={PLEX_SANS_CSS} precedence="default" />
       <header className="container-premium">

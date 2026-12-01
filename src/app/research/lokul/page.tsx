@@ -97,7 +97,7 @@ const vision = [
 
 export default function LokulResearchPage() {
   return (
-    <article className="pt-28 md:pt-36">
+    <article className="page-top">
       <header className="container-premium">
         <CaseKicker domain="Research · Product · Architecture" status="Research project, code-complete in most areas" />
         <div className="mt-3 grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] [&>*]:min-w-0">

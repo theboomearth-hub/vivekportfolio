@@ -292,6 +292,14 @@ html.lenis body {
   }
 }
 
+/* One primary button for the whole site (the same as the top bar's "Get in touch"): ink, 44px tall, accent on hover.
+   Secondary actions use a ring instead of a fill. */
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-compact font-medium text-background transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
 /* Utility classes for font families */
 .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
@@ -380,6 +388,19 @@ html.lenis body {
 }
 @media (min-width: 1536px) {
   :root:not([data-ag="closed"]) { --ag-w: var(--ag-open); }
+}
+
+/* ── Spacing system ──
+   Every page starts the same distance below the top bar (.page-top), sections share one rhythm (80px on phones,
+   96px from md: py-20 md:py-24) and one content edge (.container-premium). Scroll padding keeps anything scrolled
+   to, or focused with the keyboard, clear of the sticky top bar and footer (WCAG 2.4.11 Focus Not Obscured). */
+.page-top { padding-top: calc(var(--topbar-h) + 3.5rem); }
+@media (min-width: 768px) {
+  .page-top { padding-top: calc(var(--topbar-h) + 4.5rem); }
+}
+html {
+  scroll-padding-top: calc(var(--topbar-h) + 1.5rem);
+  scroll-padding-bottom: calc(var(--footer-h) + var(--footer-badge, 0px) + 1rem);
 }
 
 /* Make room for the Netlify badge instead of hiding it: the plan requires it, and it sits above everything. */

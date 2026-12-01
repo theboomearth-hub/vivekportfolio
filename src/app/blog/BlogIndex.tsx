@@ -25,8 +25,8 @@ export default function BlogPage() {
     });
 
   return (
-    <div className="pt-24">
-      <Section>
+    <div className="page-top">
+      <Section first>
         <SectionHeader
           as="h1"
           eyebrow="Blog"
@@ -115,7 +115,7 @@ export default function BlogPage() {
             </p>
             <a
               href="mailto:vivekanand.design@gmail.com?subject=Newsletter%20Subscription"
-              className="inline-block px-8 py-4 bg-accent text-accent-foreground font-medium rounded-xl hover:bg-accent/90 transition-all hover:shadow-lg hover:shadow-accent/20"
+              className="btn-primary"
             >
               Subscribe via Email
             </a>

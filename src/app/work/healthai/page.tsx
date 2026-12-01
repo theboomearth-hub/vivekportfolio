@@ -109,7 +109,7 @@ function TriageScale() {
 
 export default function HealthAICase() {
   return (
-    <article className="pt-28 md:pt-36">
+    <article className="page-top">
       {/* ── HEADER ───────────────────────────────────── */}
       <header className="container-premium">
         <BackLink />

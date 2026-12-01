@@ -7,9 +7,11 @@ interface SectionProps {
   children: ReactNode;
   className?: string;
   id?: string;
+  /** The page's opening section: the page wrapper (.page-top) already spaces it from the top bar. */
+  first?: boolean;
 }
 
-export function Section({ children, className = "", id }: SectionProps) {
+export function Section({ children, className = "", id, first = false }: SectionProps) {
   return (
     <motion.section
       id={id}
@@ -18,9 +20,10 @@ export function Section({ children, className = "", id }: SectionProps) {
       whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`py-16 md:py-24 lg:py-32 ${className}`}
+      className={`${first ? "pb-20 md:pb-24" : "py-20 md:py-24"} ${className}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">{children}</div>
+      {/* The site's one content edge, shared with the top bar, footer and case-study sections. */}
+      <div className="container-premium">{children}</div>
     </motion.section>
   );
 }

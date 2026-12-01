@@ -89,7 +89,7 @@ function Chips({ items, mono = false }: { items: (string | number)[]; mono?: boo
 
 export default function AmbientMemoryCase() {
   return (
-    <article className="pt-28 md:pt-36">
+    <article className="page-top">
       <header className="container-premium">
         <BackLink />
         <CaseKicker domain="AI product design · Concept, end to end" status="Design concept" />
@@ -393,7 +393,7 @@ export default function AmbientMemoryCase() {
           </div>
           <div>
             <p className={caseLabel}>Acceptance criteria, in Gherkin</p>
-            <pre className="mt-3 overflow-x-auto rounded-2xl bg-foreground p-5 font-mono text-[12.5px] leading-relaxed text-background"><code>{uc02.gherkin}</code></pre>
+            <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-2xl bg-foreground p-5 font-mono text-[12.5px] leading-relaxed text-background"><code>{uc02.gherkin}</code></pre>
             <p className="mt-3 text-caption text-muted">Method: Cockburn use-case format; hierarchical task analysis; BDD in Gherkin. UC-05 (approve a follow-up email) and UC-08 (grant or revoke AI tool access) are specified the same way in the file.</p>
           </div>
         </div>

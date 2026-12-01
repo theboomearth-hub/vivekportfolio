@@ -78,7 +78,7 @@ function Table({ head, rows, caption }: { head: string[]; rows: (string | number
 
 export default function TaktCase() {
   return (
-    <article className="pt-28 md:pt-36">
+    <article className="page-top">
       <header className="container-premium">
         <BackLink />
         <CaseKicker domain="Industry 4.0 · Product and information architecture" status="Design concept" />

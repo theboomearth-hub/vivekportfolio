@@ -61,7 +61,7 @@ export default function Study({ id, n, group, title, principles, question, child
             The core of the code
             <svg viewBox="0 0 24 24" className="h-4 w-4 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
           </summary>
-          <pre className="overflow-x-auto border-t border-border px-5 py-4 text-[13px] leading-relaxed"><code className="font-mono">{code}</code></pre>
+          <pre tabIndex={0} className="overflow-x-auto border-t border-border px-5 py-4 text-[13px] leading-relaxed"><code className="font-mono">{code}</code></pre>
         </details>
       </div>
     </section>

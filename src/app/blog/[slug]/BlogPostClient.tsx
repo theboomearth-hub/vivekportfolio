@@ -104,7 +104,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
   const hold = (html: string) => `\u0000${held.push(html) - 1}\u0000`;
   const processedContent = post.content
     .replaceAll(/```(\w*)\n([\s\S]*?)```/g, (_, _lang, code: string) =>
-      hold(`<pre class="bg-surface border border-border rounded-xl p-6 overflow-x-auto my-6"><code>${escapeHtml(code)}</code></pre>`),
+      hold(`<pre tabindex="0" class="bg-surface border border-border rounded-xl p-6 overflow-x-auto my-6"><code>${escapeHtml(code)}</code></pre>`),
     )
     .replaceAll(/`([^`\n]+)`/g, (_, code: string) => hold(`<code class="text-accent bg-surface px-1.5 py-0.5 rounded text-sm">${escapeHtml(code)}</code>`))
     .replace(/^# .+$/m, "")
@@ -137,10 +137,10 @@ export default function BlogPostClient({ slug }: { slug: string }) {
     .replaceAll(/\u0000(\d+)\u0000/g, (_, n: string) => held[Number(n)]);
 
   return (
-    <div className="pt-24" ref={articleRef}>
+    <div className="page-top" ref={articleRef}>
       <ReadingProgress />
 
-      <Section>
+      <Section first>
         {/* Back */}
         <Link
           href="/blog"

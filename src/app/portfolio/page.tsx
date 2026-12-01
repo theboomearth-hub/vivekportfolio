@@ -6,7 +6,7 @@ const label = "font-mono text-xs uppercase tracking-[0.06em] text-muted";
 
 export default function DesignGalleryPage() {
   return (
-    <div className="pb-24 pt-32 md:pt-40">
+    <div className="page-top pb-24">
       <div className="container-premium">
         <header className="max-w-[60ch]">
           <p className={label}>Design gallery</p>

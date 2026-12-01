@@ -52,7 +52,7 @@ function Verdict({ verdict, i }: { verdict: string; i: number }) {
 
 export default function HosamaneCase() {
   return (
-    <article className="pt-28 md:pt-36">
+    <article className="page-top">
       <header className="container-premium">
         <BackLink />
         <CaseKicker domain="Agentic AI · Research to working prototype" status="Design concept" />

@@ -27,7 +27,7 @@ const viewLabels: Record<string, string[]> = {
 
 export default function AgenticInventoryCase() {
   return (
-    <article className="pt-28 md:pt-36">
+    <article className="page-top">
       {/* ── HEADER ───────────────────────────────────── */}
       <header className="container-premium">
         <BackLink />

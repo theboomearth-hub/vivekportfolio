@@ -344,7 +344,7 @@ export default function CraftPage() {
     <>
       <JsonLd data={jsonLd} />
       {/* ── Hero ── */}
-      <section aria-labelledby="craft-title" className="pt-36 pb-16 md:pt-44 md:pb-20">
+      <section aria-labelledby="craft-title" className="page-top pb-16 md:pb-20">
         <div className="container-premium">
           <DrawOnView className="mb-6">
             <Doodle name="cursor" className="h-14 w-14 text-foreground" />

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Download, ExternalLink, Mail, Phone, MapPin } from "lucide-react";
+import { Download, ExternalLink, Mail, Phone, MapPin, Printer } from "lucide-react";
 import { EXPERIENCE, HEADLINE, RESUME_HREF } from "@/lib/site";
 
 /*
@@ -101,17 +101,15 @@ const tools = [
   { category: "Delivery", items: "Storybook, Figma Dev Mode, JIRA, Apple HIG and Material Design guidelines" },
 ];
 
+// Movement only, never a fade: a résumé must read at once, in print and in any capture.
 const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-  },
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { y: 16 },
+  visible: { y: 0, transition: { duration: 0.5 } },
 };
 
 export default function ResumePage() {
@@ -121,53 +119,42 @@ export default function ResumePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="sticky top-0 z-40 bg-background/80 backdrop-blur-sm border-b border-border"
-      >
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
-          <Link href="/" className="text-lg font-medium text-accent hover:text-accent transition-colors">
-            VC
-          </Link>
-          <div className="flex items-center gap-3">
-            <a
-              href={RESUME_HREF}
-              download="Vivekanand-Choudhari-Resume.pdf"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white transition-colors text-sm font-medium"
-            >
-              <Download size={16} />
-              Download PDF
-            </a>
-            <button
-              onClick={handlePrint}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent/10 hover:bg-accent/20 text-accent transition-colors text-sm font-medium"
-            >
-              <Download size={16} />
-              Print to PDF
-            </button>
-          </div>
-        </div>
-      </motion.div>
-
       {/* Main Content */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="max-w-4xl mx-auto px-6 lg:px-8 py-16 space-y-16"
+        className="page-top container-premium space-y-16 pb-20 md:pb-24"
       >
         {/* Hero Section */}
         <motion.section variants={itemVariants} className="space-y-6">
-          <div>
-            <h1 className="mb-2">
-              Vivekanand Choudhari
-            </h1>
-            <p className="text-xl text-accent font-medium">
-              {HEADLINE} · Senior Lead UX Designer
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <h1 className="mb-2">
+                Vivekanand Choudhari
+              </h1>
+              <p className="text-xl text-accent font-medium">
+                {HEADLINE} · Senior Lead UX Designer
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 print:hidden">
+              <a
+                href={RESUME_HREF}
+                download="Vivekanand-Choudhari-Resume.pdf"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-accent"
+              >
+                <Download size={16} aria-hidden="true" />
+                Download PDF
+              </a>
+              <button
+                type="button"
+                onClick={handlePrint}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium ring-1 ring-border-strong ring-inset transition-colors hover:bg-surface"
+              >
+                <Printer size={16} aria-hidden="true" />
+                Print or save as PDF
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-6 text-sm text-muted">
@@ -284,7 +271,7 @@ export default function ResumePage() {
             <div className="flex flex-wrap gap-3">
               <a
                 href="mailto:vivekanand.design@gmail.com"
-                className="px-6 py-3 rounded-lg bg-accent text-background font-medium hover:bg-accent/90 transition-colors"
+                className="btn-primary"
               >
                 Get in touch
               </a>

@@ -573,8 +573,8 @@ export default function WorkIndexPage() {
   const conceptItems = rest.filter((cs) => CONCEPTS.has(cs.slug));
 
   return (
-    <div className="min-h-screen pt-24 sm:pt-32">
-      <Section>
+    <div className="min-h-screen page-top">
+      <Section first>
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}

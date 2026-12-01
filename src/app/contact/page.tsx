@@ -91,8 +91,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-24">
-      <Section>
+    <div className="page-top">
+      <Section first>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
           {/* Left: Info */}
           <motion.div
@@ -101,7 +101,7 @@ export default function ContactPage() {
             transition={{ duration: 0.7 }}
           >
             <p className="text-accent font-mono text-xs uppercase tracking-[0.06em] mb-4">
-              Get in Touch
+              Get in touch
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border mb-6">
               <span className="relative flex h-2 w-2">
@@ -329,7 +329,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={sending || sent}
-                  className="w-full px-8 py-4 bg-accent text-accent-foreground font-medium rounded-xl hover:bg-accent/90 transition-all hover:shadow-lg hover:shadow-accent/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-primary w-full disabled:cursor-not-allowed"
                 >
                   {sending ? "Sending..." : sent ? "Sent! I'll get back to you." : "Send Message"}
                 </button>

@@ -48,7 +48,7 @@ function LiveLink({ className = "" }: { className?: string }) {
 
 export default function BloomOurEarthCase() {
   return (
-    <article className="pt-28 md:pt-36">
+    <article className="page-top">
       <header className="container-premium">
         <BackLink />
         <CaseKicker domain="Head of Design · Bloom Our Earth" status="Live product" />
