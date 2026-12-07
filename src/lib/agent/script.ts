@@ -251,7 +251,7 @@ const INTENTS: Intent[] = [
       text: "There’s strong evidence for a design-systems lead:",
       list: [
         "Owns the shared design system that keeps Moving Walls’ 7 DOOH products consistent, as the portfolio grew from 3 products to 7.",
-        "Leads and mentors 9+ designers there, lifting usability and customer satisfaction by 25%.",
+        "Leads and mentors 9+ designers and 12+ front-end developers there, lifting usability and customer satisfaction by 25%.",
         "At ConstructivIQ, designed a construction cloud from the ground up and established its scalable design system.",
         "Documents token decisions together with the psychology behind each one (blog, Jul 2026).",
       ],

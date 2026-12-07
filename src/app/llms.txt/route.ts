@@ -26,7 +26,7 @@ export function GET() {
 
   const body = `# Vivekanand Choudhari
 
-> ${HEADLINE}, Bengaluru, India. ${EXPERIENCE} designing consumer, B2B SaaS and AI products used by over a million people. Currently leads design across a 7-product programmatic DOOH portfolio at Moving Walls and mentors 9+ designers. Previously ConstructivIQ, Slate Technologies, Quinnox, Microland and Knowledge Lens.
+> ${HEADLINE}, Bengaluru, India. ${EXPERIENCE} designing consumer, B2B SaaS and AI products used by over a million people. Currently leads design across a 7-product programmatic DOOH portfolio at Moving Walls and a team of 9+ designers and 12+ front-end developers. Previously ConstructivIQ, Slate Technologies, Quinnox, Microland and Knowledge Lens.
 
 Open to full-time roles and consulting. Contact: ${CONTACT_EMAIL} (replies within 24 hours).
 

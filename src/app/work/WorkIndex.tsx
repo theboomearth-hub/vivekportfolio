@@ -370,7 +370,7 @@ const caseStudies: Array<{
     category: "Key project · Healthcare UX",
     domain: "Healthcare",
     description:
-      "A multi-specialty EHR for daycare surgery: one record from ABHA-linked registration to same-day discharge, with specialty workflows on a shared core. Tested as a prototype; pilots next.",
+      "A multi-specialty EHR for daycare surgery, ABDM-ready from day one: one record from ABHA-linked registration to same-day discharge. Cut the procedure flow from 7 clicks to 2 across 588 procedures.",
     tags: ["Healthcare", "ABDM / ABHA", "Specialty workflows", "NABH"],
     timeline: "2024 — 2026",
     role: "Design Lead",
@@ -449,7 +449,7 @@ const caseStudies: Array<{
       "A construction cloud designed from the ground up: its design system, the Submittals and Materials workflows, and AI concepts that suggest while people decide.",
     tags: ["Design Systems", "SaaS", "Construction Tech", "AI Workflows"],
     timeline: "May 2023 — Nov 2024",
-    role: "Lead UI UX Designer",
+    role: "Lead UI/UX Designer",
     status: "shipped",
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -486,7 +486,7 @@ const caseStudies: Array<{
       "IIoT applications for Smart Factory / Industry 4.0 programs spanning Big Data, ML, AI, and IoT platforms — 6 product experiences shipped for industrial enterprise customers.",
     tags: ["IIoT", "Industry 4.0", "Smart Factory", "Progressive Disclosure"],
     timeline: "Sep 2018 — Jan 2020",
-    role: "Senior UI UX Designer",
+    role: "Senior UI/UX Designer",
     status: "shipped",
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -504,7 +504,7 @@ const caseStudies: Array<{
       "Big Data and IoT product interfaces for enterprise monitoring and analytics — with an accessibility baseline built in from the first screen.",
     tags: ["BigData", "IoT", "Enterprise Analytics", "Accessibility"],
     timeline: "Jun 2016 — Nov 2017",
-    role: "UI UX Designer — Big Data & IoT",
+    role: "Senior UI/UX Designer, Big Data and IoT",
     status: "shipped",
     image: (
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

@@ -381,9 +381,8 @@ export const projectData: Record<string, ProjectDetail> = {
     ],
     impact: [
       "One record from registration to discharge, so information flows downstream instead of being typed in again",
-      "Critical patient data reachable from any module, designed to take fewer clicks than the hospital systems centres use today",
+      "Cut the daycare-surgery procedure flow from 7 clicks to 2 across 588 procedures, saving over 2 hours per shift",
       "Quality indicators designed to be captured as the work happens, not collected by hand at month end",
-      "Next: pilots with daycare centres, to measure the time it saves in a real shift",
     ],
     features: [
       { title: "Operational backbone", desc: "Dashboard, registration, OPD, daycare admission, procedure board, nursing, pharmacy, lab, billing, discharge, MIS and specialty consultation, all connected to one patient record." },
@@ -493,7 +492,7 @@ export const projectData: Record<string, ProjectDetail> = {
       { title: "Inline Help Patterns", desc: "Contextual guidance embedded directly in industrial monitoring screens, cutting the learning curve for non-technical operators." },
     ],
     role: {
-      title: "Senior UI UX Designer",
+      title: "Senior UI/UX Designer",
       scope: "IIoT product design across 6 Smart Factory / Industry 4.0 experiences",
       team: "Design lead within Microland's IIoT practice, partnered with ML and platform engineering teams",
       duration: "Sep 2018 — Jan 2020",
@@ -522,7 +521,7 @@ export const projectData: Record<string, ProjectDetail> = {
       { title: "Dense Data Visualization", desc: "Enterprise-scale Big Data and IoT dashboards designed for clarity at high data density." },
     ],
     role: {
-      title: "UI UX Designer — Big Data & IoT",
+      title: "Senior UI/UX Designer, Big Data and IoT",
       scope: "Enterprise monitoring and analytics interface design",
       team: "Design contributor at Knowledge Lens Pvt Ltd",
       duration: "Jun 2016 — Nov 2017",
@@ -688,7 +687,7 @@ export const projectData: Record<string, ProjectDetail> = {
       { title: "Customer onboarding", desc: "A setup wizard, a template library for trade-specific workflows, embedded help and role-based access control." },
     ],
     role: {
-      title: "Lead UI UX Designer",
+      title: "Lead UI/UX Designer",
       scope: "Product definition, design system architecture, core workflows (Submittals and Materials), AI concepts, mobile app UX and customer validation",
       team: "Owned design end to end; partnered with front-end engineers on the component architecture, and with Sales and Marketing during customer onboarding.",
       duration: "May 2023 — Nov 2024",

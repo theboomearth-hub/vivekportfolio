@@ -109,7 +109,7 @@ export default function HomePage() {
 
   const facts: { label: FactLabel; node: ReactNode }[] = [
     { label: "Experience", node: `${EXPERIENCE}, consumer, B2B SaaS and AI` },
-    { label: "Currently", node: "Leads design across a 7-product DOOH portfolio, mentoring 9+ designers" },
+    { label: "Currently", node: "Leads design across a 7-product DOOH portfolio and a team of 9+ designers and 12+ front-end developers" },
     { label: "Focus", node: "Design systems, AI products, complex data" },
     { label: "Builds with", node: "Figma, React, TypeScript, Next.js" },
     {

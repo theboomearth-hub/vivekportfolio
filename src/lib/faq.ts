@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, EXPERIENCE } from "@/lib/site";
 export const faqs: { q: string; a: string }[] = [
   {
     q: "What does Vivekanand Choudhari do?",
-    a: "He is a Head of Design and senior product designer in Bengaluru, India. He designs consumer, B2B SaaS and AI products end to end, from research and design systems to working front-end code, and leads design across a seven-product programmatic DOOH portfolio at Moving Walls, where he mentors 9+ designers.",
+    a: "He is a Head of Design and lead product designer in Bengaluru, India. He designs consumer, B2B SaaS and AI products end to end, from research and design systems to working front-end code, and leads design across a seven-product programmatic DOOH portfolio at Moving Walls, where he leads 9+ designers and 12+ front-end developers.",
   },
   {
     q: "What does he specialise in?",

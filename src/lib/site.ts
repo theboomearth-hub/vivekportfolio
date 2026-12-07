@@ -15,11 +15,11 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 /**
- * The headline and experience line, kept identical to the résumé PDF (Dec 2026:
- * "Head of Design | Senior Product Designer | Senior Lead UX Designer", "10 years").
+ * The headline and experience line, kept identical to the résumé PDF (4 Dec 2026:
+ * "Head of Design | Lead Product Designer | UI/UX Design Leader", "10 years").
  * Recruiters read the site next to the résumé and LinkedIn, so change all three together.
  */
-export const HEADLINE = "Head of Design · Senior Product Designer";
+export const HEADLINE = "Head of Design · Lead Product Designer";
 export const EXPERIENCE = "10 years";
 
 /** Résumé PDF in /public. Shared by the navbar, footer, contact and résumé pages. */

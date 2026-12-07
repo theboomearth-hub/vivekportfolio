@@ -44,7 +44,8 @@ export const metadata: Metadata = {
     "Vivekanand Choudhari India",
     // Job titles and roles
     "Head of Design",
-    "Senior Product Designer",
+    "Lead Product Designer",
+    "UI/UX Design Leader",
     "Senior Lead UX Designer",
     "Senior UI/UX Designer",
     "UX Design Lead",
@@ -158,7 +159,7 @@ export default function RootLayout({
       sameAs: "https://www.movingwalls.com",
     },
     description:
-      `Design leader with ${EXPERIENCE} in UX, UI and product design for consumer, B2B SaaS and AI products, across AdTech, Construction Cloud, Healthcare, AIOps, IIoT and Big Data. Leads design strategy across a 7-product programmatic DOOH portfolio at Moving Walls and mentors 9+ designers. Designs and builds AI agents and agentic products end to end.`,
+      `Design leader with ${EXPERIENCE} in UX, UI and product design for consumer, B2B SaaS and AI products, across AdTech, Construction Cloud, Healthcare, AIOps, IIoT and Big Data. Leads end-to-end design for a 7-product programmatic DOOH platform at Moving Walls and a team of 9+ designers and 12+ front-end developers. Designs and builds AI agents and agentic products end to end.`,
     email: "vivekanand.design@gmail.com",
     telephone: "+919071933517",
     address: {

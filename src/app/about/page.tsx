@@ -170,7 +170,7 @@ export default function AboutPage() {
             <h1 className="mb-6">
               Head of Design.
               <br />
-              <span className="text-accent">Senior Product Designer.</span>
+              <span className="text-accent">Lead Product Designer.</span>
             </h1>
             <p className="text-base md:text-lg text-muted leading-relaxed">
               A <span className="text-foreground font-medium">design leader</span> who works where design and engineering meet:

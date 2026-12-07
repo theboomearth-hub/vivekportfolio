@@ -110,7 +110,7 @@ export const projectCards: ProjectCardData[] = [
     domain: "Key project · FlexEHR",
     years: "2024–26",
     title: "One patient record, from registration to same-day discharge",
-    metrics: [{ value: "Live", label: "patient site at flexehr.in" }, { value: "ABDM", label: "ready from day one" }],
+    metrics: [{ value: "7 → 2", label: "clicks in the procedure flow" }, { value: "Live", label: "patient site at flexehr.in" }],
     sketch: "timeline",
     screen: { src: "/work/gallery/flexehr/booking-slots.jpg", width: 1600, height: 1287, label: "Real screen · patient booking" },
   },
@@ -171,7 +171,7 @@ export const roles: Record<
     order: ["ehr", "civ", "ds", "nocode"],
     facts: ["Experience", "Currently", "Based in"],
     cta: "Share a role",
-    note: "Open to Head of Design, Design Lead and Senior Product Designer roles, full-time, in Bengaluru or remote. Replies within 24 hours.",
+    note: "Open to Head of Design, Design Lead and Lead Product Designer roles, full-time, in Bengaluru or remote. Replies within 24 hours.",
     changes: [
       "Added a hiring snapshot under the intro",
       "Highlighted experience, current role and location",
@@ -185,7 +185,7 @@ export const roles: Record<
     order: ["ds", "civ", "nocode", "ehr"],
     facts: ["Focus", "Builds with"],
     cta: "Discuss the role",
-    note: "Designs the system, writes the production React and measures the outcome. Leads and mentors 9+ designers at Moving Walls.",
+    note: "Designs the system, writes the production React and measures the outcome. Leads and mentors 9+ designers and 12+ front-end developers at Moving Walls.",
     changes: [
       "Added a note on how he works with engineering",
       "Moved the design-systems work to the top",
