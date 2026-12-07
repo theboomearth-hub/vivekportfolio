@@ -12,6 +12,7 @@ import { projectData } from "@/lib/work/project-data";
 import { facts as bloomFacts } from "@/lib/work/bloom-our-earth";
 import { facts as inventoryFacts } from "@/lib/work/agentic-inventory";
 import { facts as ambientFacts } from "@/lib/work/ambient-memory";
+import { facts as ottFacts } from "@/lib/work/ott-platform";
 import { facts as ohworksFacts } from "@/lib/work/ohworks";
 import { facts as healthFacts } from "@/lib/work/healthai";
 import { facts as hosamaneFacts } from "@/lib/work/hosamane";
@@ -29,6 +30,7 @@ const CUSTOM_FACTS: Record<string, { term: string; detail: string }[]> = {
   "bloom-our-earth": bloomFacts,
   "agentic-inventory": inventoryFacts,
   "ambient-memory": ambientFacts,
+  "ott-platform": ottFacts,
   ohworks: ohworksFacts,
   healthai: healthFacts,
   hosamane: hosamaneFacts,

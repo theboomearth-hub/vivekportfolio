@@ -7,6 +7,7 @@ import { BackLink, CaseCta, CaseIndex, CaseKicker, FactList, Section, Shot, case
 import CardSort from "@/components/case/CardSort";
 import ThemeJourney from "@/components/case/ThemeJourney";
 import { ContrastTable, DirectionCards, MethodTimeline, PositioningMap, TokenSwatches } from "@/components/case/ambient-memory/Parts";
+import TwoMinute from "@/components/case/ambient-memory/TwoMinute";
 import { StatTiles } from "@/components/sketch/charts";
 import Doodle from "@/components/sketch/Doodle";
 import DrawOnView from "@/components/sketch/DrawOnView";
@@ -16,11 +17,12 @@ import { UnderlineMark } from "@/components/sketch/marks";
 import PersonaCard from "@/components/sketch/PersonaCard";
 import { JourneyMap, Pipeline } from "@/components/sketch/structures";
 import {
-  a11yFindings, abTest, budgets, cardKit, chapters, competitors, components, cover, coverage, darkPatterns, dataInventory, definitionOfDone, designDecisions,
+  a11yFindings, abTest, auditBacklog, budgets, cardKit, chapters, componentMap, dashboard, eventGroups, humanAiCheck, launchAssets, reportTemplate,
+  screenReaderPlan, sessionScript, severityScale, storeOrder, testMatrix, testMeasures, competitors, components, cover, coverage, darkPatterns, dataInventory, definitionOfDone, designDecisions,
   diaryPrompts, directionScores, edgeStates, entities, ethics, events, experiments, facts, featureMatrix, featurePersonas, gapsWeCanOwn, governance, haptics,
   heart, hero, honestLimits, howMightWe, hypotheses, inputMetrics, jobs, journey, keptInV2, keyNumbers, labels, largeText, lessons, localisation, matrixSays,
   measuredChange, microcopy, motionSpec, navRules, nextSteps, northStar, openLegal, opportunityTree, painPoints, performance, pillars, pipeline,
-  positioningStatement, preMortem, privacyPrinciples, problem, regulation, releases, removedInV2, researchQuestions, rice, riskRegister, rollout, rtl, rulesOfThumb,
+  positioningStatement, preMortem, privacyPrinciples, problem, regulation, releases, removedInV2, researchQuestions, rice, riskRegister, rollout, rtlPair, rulesOfThumb,
   scales, science, sitemap, sortCards, sortGroups, sortRounds, sortRules, sources, successLooksLike, surfaces, taglines, targetAudit, testObjectives, testRounds,
   testTasks, tokens, treeTasks, uc02, usageRules, useCases, v1Today, v2Today, voice, whyTheseFour, wireCompare, workflows, personas,
 } from "@/lib/work/ambient-memory";
@@ -37,6 +39,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const index = [
+  { id: "summary", label: "Two-minute version" },
   { id: "signal", label: "Signal" },
   { id: "market", label: "Market" },
   { id: "research", label: "Research plan" },
@@ -63,7 +66,7 @@ function Status({ kind }: { kind: "Prepared" | "Needs participants" | "Measured"
   return <p className={`mb-6 inline-flex rounded-full px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] ring-1 ring-inset ${dark ? "bg-foreground text-background ring-foreground" : "bg-background text-muted ring-border"}`}>{kind}</p>;
 }
 
-function Table({ head, rows, caption, minWidth = "min-w-[640px]" }: { head: string[]; rows: (string | number)[][]; caption: string; minWidth?: string }) {
+function Table({ head, rows, caption, minWidth = "min-w-[640px]" }: { head: string[]; rows: React.ReactNode[][]; caption: string; minWidth?: string }) {
   return (
     <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" tabIndex={0} role="region" aria-label={`${caption}, scrolls sideways`}>
       <table className={`w-full ${minWidth} border-collapse text-left text-compact`}>
@@ -87,6 +90,43 @@ function Chips({ items, mono = false }: { items: (string | number)[]; mono?: boo
   return <ul className="flex flex-wrap gap-1.5">{items.map((it) => <li key={it} className={`rounded-md bg-surface px-2 py-1 text-caption ring-1 ring-border ring-inset ${mono ? "font-mono" : ""}`}>{it}</li>)}</ul>;
 }
 
+/** A status in words, with a glyph that does not rely on colour: a tick when it passes, half a circle when partial, a dashed ring when open. */
+function Verdict({ status }: { status: string }) {
+  const done = /^(Pass|Done)/.test(status);
+  const part = status === "Partial" || status === "Specified";
+  return (
+    <span className="inline-flex items-center gap-2 whitespace-nowrap text-foreground">
+      {done ? (
+        <Tick className="h-4 w-4 shrink-0 text-accent" />
+      ) : (
+        <span
+          aria-hidden="true"
+          className={`h-3.5 w-3.5 shrink-0 rounded-full border-[1.5px] ${part ? "border-foreground bg-[linear-gradient(90deg,var(--color-foreground)_50%,transparent_50%)]" : "border-dashed border-muted"}`}
+        />
+      )}
+      {status}
+    </span>
+  );
+}
+
+/** Detail that most readers skip: one line closed, the full table open. Native details, so it needs no script. */
+function More({ summary, children }: { summary: string; children: React.ReactNode }) {
+  return (
+    <details className="group mt-6 rounded-2xl ring-1 ring-border ring-inset">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 text-compact font-medium hover:text-accent [&::-webkit-details-marker]:hidden">
+        {summary}
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 transition-transform group-open:rotate-45" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      </summary>
+      <div className="px-5 pb-5">{children}</div>
+    </details>
+  );
+}
+
+const code = (s: string) => <span className="font-mono text-xs text-foreground">{s}</span>;
+const sessionStarts = sessionScript.map((_, i) => sessionScript.slice(0, i).reduce((n, x) => n + x.min, 0));
+const sessionTotal = sessionScript.reduce((n, x) => n + x.min, 0);
+const humanAiTally = ["Pass", "Partial", "To do"].map((k) => `${humanAiCheck.filter((r) => r[2] === k).length} ${k.toLowerCase()}`).join(" · ");
+
 export default function AmbientMemoryCase() {
   return (
     <article className="page-top">
@@ -97,13 +137,14 @@ export default function AmbientMemoryCase() {
         <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">
           <strong className="font-medium text-foreground">Ambient Memory</strong> is an always-available AI memory layer for people who talk through their day and lose
           what mattered: promises, decisions, context. I took it from the problem to a launch plan in nineteen steps, with the science behind each decision, a
-          35-screen system in light and dark from one set of tokens, and every study prepared and labelled as not yet run.
+          35-screen system in light and dark from one set of tokens, mirrored for Arabic, and every study prepared and labelled as not yet run.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a href="#screens" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-compact font-medium text-background hover:bg-accent">
-            See the screens, light and dark
+            See the screens: light, dark, Arabic
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
           </a>
+          <a href="#summary" className="inline-flex min-h-11 items-center py-2.5 font-medium underline decoration-border-strong underline-offset-4 hover:text-accent">Read it in two minutes</a>
           <a href="#architecture" className="inline-flex min-h-11 items-center py-2.5 font-medium underline decoration-border-strong underline-offset-4 hover:text-accent">Try the card sort</a>
         </div>
         <figure className="mt-12 md:mt-16">
@@ -116,6 +157,10 @@ export default function AmbientMemoryCase() {
         <div className="mt-12"><StatTiles items={keyNumbers} /></div>
         <CaseIndex items={index} />
       </header>
+
+      <Section id="summary" tone="tint" eyebrow="Two-minute version" title="The whole case, in six slides." intro="Swipe, use the arrows or pick a slide. The sections below hold the evidence for each one.">
+        <TwoMinute />
+      </Section>
 
       <Section id="signal" eyebrow="00 · Signal and framing" title="The problem is not capture. It is trust and follow-through.">
         <Status kind="Prepared" />
@@ -505,7 +550,7 @@ export default function AmbientMemoryCase() {
         <p className="mt-6 text-caption text-muted">Tokens follow the DTCG format. Atomic design (Frost 2016) informs component layering.</p>
       </Section>
 
-      <Section id="screens" tone="tint" eyebrow="11 · Screens, surfaces and motion" title="Thirty-five screens, one switch between light and dark." intro="Every screen is a frame from the file, built only from library instances. Switch the theme and every chapter follows, because both themes are one set of variables.">
+      <Section id="screens" tone="tint" eyebrow="11 · Screens, surfaces and motion" title="Thirty-five screens, one switch: light, dark or Arabic." intro="Every screen is a frame from the file, built only from library instances. Light and dark are one set of variables, so every chapter follows the switch; Arabic mirrors all 35, right to left.">
         <Status kind="Prepared" />
         <ThemeJourney chapters={chapters} />
         <div className="mt-20">
@@ -533,8 +578,10 @@ export default function AmbientMemoryCase() {
           </div>
           <div>
             <h3 className="text-xl">Right to left</h3>
-            <p className="mt-2 text-compact text-muted">All 35 screens mirrored for Arabic. The waveform and the timer stay unmirrored; everything else flips.</p>
-            <div className="mt-6"><Shot image={rtl} rounded="rounded-2xl" sizes="(min-width: 1024px) 560px, 100vw" /></div>
+            <p className="mt-2 text-compact text-muted">All 35 screens are mirrored for Arabic: choose Arabic in the switch at the top of this section to see every one. Layout, text, icons that point and the order of the controls all flip; the timer’s digits stay as they are.</p>
+            <ul className="mt-6 grid grid-cols-2 gap-4">
+              {rtlPair.map((s) => <li key={s.image.src}><Shot image={s.image} rounded="rounded-[22px]" sizes="(min-width: 1024px) 270px, 45vw" caption={s.caption} /></li>)}
+            </ul>
           </div>
         </div>
         <div className="mt-20">
@@ -563,9 +610,52 @@ export default function AmbientMemoryCase() {
         </div>
         <div className="mt-12">
           <h3 className="text-xl">Task set, moderated</h3>
-          <div className="mt-6"><Table caption="Usability tasks" head={["ID", "Scenario, read to the participant", "Success looks like"]} rows={testTasks} /></div>
-          <p className="mt-3 text-caption text-muted">Measures: task success, time on task and taps, first-click correctness, errors and recoveries, SUS after each session, a four-item trust score after the Ask and approve tasks. Severity 4 blocks the task and is fixed before release.</p>
+          <div className="mt-6"><Table caption="Usability tasks" head={["ID", "Scenario, read to the participant", "Success looks like", "Measures"]} rows={testTasks} minWidth="min-w-[760px]" /></div>
         </div>
+        <div className="mt-14">
+          <h3 className="text-xl">One session, {sessionTotal} minutes</h3>
+          <div aria-hidden="true" className="mt-5 flex h-9 gap-1">
+            {sessionScript.map((x, i) => (
+              <div key={x.step} style={{ flexGrow: x.min }} className={`grid basis-0 place-items-center rounded-md font-mono text-xs ${x.min === 30 ? "bg-foreground text-background" : "bg-surface text-muted ring-1 ring-border ring-inset"}`}>{i + 1}</div>
+            ))}
+          </div>
+          <ol className="mt-4 grid gap-4 sm:grid-cols-5">
+            {sessionScript.map((x, i) => (
+              <li key={x.step}>
+                <p className="font-mono text-xs text-muted">{i + 1} · {sessionStarts[i]}–{sessionStarts[i] + x.min} min</p>
+                <p className="mt-1 text-compact font-medium">{x.step}</p>
+                <p className="text-caption text-muted">{x.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-14 [&>*]:min-w-0">
+          <div>
+            <h3 className="text-xl">Severity scale</h3>
+            <ol className="mt-5 grid gap-2">
+              {severityScale.map((v) => (
+                <li key={v.level} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-xl bg-surface px-4 py-3">
+                  <span aria-hidden="true" className="flex h-5 items-end gap-0.5">
+                    {[1, 2, 3, 4].map((k) => <span key={k} className={`w-1.5 rounded-sm ${k <= v.level ? "bg-foreground" : "bg-border-strong"}`} style={{ height: `${25 * k}%` }} />)}
+                  </span>
+                  <p className="text-compact"><span className="font-mono text-xs text-muted">Level {v.level} · </span><span className="font-medium">{v.meaning}</span></p>
+                  <p className="text-caption text-muted">{v.action}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="grid content-start gap-8">
+            <div>
+              <h3 className="text-xl">What gets measured</h3>
+              <ul className="mt-4 grid gap-2">{testMeasures.map((m) => <li key={m} className="flex gap-3 text-compact"><span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{m}</li>)}</ul>
+            </div>
+            <div>
+              <p className={caseLabel}>The report each round</p>
+              <ol className="mt-3 grid gap-1.5">{reportTemplate.map((r, i) => <li key={r} className="flex gap-3 text-compact text-muted"><span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>{r}</li>)}</ol>
+            </div>
+          </div>
+        </div>
+        <p className="mt-6 text-caption text-muted">SUS from Brooke (1996). Five-user rounds (Nielsen and Landauer 1993) assume iteration; tree and first-click tests need larger samples. No tests have been run, so no results are claimed.</p>
         <div className="mt-10 rounded-2xl bg-surface p-6">
           <p className={caseLabel}>A/B test · {abTest.question}</p>
           <div className="mt-3 grid gap-4 sm:grid-cols-2 text-compact">
@@ -592,6 +682,12 @@ export default function AmbientMemoryCase() {
             <div className="mt-5"><Table caption="Localisation checklist" head={["Area", "Rule"]} rows={localisation} minWidth="min-w-[420px]" /></div>
           </div>
         </div>
+        <div className="mt-16">
+          <h3 className="text-xl">Screen-reader plan</h3>
+          <p className="mt-2 max-w-[62ch] text-compact text-muted">What VoiceOver and TalkBack should say at the moments that matter. The labels are specified; none has been heard on a device yet.</p>
+          <div className="mt-5"><Table caption="Screen-reader plan" head={["Element", "Label or rule", "Status"]} rows={screenReaderPlan.map(([el, label, st]) => [el, label, <Verdict key={st} status={st} />])} minWidth="min-w-[640px]" /></div>
+          <p className="mt-3 text-caption text-muted">Manual testing with VoiceOver, TalkBack and 200% text is still to do, in the usability rounds above.</p>
+        </div>
       </Section>
 
       <Section id="privacy" tone="tint" eyebrow="13 · Privacy, trust and ethics" title="Privacy by design, written down and checked." intro="Data flows, regulation, dark patterns, human-AI guidelines and the risks we must still close. Not legal advice; review with counsel before launch.">
@@ -600,17 +696,22 @@ export default function AmbientMemoryCase() {
         <div className="mt-5"><Table caption="Data inventory" head={["Data", "Where processed", "Stored", "Retention (proposed)", "Access"]} rows={dataInventory} minWidth="min-w-[800px]" /></div>
         <div className="mt-14">
           <h3 className="text-xl">Regulatory map</h3>
-          <div className="mt-5"><Table caption="Regulatory map, not legal advice" head={["Regime", "What matters for us", "Action"]} rows={regulation} /></div>
+          <div className="mt-5"><Table caption="Regulatory map, not legal advice" head={["Regime", "Applies to", "What matters for us", "Action"]} rows={regulation} minWidth="min-w-[800px]" /></div>
         </div>
         <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-14 [&>*]:min-w-0">
           <div>
             <h3 className="text-xl">Dark-pattern audit</h3>
-            <div className="mt-5"><Table caption="Dark-pattern audit" head={["Pattern", "Our design", "Status"]} rows={darkPatterns} minWidth="min-w-[480px]" /></div>
+            <div className="mt-5"><Table caption="Dark-pattern audit" head={["Pattern", "Our design", "Status"]} rows={darkPatterns.map(([pat, design, st]) => [pat, design, <Verdict key={st} status={st} />])} minWidth="min-w-[480px]" /></div>
           </div>
           <div>
             <h3 className="text-xl">Ethics and risk register</h3>
             <div className="mt-5"><Table caption="Ethics and risk register" head={["Risk", "Level", "Mitigation"]} rows={riskRegister} minWidth="min-w-[480px]" /></div>
           </div>
+        </div>
+        <div className="mt-14">
+          <h3 className="text-xl">Human-AI guidelines check</h3>
+          <p className="mt-2 max-w-[62ch] text-compact text-muted">Where each of the relevant guidelines from Amershi et al. (2019) lives in the product: {humanAiTally}.</p>
+          <div className="mt-5"><Table caption="Human-AI guidelines check" head={["Guideline", "Where in the product", "Status"]} rows={humanAiCheck.map(([g, where, st]) => [g, where, <Verdict key={st} status={st} />])} minWidth="min-w-[560px]" /></div>
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-2 [&>*]:min-w-0">
           <DrawOnView className="flex flex-col gap-4 rounded-2xl bg-foreground p-6 text-background">
@@ -638,8 +739,31 @@ export default function AmbientMemoryCase() {
           </div>
           <div>
             <h3 className="text-xl">Analytics event plan</h3>
-            <p className="mt-2 text-compact text-muted">Ten of the eighteen events. No audio, transcript text or names are ever sent; properties are counts, enums and durations only.</p>
-            <div className="mt-5"><Table caption="Analytics events" head={["Event", "Properties", "Feeds"]} rows={events} minWidth="min-w-[480px]" /></div>
+            <p className="mt-2 text-compact text-muted">Eighteen events, grouped by the metric each one feeds. No audio, transcript text or names are ever sent; properties are counts, enums and durations only.</p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {eventGroups.map((g) => (
+                <li key={g.feeds} className="rounded-2xl bg-surface p-4">
+                  <p className="flex items-baseline justify-between gap-3 text-compact font-medium">{g.feeds}<span className="font-mono text-xs font-normal text-muted">{g.names.length}</span></p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">{g.names.map((n) => <li key={n} className="rounded-md bg-background px-2 py-1 font-mono text-xs ring-1 ring-border ring-inset">{n}</li>)}</ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <More summary="Every event, with its trigger and properties">
+          <Table caption="Analytics events" head={["Event", "Trigger", "Properties", "Feeds"]} rows={events.map(([e, ...rest]) => [code(e), ...rest])} minWidth="min-w-[760px]" />
+        </More>
+        <More summary="Component to code: eight components in SwiftUI and Compose">
+          <Table caption="Component to code" head={["Component", "SwiftUI", "Compose", "Tokens used", "Notes"]} rows={componentMap.map(([c, sw, co, tk, note]) => [c, code(sw), code(co), code(tk), note])} minWidth="min-w-[860px]" />
+        </More>
+        <div className="mt-14 grid gap-5 md:grid-cols-2 [&>*]:min-w-0">
+          <div className="rounded-2xl bg-surface p-6">
+            <p className={caseLabel}>Test matrix</p>
+            <ul className="mt-3 grid gap-2">{testMatrix.map((t) => <li key={t} className="flex gap-3 text-compact"><span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{t}</li>)}</ul>
+          </div>
+          <div className="rounded-2xl border border-dashed border-border-strong p-6">
+            <p className={caseLabel}>Backlog from the audit</p>
+            <ul className="mt-3 grid gap-2.5">{auditBacklog.map((b) => <li key={b.item} className="flex items-start justify-between gap-4 text-compact"><span>{b.item}</span><span className="shrink-0 text-caption"><Verdict status={b.status} /></span></li>)}</ul>
           </div>
         </div>
         <div className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] [&>*]:min-w-0">
@@ -653,8 +777,36 @@ export default function AmbientMemoryCase() {
           </div>
         </div>
         <div className="mt-14">
+          <h3 className="text-xl">Store screenshots, in story order</h3>
+          <p className="mt-2 max-w-[62ch] text-compact text-muted">Five screenshots that tell the product in the order people meet it. The captions and their order come from the launch plan; the screen under each is picked from the 35.</p>
+          <ol className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {storeOrder.map((st, i) => (
+              <li key={st.caption} className="flex flex-col gap-3 rounded-2xl bg-surface p-3">
+                <p className="min-h-[2.8em] text-compact font-medium leading-snug"><span className="font-mono text-xs text-accent">{i + 1} </span>{st.caption}</p>
+                <Shot image={st.image} rounded="rounded-[18px]" sizes="(min-width: 1024px) 170px, (min-width: 640px) 30vw, 45vw" />
+              </li>
+            ))}
+          </ol>
+          <p className={`mt-8 ${caseLabel}`}>Launch assets</p>
+          <div className="mt-3"><Chips items={launchAssets} /></div>
+        </div>
+        <div className="mt-14">
+          <h3 className="text-xl">Launch dashboard, a wireframe</h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
+            {dashboard.map((d) => (
+              <li key={d.name} className="rounded-2xl border border-dashed border-border-strong p-5">
+                <p className={caseLabel}>{d.name}</p>
+                <p className="mt-4 text-title font-medium leading-none text-muted"><span aria-hidden="true">—</span><span className="sr-only">No data yet</span></p>
+                <p className="mt-4 text-caption text-muted">{d.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-caption text-muted">The tiles stay empty until there is launch data. None exists yet.</p>
+        </div>
+        <div className="mt-14">
           <h3 className="text-xl">Experiment roadmap</h3>
-          <div className="mt-5"><Table caption="Experiments" head={["ID", "Experiment", "Hypothesis", "Primary measure"]} rows={experiments} /></div>
+          <div className="mt-5"><Table caption="Experiments" head={["ID", "Experiment", "Hypothesis", "Primary measure", "Sample"]} rows={experiments} minWidth="min-w-[820px]" /></div>
+          <p className="mt-3 text-caption text-muted">Targets and sample sizes are planning figures, to be refined with analytics and statistics support.</p>
         </div>
         <div className="mt-14">
           <h3 className="text-xl">Rollout gates</h3>

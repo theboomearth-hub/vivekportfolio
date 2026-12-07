@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   BookOpen,
@@ -21,7 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { HEADLINE, RESUME_HREF } from "@/lib/site";
-import { START_HERE } from "@/lib/work/start-here";
+import { NAV_LABEL, START_HERE } from "@/lib/work/start-here";
 import type { PageSection } from "@/lib/agent/script";
 import { readSections } from "@/components/shell/toc";
 
@@ -92,14 +92,45 @@ function useOutline(pathname: string) {
   return { sections: sections.length >= 3 ? sections : [], active };
 }
 
+/** Every case study under Work, as one flat list in reading order (the order the top bar's ‹ n / N › steps through). */
+function WorkList({ pathname, order, onNavigate }: { pathname: string; order: string[]; onNavigate?: () => void }) {
+  const first = new Map(START_HERE.map((c) => [c.slug, c.label]));
+  const slugs = order.map((h) => h.replace(/^\/work\//, ""));
+  const name = (slug: string) => first.get(slug) ?? NAV_LABEL[slug] ?? slug.replace(/-/g, " ");
+
+  return (
+    <ul aria-label="Case studies" className="sb-wide mb-2 mt-1 ml-[18px] grid border-l border-border pl-3">
+      {slugs.map((slug) => {
+        const cur = pathname === `/work/${slug}`;
+        return (
+          <li key={slug}>
+            <Link
+              href={`/work/${slug}`}
+              onClick={onNavigate}
+              data-work
+              aria-current={cur ? "page" : undefined}
+              className={`flex min-h-8 items-center rounded-md px-2 text-caption transition-colors ${cur ? "bg-surface text-foreground" : "text-muted hover:text-foreground"}`}
+            >
+              <span className="truncate">{name(slug)}</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function Sidebar({
   pathname,
+  order,
   variant,
   collapsed = false,
   onToggle,
   onNavigate,
 }: {
   pathname: string;
+  /** Case-study hrefs in reading order, the same list the top bar's ‹ n / N › steps through. */
+  order: string[];
   /** "column": the desktop menu (can collapse to icons). "drawer": the phone menu, always expanded. */
   variant: "column" | "drawer";
   collapsed?: boolean;
@@ -107,6 +138,16 @@ export default function Sidebar({
   onNavigate?: () => void;
 }) {
   const { sections, active } = useOutline(pathname);
+  const navRef = useRef<HTMLElement>(null);
+
+  // The Work list is long: bring the case study being read into view in the menu (the menu only, never the page).
+  useEffect(() => {
+    const nav = navRef.current;
+    const cur = nav?.querySelector<HTMLElement>("[data-work][aria-current='page']");
+    if (!nav || !cur) return;
+    const top = cur.offsetTop - nav.offsetTop;
+    if (top < nav.scrollTop || top + cur.offsetHeight > nav.scrollTop + nav.clientHeight) nav.scrollTop = Math.max(0, top - nav.clientHeight / 3);
+  }, [pathname]);
   // Icon-only links still need a visible name on hover: the label is kept for screen readers by .sb-label.
   const tip = (label: string) => (collapsed ? label : undefined);
 
@@ -128,7 +169,7 @@ export default function Sidebar({
         </span>
       </Link>
 
-      <nav aria-label="Main" data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4">
+      <nav ref={navRef} aria-label="Main" data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4">
         <ul className="grid gap-0.5">
           {MAIN.map(({ href, label, icon: Icon }) => {
             const on = isActive(pathname, href);
@@ -138,36 +179,7 @@ export default function Sidebar({
                   <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   <span className="sb-label">{label}</span>
                 </Link>
-                {href === "/work" && (
-                  <div className="sb-wide mb-2 mt-1 ml-[18px] border-l border-border pl-3">
-                    <p className="pb-1 pt-1 text-xs font-medium uppercase tracking-[0.06em] text-muted">Start here</p>
-                    <ul className="grid">
-                      {START_HERE.map((c) => {
-                        const cur = pathname === `/work/${c.slug}`;
-                        return (
-                          <li key={c.slug}>
-                            <Link
-                              href={`/work/${c.slug}`}
-                              onClick={onNavigate}
-                              aria-current={cur ? "page" : undefined}
-                              className={`flex min-h-8 items-center justify-between gap-2 rounded-md px-2 text-caption transition-colors ${
-                                cur ? "bg-surface text-foreground" : "text-muted hover:text-foreground"
-                              }`}
-                            >
-                              <span className="truncate">{c.label}</span>
-                              {c.status === "Live" && (
-                                <span className="inline-flex shrink-0 items-center gap-1 text-xs text-accent">
-                                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                                  Live
-                                </span>
-                              )}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                )}
+                {href === "/work" && <WorkList pathname={pathname} order={order} onNavigate={onNavigate} />}
               </li>
             );
           })}

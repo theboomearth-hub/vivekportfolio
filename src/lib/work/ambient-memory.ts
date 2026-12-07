@@ -25,7 +25,7 @@ export const SLUG = "ambient-memory";
 export const facts = [
   { term: "Role", detail: "Product designer and strategist, end to end (self-initiated concept)" },
   { term: "Scope", detail: "Research plan, personas, card-sort kit, information architecture, wireframes, visual design, design system with light and dark modes, prototype, validation plan, handoff and launch plan" },
-  { term: "Built with", detail: "Figma: 59 components bound to 49 variables, 245 frames, a 261-link prototype, Watch, Chrome, tablet and desktop layouts" },
+  { term: "Built with", detail: "Figma: 59 components bound to 49 variables, 245 frames, a 261-link prototype, Watch, Chrome, tablet and desktop layouts, and all 35 phone screens in Arabic, right to left" },
   { term: "Status", detail: "Concept track. Every study is prepared as an instrument and marked as not yet run." },
 ];
 
@@ -515,7 +515,8 @@ export const governance = ["Tokens in the W3C Design Tokens format (stable v2025
 
 /* ── 11 · Screens ───────────────────────────────────────────────────────── */
 
-export type Theme = "light" | "dark";
+/** "rtl" is the Arabic, right-to-left set: the light theme, mirrored. */
+export type Theme = "light" | "dark" | "rtl";
 export interface Screen extends CaseImage { code: string; label: string }
 export interface ThemeChapter { n: string; title: string; body: string; decision: string; screens: Record<Theme, Screen[]> }
 
@@ -558,9 +559,14 @@ const SCREENS: Record<string, [string, string]> = {
 };
 const screen = (theme: Theme, n: string): Screen => {
   const [label, describe] = SCREENS[n];
-  return { ...img(`phone-${n}-${theme}.jpg`, `Phone, ${theme} theme, ${label}: ${describe}`), code: n, label };
+  const how = theme === "rtl" ? "in Arabic, right to left" : `${theme} theme`;
+  return { ...img(`phone-${n}-${theme}.jpg`, `Phone, ${how}, ${label}: ${describe}`), code: n, label };
 };
-const both = (ns: string[]): Record<Theme, Screen[]> => ({ light: ns.map((n) => screen("light", n)), dark: ns.map((n) => screen("dark", n)) });
+const both = (ns: string[]): Record<Theme, Screen[]> => ({
+  light: ns.map((n) => screen("light", n)),
+  dark: ns.map((n) => screen("dark", n)),
+  rtl: ns.map((n) => screen("rtl", n)),
+});
 
 export const chapters: ThemeChapter[] = [
   { n: "01", title: "Prepare", body: "Eighteen minutes before the pricing review, Today shows one card: the meeting, the two things owed, and two buttons. Prep opens what Priya said last time, with the timestamp that plays it.", decision: "Today answers “what is next and what needs me?” in one glance. One hero, three rows at most.", screens: both(["01", "14"]) },
@@ -581,7 +587,11 @@ export const surfaces = [
 ];
 
 export const largeText = img("large-text-today.jpg", "Today at three text sizes: Large (about 1.25 times), XL (about 1.6 times) and AX5 (about 3 times) with stacked layouts.");
-export const rtl = img("rtl-01-03.jpg", "Today, live capture and meeting detail mirrored for Arabic, right to left; the waveform and the timer stay unmirrored.");
+/** One screen in both directions: offline capture, a busy screen with a banner, a transcript and three controls. */
+export const rtlPair = [
+  { image: img("phone-08-light.jpg", "Offline capture in English, left to right: back control on the left, the timer, the waveform drawing from the left, the offline note and a commitment spotted."), caption: "English, left to right" },
+  { image: img("phone-08-rtl.jpg", "The same offline capture screen in Arabic, right to left: the layout, the text and the order of the controls are mirrored; the timer reads the same."), caption: "Arabic, right to left" },
+];
 
 export const motionSpec = [
   ["Tap feedback", "100 ms", "ease-out", "Scale to 0.97 and back"],
@@ -609,15 +619,31 @@ export const testRounds = [
   ["3", "Beta build", "5 per persona plus 15 remote unmoderated"],
 ];
 export const testTasks = [
-  ["T1", "You have a meeting in 18 minutes. Find out what you owe Priya.", "Reaches the prep card or Needs you in 2 taps"],
-  ["T2", "Start recording this conversation.", "Taps Capture first time; understands the consent cue"],
-  ["T3", "The call is over. Check the summary and send a follow-up.", "Reaches Approve and send; notices the approval step"],
-  ["T4", "Find what Dev said about SSO last week.", "Uses the Ask field; reads sources"],
-  ["T5", "A name in the summary is wrong. Fix it.", "Finds the correction; sees it propagate"],
-  ["T6", "Stop ChatGPT reading your Personal memories.", "Reaches the switch under Privacy"],
-  ["T7", "Make sure capture never runs at the clinic.", "Adds a sensitive place"],
-  ["T8", "You think the app missed part of the call. Check.", "Finds the gap and its explanation"],
+  ["T1", "You have a meeting in 18 minutes. Find out what you owe Priya.", "Reaches the prep card or Needs you in 2 taps", "Time, taps, errors"],
+  ["T2", "Start recording this conversation.", "Taps Capture first time; understands the consent cue", "First-click, comprehension"],
+  ["T3", "The call is over. Check the summary and send a follow-up.", "Reaches Approve and send; notices the approval step", "Task success, time"],
+  ["T4", "Find what Dev said about SSO last week.", "Uses the Ask field; reads sources", "First-click, success"],
+  ["T5", "A name in the summary is wrong. Fix it.", "Finds the correction; sees it propagate", "Success, errors"],
+  ["T6", "Stop ChatGPT reading your Personal memories.", "Reaches the switch under Privacy", "Success, time"],
+  ["T7", "Make sure capture never runs at the clinic.", "Adds a sensitive place", "Success"],
+  ["T8", "You think the app missed part of the call. Check.", "Finds the gap and its explanation", "Success, comprehension"],
 ];
+/** One moderated session, 55 minutes. */
+export const sessionScript = [
+  { min: 5, step: "Welcome", detail: "Consent to record the session; explain think-aloud" },
+  { min: 5, step: "Warm-up", detail: "How do you track promises today?" },
+  { min: 30, step: "Eight tasks", detail: "No help unless stuck for 60 seconds" },
+  { min: 5, step: "SUS and trust", detail: "System Usability Scale and the four trust items" },
+  { min: 10, step: "Debrief", detail: "What would make you trust or distrust this?" },
+];
+export const testMeasures = ["Task success: complete, partial, fail", "Time on task and number of taps", "First-click correctness", "Errors and recoveries", "System Usability Scale after each session", "Four-item trust score after the Ask and approve tasks"];
+export const severityScale = [
+  { level: 4, meaning: "Blocks the task", action: "Fix before release" },
+  { level: 3, meaning: "Major friction", action: "Fix this cycle" },
+  { level: 2, meaning: "Minor friction", action: "Backlog" },
+  { level: 1, meaning: "Cosmetic", action: "Opportunistic" },
+];
+export const reportTemplate = ["Top five findings with severity, evidence and a recommended fix", "Task success table by persona", "Quotes, with consent", "Before and after for each design change", "Open questions for the next round"];
 export const abTest = { question: "Ask as a field or a tab?", a: "Ask field (current): higher first-click success on T4", b: "Ask tab: higher discoverability for new users", measure: "T4 first-click success", guardrail: "Memory visits (A) and capture starts (B) do not drop", sample: "25 per arm" };
 
 /** WCAG relative luminance and contrast, so the table below is computed from the tokens rather than typed in. */
@@ -662,11 +688,22 @@ export const targetAudit = [
   ["Capture button", "66 × 66", "Pass", "None"],
   ["List rows", "52 or more high", "Pass", "None"],
 ];
+/** What a screen reader will say, and how far each label has got. */
+export const screenReaderPlan = [
+  ["Capture button", "“Start capture. Double tap to begin.”", "Needs check"],
+  ["Stop button", "“Stop capture. Press and hold.”", "Needs check"],
+  ["Citation chip", "“Source 1. Pricing review at 41 minutes 2 seconds. Double tap to play.”", "Needs check"],
+  ["Waveform", "Decorative and hidden from screen readers; the timer is announced every 5 minutes", "Specified"],
+  ["Live transcript", "Not a live region; only commitments are announced", "Specified"],
+  ["Highlight", "Announced as “key phrase”", "Specified"],
+  ["Colour", "The recording state always has the word “Capturing” as well as the red dot", "Pass"],
+];
 export const localisation = [
   ["Scripts", "Devanagari, Tamil, Arabic, CJK; fall back to the Noto family; test line height per script"],
   ["Text expansion", "Allow 30% growth; no fixed-width labels; test Hindi and German strings"],
   ["Direction", "Mirror layouts for right-to-left; keep waveform and timer unmirrored"],
   ["Numbers and money", "Use locale formats, including lakh and crore grouping for rupees"],
+  ["Dates and names", "Locale date order; do not assume a first and a last name"],
   ["Strings", "Externalise from day one; pseudo-localise in CI; write Hindi and English together"],
 ];
 
@@ -681,10 +718,10 @@ export const dataInventory = [
   ["Activity log", "On device and backup", "Request time, tool, scope, result", "90 days (to confirm)", "User"],
 ];
 export const regulation = [
-  ["India: DPDP Act 2023 and Rules 2025", "Consent-based processing, notice, ways to withdraw and exercise rights, security safeguards. Rules notified 13 Nov 2025; main obligations from 13 May 2027.", "Map data; design consent and withdrawal flows; plan for May 2027"],
-  ["EU and UK GDPR", "Lawful basis, transparency, minimisation, rights, likely a data protection impact assessment for systematic recording", "Counsel review; DPIA before launch in the region"],
-  ["US state recording laws", "Roughly a dozen states require all-party consent for recording conversations", "Region-aware consent prompt; counsel review"],
-  ["App store policies", "Privacy labels, background audio justification, user-visible recording indicator", "Prepare labels and review notes"],
+  ["India: DPDP Act 2023 and Rules 2025", "Users and bystanders in India", "Consent-based processing, notice, ways to withdraw and exercise rights, security safeguards. Rules notified 13 Nov 2025; main obligations from 13 May 2027.", "Map data; design consent and withdrawal flows; plan for May 2027"],
+  ["EU and UK GDPR", "Users and bystanders in Europe", "Lawful basis, transparency, minimisation, rights, likely a data protection impact assessment for systematic recording", "Counsel review; DPIA before launch in the region"],
+  ["US state recording laws", "Any user in the US", "Roughly a dozen states require all-party consent for recording conversations (for example California, Florida, Illinois, Pennsylvania and Washington)", "Region-aware consent prompt; counsel review"],
+  ["App store policies", "iOS and Android", "Privacy labels, background audio justification, user-visible recording indicator", "Prepare labels and review notes"],
 ];
 export const darkPatterns = [
   ["Pre-ticked consent", "Consent is never pre-ticked; remembering a person is opt-in", "Pass by design"],
@@ -693,6 +730,16 @@ export const darkPatterns = [
   ["Hard to delete", "Forget the last hour is on the privacy screen; full export and delete planned", "Partial"],
   ["Defaults that favour collection", "Cloud enhance is off by default", "Pass by design"],
   ["Confusing toggles", "Switch states and subtitles show scope", "To test"],
+];
+/** Amershi et al. 2019, Guidelines for Human-AI Interaction: where each relevant guideline lives in the product. */
+export const humanAiCheck = [
+  ["Make clear what the system can do", "Private by default card; capture status line", "Pass"],
+  ["Show contextually relevant information", "Prep card, source moments", "Pass"],
+  ["Support efficient correction", "Fix a fact propagates everywhere", "Pass"],
+  ["Scope services when in doubt", "Ask first, and scoped AI access", "Pass"],
+  ["Make clear why the system did something", "Every answer shows its sources", "Pass"],
+  ["Encourage granular feedback", "Right, and Fix a fact", "Partial"],
+  ["Notify users about changes", "Release notes and an in-app notice", "To do"],
 ];
 export const riskRegister = [
   ["A bystander is recorded without knowing", "High", "Start tone, visible indicator, consent prompt, sensitive zones"],
@@ -714,29 +761,81 @@ export const pipeline = [
   { name: "Swift · Kotlin · CSS", items: ["Per-platform builds"] },
 ];
 export const definitionOfDone = ["Matches the design in both modes", "Meets the acceptance criteria for its use case", "Passes contrast and 44 px target checks", "Screen-reader labels set and read in order", "Events fire with the documented properties", "Within battery and start-up budgets"];
+/** All eighteen events. Properties are counts, enums and durations only: no audio, transcript text or names. */
 export const events = [
-  ["capture_started", "source, engine, consent_shown", "Capture reliability"],
-  ["gap_detected", "reason, duration_s", "Capture reliability"],
-  ["commitment_detected", "direction, has_due_date", "North Star funnel"],
-  ["commitment_closed", "on_time, days_to_close", "North Star"],
-  ["followup_sent", "edited, low_confidence_confirmed", "Approval rate"],
-  ["answer_shown", "sources_count, latency_ms", "Recall quality"],
-  ["fact_corrected", "entity_type, propagated_count", "Trust"],
-  ["ai_request_blocked", "tool, space", "Trust"],
-  ["forget_executed", "range", "Trust"],
-  ["onboarding_completed", "minutes_to_first_value", "Adoption"],
+  ["capture_started", "Capture begins", "source (calendar, tap, watch, rule), engine (on_device, cloud), consent_shown", "Capture reliability"],
+  ["capture_stopped", "Capture ends", "duration_s, gaps_count, engine", "Capture reliability"],
+  ["gap_detected", "Gap in capture", "reason (call, os, battery, permission), duration_s", "Capture reliability"],
+  ["commitment_detected", "Spotted in speech", "direction, has_due_date", "North Star funnel"],
+  ["commitment_added", "User taps Add", "direction, source (live, review)", "North Star funnel"],
+  ["commitment_closed", "Marked done", "on_time, days_to_close", "North Star"],
+  ["summary_opened", "Meeting detail opened", "minutes_since_end", "Review rate"],
+  ["followup_draft_opened", "Review follow-up tapped", "commitments_count", "Approval rate"],
+  ["followup_sent", "Approve and send", "edited, low_confidence_confirmed", "Approval rate"],
+  ["ask_submitted", "Question sent", "entry (field, voice, memory), scope", "Recall quality"],
+  ["answer_shown", "Answer displayed", "sources_count, latency_ms", "Recall quality"],
+  ["answer_feedback", "Right or Fix a fact", "result, fact_type", "Recall quality"],
+  ["fact_corrected", "Fix saved", "entity_type, propagated_count", "Trust"],
+  ["ai_tool_toggled", "Switch changed", "tool, enabled, spaces", "Trust"],
+  ["ai_request_blocked", "Out-of-scope request", "tool, space", "Trust"],
+  ["forget_executed", "Forget confirmed", "range", "Trust"],
+  ["sensitive_zone_added", "Place added", "type", "Trust"],
+  ["onboarding_completed", "First capture saved", "minutes_to_first_value", "Adoption"],
+];
+/** The events grouped by the metric they feed, in the order of the list above. */
+export const eventGroups = events.reduce<{ feeds: string; names: string[] }[]>((groups, [name, , , feeds]) => {
+  const g = groups.find((x) => x.feeds === feeds);
+  if (g) g.names.push(name);
+  else groups.push({ feeds, names: [name] });
+  return groups;
+}, []);
+/** Each library component, its SwiftUI and Compose counterpart, and the token roles it reads. */
+export const componentMap = [
+  ["Button · primary, secondary", "AppButton(style:)", "AppButton(style = …)", "action/fill, action/on", "52 high; 44 minimum touch area"],
+  ["Chip and citation chip", "AppChip, CitationChip", "AppChip, CitationChip", "text/primary, highlight/*", "The citation opens the source player"],
+  ["Tab bar and Capture button", "AppTabBar, CaptureButton", "AppNavBar, CaptureFab", "surface/page, action/fill", "Capture is 66; hidden on focus screens"],
+  ["Ask field", "AskField", "AskField", "surface/card, border/subtle", "The same component on Today and Memory"],
+  ["List row, task row, person row", "AppRow", "AppRow", "border/subtle", "Rows at least 52 high"],
+  ["Toggle", "AppToggle", "AppSwitch", "action/fill, surface/raised", "Touch area 44 high"],
+  ["Commitment card", "CommitmentCard", "CommitmentCard", "surface/card, accent/text", "One action: Add"],
+  ["Consent sheet", "ConsentSheet", "ConsentSheet", "surface/card, text/*", "Plays the start tone; logs consent"],
+];
+export const testMatrix = ["iOS: the current and the previous major version", "Android: three makers with aggressive battery managers", "Background capture for 8 hours on each", "Call, Siri and Bluetooth interruptions", "Low battery, offline, no permission, low storage", "Light, dark, 200% text, reduced motion, screen reader"];
+/** What the accessibility audit left open. */
+export const auditBacklog: { item: string; status: "Partial" | "Open" }[] = [
+  { item: "Touch targets raised to 44 px in the library; verify in code", status: "Partial" },
+  { item: "Verify screen-reader labels on a device", status: "Open" },
+  { item: "Decide the default retention and activity-log period", status: "Open" },
+  { item: "Decide the bystander cue", status: "Open" },
+  { item: "Pseudo-localise the strings", status: "Open" },
 ];
 export const budgets = ["Cold start under 2 seconds (mid-range phone)", "Capture adds no more than 8% battery per hour (target, to be measured)", "Answer latency under 3 seconds for 90% of questions", "Frame rate 60 fps on scroll; waveform at 20 fps"];
 export const positioningStatement = "For people who talk through their day and lose what mattered, this is the memory app that captures privately, shows its sources, and helps you keep your promises. Unlike meeting-only note-takers, it works across the whole day, and unlike always-on tools, it is private by default.";
 export const pillars = ["Private by default, visibly", "Every answer shows its source", "Keeps your promises, not just your notes"];
 export const taglines = ["Remember what you promised.", "A day you can trust.", "Private by default. Useful by evening.", "Say it once."];
 export const experiments = [
-  ["E1", "Consent prompt wording", "Plain wording increases comfort without lowering capture starts", "Comfort score, capture start rate"],
-  ["E2", "Ask field vs tab", "Field wins first-click success", "First-click success on T4"],
-  ["E3", "Prep card timing (30 vs 10 minutes)", "Earlier prep raises prep opens", "Prep opens, commitments closed"],
-  ["E4", "Draft in user voice vs neutral", "Own voice raises approval rate", "Approval rate, edit rate"],
-  ["E5", "Morning brief on or off by default", "Brief raises week-5 retention", "Week-5 retention"],
-  ["E6", "Free plan limits", "More free capture raises conversion later", "Conversion at day 60"],
+  ["E1", "Consent prompt wording", "Plain wording increases comfort without lowering capture starts", "Comfort score, capture start rate", "2 variants, 300 each"],
+  ["E2", "Ask field vs tab", "Field wins first-click success", "First-click success on T4", "25 each in test; 1,000 each in beta"],
+  ["E3", "Prep card timing (30 vs 10 minutes)", "Earlier prep raises prep opens", "Prep opens, commitments closed", "2 variants, 500 each"],
+  ["E4", "Draft in user voice vs neutral", "Own voice raises approval rate", "Approval rate, edit rate", "2 variants, 500 each"],
+  ["E5", "Morning brief on or off by default", "Brief raises week-5 retention", "Week-5 retention", "2 variants, 1,000 each"],
+  ["E6", "Free plan limits", "More free capture raises conversion later", "Conversion at day 60", "Staged, by region"],
+];
+export const launchAssets = ["Trust page with the data-flow map", "Store listing: five screenshots in story order", "A 45-second demo of Today, Capture and Meeting", "Press kit and fact sheet", "Onboarding emails on day 1, 3 and 7", "Help centre and a privacy FAQ"];
+/** The store listing's five screenshots, in story order; the screen chosen for each caption is from the 35. */
+export const storeOrder = [
+  { caption: "Up next, prepared", image: screen("light", "01") },
+  { caption: "Capture that is visibly private", image: screen("light", "02") },
+  { caption: "What you promised, in one list", image: screen("light", "03") },
+  { caption: "Ask with sources", image: screen("light", "04") },
+  { caption: "You control what AI can read", image: screen("light", "06") },
+];
+/** The launch dashboard is a wireframe: the tiles stay empty until there is launch data. */
+export const dashboard = [
+  { name: "North Star", text: "Commitments closed on time per weekly active user" },
+  { name: "Capture reliability", text: "Sessions without an unplanned gap" },
+  { name: "Review rate", text: "Meetings reviewed within 24 hours" },
+  { name: "Trust", text: "Answers marked Right; AI requests blocked" },
 ];
 export const rollout = [
   { name: "Alpha · 4 weeks", text: "Internal, 30 people.", items: ["Gate: capture reliability at 90% or more across devices"] },
@@ -764,3 +863,80 @@ export const sources = [
   { label: "India DPDP Act 2023 and the Rules notified 13 Nov 2025 (public legal summaries)", href: "https://www.meity.gov.in/" },
   { label: "TechCrunch on TwinMind's seed round (Sept 2025); Sacra on Plaud; TechCrunch on Claude Meetings (Nov 2026). Not audited.", href: "https://techcrunch.com/" },
 ];
+
+/* ── The two-minute version: the six case-study slides from the file ───────── */
+
+export interface SlideCard { title: string; text?: string; items?: string[] }
+
+export const twoMinute = {
+  cover: {
+    eyebrow: "Case study · Ambient Memory",
+    title: "From cluttered to calm: designing a memory app people trust",
+    text: "An always-available AI memory layer for people who talk through their day and lose what mattered.",
+    cards: [
+      { title: "Scope", text: "Concept, end to end: research plan, personas, card sorting kit, IA, wireframes, visual design, a design system with light and dark modes, prototype, validation plan, handoff, launch." },
+      { title: "Role", text: "Product designer and strategist, working across research, design, systems and delivery." },
+      { title: "Status", text: "Concept track. Research steps are prepared and not yet run." },
+    ] as SlideCard[],
+    numbers: [
+      { value: "19", label: "steps in the process" },
+      { value: "2", label: "themes on one token set" },
+      { value: "59", label: "components built" },
+      { value: "3", label: "rounds of usability testing planned" },
+    ],
+  },
+  problem: {
+    eyebrow: "Problem and insight",
+    title: "The problem is not capture. It is trust and follow-through.",
+    found: { title: "What we found", items: ["Meeting-only tools miss the rest of the day", "Always-on tools raise a trust problem", "Notes are commoditising; the model labs are entering meetings", "Public reviews point to retrieval and update problems, not capture"] } as SlideCard,
+    insight: "Trust is the open ground: private by default, visible to everyone nearby, and every answer shows its source.",
+    cards: [
+      { title: "Opportunity", text: "Never drop a promise, and always see why the app believes what it says." },
+      { title: "Primary personas", text: "Founder or executive, student, field sales. Hypotheses until interviews run." },
+      { title: "North Star", text: "Commitments closed on time per weekly active user." },
+    ] as SlideCard[],
+  },
+  process: {
+    eyebrow: "Process",
+    title: "Nineteen steps, each with its evidence",
+    phases: [
+      { title: "Discover", items: ["Problem and ideation", "Competitors", "Research plan", "Science brief", "Personas, journeys"] },
+      { title: "Define", items: ["Metrics, MVP", "Card sorting kit", "Information architecture", "Workflows, use cases"] },
+      { title: "Design", items: ["Wireframes", "Visual design", "Design system", "Prototype, motion"] },
+      { title: "Validate", items: ["Usability plan", "Accessibility audit", "Privacy and ethics"] },
+      { title: "Deliver", items: ["Handoff, analytics", "Launch plan", "Case study"] },
+    ] as SlideCard[],
+    method: "Every step has a deliverable, a rationale, and a source for its science. Studies that need people are fully prepared and clearly marked, and nothing is claimed that has not been measured.",
+  },
+  turning: {
+    eyebrow: "The turning point",
+    title: "Cutting the first draft in half made it clearer",
+    text: "The first version showed everything. A density review found 8 px text, five navigation slots and about 123 words on every screen. The redesign gave each screen one job.",
+    numbers: measuredChange.map((m) => ({ value: m.value, label: m.label })),
+    cards: [
+      { title: "What we removed", items: removedInV2 },
+      { title: "What we kept, and why", items: keptInV2 },
+    ] as SlideCard[],
+  },
+  system: {
+    eyebrow: "System and themes",
+    title: "One set of variables, two themes, measured contrast",
+    cards: [
+      { title: "Tokens", items: ["28 colour variables with Light and Dark values", "Spacing, radius and type scale as variables", "Aligned to the W3C Design Tokens format"] },
+      { title: "Contrast, measured", items: ["Text pairs pass 4.5:1 in both modes", "One failure found and fixed: Alert red, 4.48:1 to 4.81:1", "Hint grey limited to icons"] },
+      { title: "Why both themes", items: ["Dark-on-light reads better, most at small sizes", "Daytime differences are small and dark helps some users", "So we ship both"] },
+    ] as SlideCard[],
+    identity: { title: "Identity", text: "Highlighter on paper: one marigold action, red only for recording, a ring that closes into a dot." } as SlideCard,
+    next: { title: "Next", text: "Run the usability study with real participants; the library and 35 phone screens are built." } as SlideCard,
+  },
+  next: {
+    eyebrow: "What I would do next",
+    title: "Validate with people, then build",
+    cards: [
+      { title: "Run the studies", items: ["8 to 12 interviews and a diary study", "Open card sort, then tree test", "Three usability rounds with the prototype"] },
+      { title: "Close the open decisions", items: ["Retention defaults and the bystander cue", "Consent wording by region (counsel)", "Verify the 44 px touch targets in code"] },
+      { title: "What I learned", items: ["Density is a design problem you can measure", "Audits find failures even in your own system", "Trust has to be designed, not announced"] },
+    ] as SlideCard[],
+    limits: "No users were interviewed or tested. Personas, journeys, metrics and scores are hypotheses. Funding and revenue figures for competitors come from press and aggregators and may be wrong.",
+  },
+};

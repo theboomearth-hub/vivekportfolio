@@ -29,6 +29,14 @@ const custom: CaseStudyEntry[] = [
     image: "/work/ambient-memory/cover.jpg",
   },
   {
+    slug: "ott-platform",
+    title: "ShemarooMe: one streaming service, six screens, two markets",
+    seoTitle: "ShemarooMe: OTT streaming from phone to TV",
+    description: "Shemaroo Entertainment's streaming service across Android, iOS, mobile web, the website, Apple TV and Roku, for India and the US (2018–2019): 638 screens and 71 flows, the 2019 trial and device rules, and Mehfil, a 2027 concept for families watching together.",
+    about: ["OTT streaming", "Multi-platform design", "10-foot UI", "Subscriptions and payments", "Multilingual UX"],
+    image: "/work/ott-platform/cover.jpg",
+  },
+  {
     slug: "takt",
     title: "Takt: one picture of four factories",
     seoTitle: "Takt: an Industry 4.0 data platform",

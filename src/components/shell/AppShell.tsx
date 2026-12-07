@@ -101,7 +101,7 @@ function Shell({ children, pages, order }: { children: ReactNode; pages: PageCon
     <div className="shell">
       <aside className="shell-side" aria-label="Site menu">
         <div className="shell-menu">
-          <Sidebar pathname={pathname} variant="column" collapsed={collapsed} onToggle={toggleMenu} />
+          <Sidebar pathname={pathname} order={order} variant="column" collapsed={collapsed} onToggle={toggleMenu} />
         </div>
         {overlayMenu && (
           <button type="button" aria-label="Close menu" tabIndex={-1} onClick={() => setOverlay("closed")} className="fixed inset-0 left-[var(--sb-open)] z-[-1] cursor-default" />
@@ -140,7 +140,7 @@ function Shell({ children, pages, order }: { children: ReactNode; pages: PageCon
             >
               <X aria-hidden="true" className="h-4 w-4" />
             </button>
-            <Sidebar pathname={pathname} variant="drawer" onNavigate={() => setDrawer(false)} />
+            <Sidebar pathname={pathname} order={order} variant="drawer" onNavigate={() => setDrawer(false)} />
           </div>
         </div>
       )}

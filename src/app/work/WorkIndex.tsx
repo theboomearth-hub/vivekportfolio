@@ -63,6 +63,7 @@ const covers: Record<string, { src: string; width: number; height: number; alt: 
   "bloom-our-earth": { src: "/work/bloom-our-earth/cover.jpg", width: 1600, height: 1000, alt: "" },
   ohworks: { src: "/work/ohworks/cover.jpg", width: 1600, height: 1000, alt: "" },
   "ambient-memory": { src: "/work/ambient-memory/cover.jpg", width: 2000, height: 1250, alt: "" },
+  "ott-platform": { src: "/work/ott-platform/cover.jpg", width: 2000, height: 1250, alt: "" },
   hosamane: { src: "/work/hosamane/hero.jpg", width: 2000, height: 1250, alt: "" },
   healthai: { src: "/work/healthai/hero.jpg", width: 2000, height: 1250, alt: "" },
   "agentic-inventory": { src: "/work/agentic-inventory/product-frame.jpg", width: 2000, height: 1250, alt: "" },
@@ -233,6 +234,27 @@ const caseStudies: Array<{
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
         <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
+      </svg>
+    ),
+  },
+  {
+    slug: "ott-platform",
+    title: "ShemarooMe: one streaming service, six screens",
+    category: "OTT streaming · Client work, and a 2027 concept",
+    domain: "Entertainment",
+    description:
+      "Shemaroo Entertainment's streaming service across Android, iOS, the web, Apple TV and Roku, for India and the US: 638 screens and 71 flows, then Mehfil, a 2027 concept for families watching together.",
+    tags: ["OTT", "Multi-platform", "TV / 10-foot UI", "Subscriptions"],
+    timeline: "2018–2019 · 2027 concept",
+    role: "Product design, phone to TV",
+    metrics: [
+      { label: "Screens in the file", value: "638" },
+      { label: "User flows", value: "71" },
+      { label: "Platforms", value: "6" },
+    ],
+    image: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3" />
       </svg>
     ),
   },
@@ -489,23 +511,6 @@ const caseStudies: Array<{
         <ellipse cx="12" cy="5" rx="9" ry="3" />
         <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
         <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-      </svg>
-    ),
-  },
-  {
-    slug: "ott-platform",
-    title: "OTT Streaming Platform",
-    category: "Entertainment / BigData",
-    domain: "Entertainment",
-    description:
-      "Redesigned content discovery for a video-on-demand platform with 50K+ titles — 40% faster time-to-play, 25% engagement lift.",
-    tags: ["OTT", "BigData", "Content Strategy", "Performance"],
-    timeline: "2022 — 2023",
-    role: "Senior Product Designer",
-    status: "use-case",
-    image: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="5 3 19 12 5 21 5 3" />
       </svg>
     ),
   },

@@ -528,40 +528,6 @@ export const projectData: Record<string, ProjectDetail> = {
       duration: "Jun 2016 — Nov 2017",
     },
   },
-  "ott-platform": {
-    title: "OTT Streaming Platform",
-    category: "Entertainment / BigData",
-    heroDesc:
-      "Scaled UI for millions of data points in a video-on-demand platform, balancing content discovery with performance.",
-    tags: ["OTT", "BigData", "Content Strategy", "Performance"],
-    challenge:
-      "With a catalog of 50K+ titles and millions of daily active users, content discovery was broken. Users couldn't find what to watch, recommendation carousels felt random, and the platform struggled with performance under load. We needed to redesign discovery without sacrificing speed.",
-    approach: [
-      "Analyzed viewing behavior data across 2M users — identified 6 distinct user personas with different browsing patterns",
-      "Redesigned the content architecture with contextual shelves — mood-based, trending, continue-watching, and personalized",
-      "Built a performant virtualized grid that lazy-loads metadata and images progressively",
-      "Designed an immersive player experience with smart previews, skip-intro, and post-play recommendations",
-      "A/B tested 12 layout variations measuring engagement, time-to-play, and session duration",
-    ],
-    impact: [
-      "25% increase in content engagement through improved discovery UX",
-      "40% reduction in time-to-play — users found content faster",
-      "Page load time reduced from 4.2s to 1.1s through virtualization and lazy loading",
-      "Platform scaled to handle 2M+ concurrent streams during peak events",
-    ],
-    features: [
-      { title: "Smart Discovery", desc: "AI-powered content shelves with mood-based browsing, contextual recommendations, and trending sections." },
-      { title: "Immersive Player", desc: "Full-screen player with gesture controls, picture-in-picture, and intelligent subtitle positioning." },
-      { title: "Content Grid", desc: "Virtualized infinite scroll grid with progressive image loading and hover-activated previews." },
-      { title: "User Profiles", desc: "Multi-profile support with individual watch history, preferences, and parental controls." },
-    ],
-    role: {
-      title: "Senior Product Designer",
-      scope: "Content discovery redesign, design system migration, performance optimization, A/B test design",
-      team: "Embedded in a 12-person product squad; worked with 3 engineers, 1 PM, 1 data scientist; mentored 1 junior designer",
-      duration: "2022 — 2023 (14 months)",
-    },
-  },
   "construction-ai": {
     title: "Construction AI Platform",
     category: "ConTech / AI",
