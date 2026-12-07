@@ -21,7 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { HEADLINE, RESUME_HREF } from "@/lib/site";
-import { NAV_LABEL, START_HERE } from "@/lib/work/start-here";
+import { NAV_LABEL, START_HERE, isMoreWork } from "@/lib/work/start-here";
 import type { PageSection } from "@/lib/agent/script";
 import { readSections } from "@/components/shell/toc";
 
@@ -92,30 +92,57 @@ function useOutline(pathname: string) {
   return { sections: sections.length >= 3 ? sections : [], active };
 }
 
-/** Every case study under Work, as one flat list in reading order (the order the top bar's ‹ n / N › steps through). */
+/**
+ * Every case study under Work in reading order (the order the top bar's ‹ n / N › steps through): the ones with
+ * screens first, then the text-led ones folded under "More work", open when the page being read is one of them.
+ */
 function WorkList({ pathname, order, onNavigate }: { pathname: string; order: string[]; onNavigate?: () => void }) {
   const first = new Map(START_HERE.map((c) => [c.slug, c.label]));
   const slugs = order.map((h) => h.replace(/^\/work\//, ""));
   const name = (slug: string) => first.get(slug) ?? NAV_LABEL[slug] ?? slug.replace(/-/g, " ");
+  const featured = slugs.filter((s) => !isMoreWork(s));
+  const more = slugs.filter((s) => isMoreWork(s));
+  const inMore = more.some((s) => pathname === `/work/${s}`);
+
+  const item = (slug: string) => {
+    const cur = pathname === `/work/${slug}`;
+    return (
+      <li key={slug}>
+        <Link
+          href={`/work/${slug}`}
+          onClick={onNavigate}
+          data-work
+          aria-current={cur ? "page" : undefined}
+          className={`flex min-h-8 items-center rounded-md px-2 text-caption transition-colors ${cur ? "bg-surface text-foreground" : "text-muted hover:text-foreground"}`}
+        >
+          <span className="truncate">{name(slug)}</span>
+        </Link>
+      </li>
+    );
+  };
 
   return (
     <ul aria-label="Case studies" className="sb-wide mb-2 mt-1 ml-[18px] grid border-l border-border pl-3">
-      {slugs.map((slug) => {
-        const cur = pathname === `/work/${slug}`;
-        return (
-          <li key={slug}>
-            <Link
-              href={`/work/${slug}`}
-              onClick={onNavigate}
-              data-work
-              aria-current={cur ? "page" : undefined}
-              className={`flex min-h-8 items-center rounded-md px-2 text-caption transition-colors ${cur ? "bg-surface text-foreground" : "text-muted hover:text-foreground"}`}
-            >
-              <span className="truncate">{name(slug)}</span>
-            </Link>
-          </li>
-        );
-      })}
+      {featured.map(item)}
+      {more.length > 0 && (
+        <li>
+          {/* Remounts when the reader moves into or out of the group, so it opens on a "More work" page. */}
+          <details key={inMore ? "open" : "closed"} open={inMore} className="group">
+            <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-2 rounded-md px-2 text-caption text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+              <span>More work</span>
+              <span className="flex items-center gap-1 font-mono text-[11px]">
+                {more.length}
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3 w-3 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </span>
+            </summary>
+            <ul aria-label="More work" className="grid">
+              {more.map(item)}
+            </ul>
+          </details>
+        </li>
+      )}
     </ul>
   );
 }

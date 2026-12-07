@@ -51,7 +51,7 @@ export default function DeviceJourney({ chapters, devices }: { chapters: Chapter
                   {ch.n} · {shots.length} {shots.length === 1 ? "screen" : "screens"}
                 </p>
                 <h3 className="mt-3">{ch.title}</h3>
-                <p className="mt-4 max-w-[46ch] leading-relaxed text-muted">{ch.body}</p>
+                {ch.body && <p className="mt-4 max-w-[46ch] leading-relaxed text-muted">{ch.body}</p>}
                 <p className="mt-5 max-w-[46ch] border-l-2 border-accent pl-3 text-compact leading-relaxed">{ch.decision}</p>
               </div>
               {/* A stage for the screens, so they read as product shots rather than loose images. */}

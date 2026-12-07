@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Caveat } from "next/font/google";
 import { pageMeta } from "@/lib/seo";
-import { BackLink, CaseCta, CaseIndex, CaseKicker, FactList, Section, Shot, caseLabel } from "@/components/case/CaseParts";
+import { BackLink, CaseCta, CaseIndex, CaseKicker, FactList, Section, Shot, ShowMore, caseLabel } from "@/components/case/CaseParts";
+import { SnapshotFacts } from "@/components/case/Snapshot";
+import { snapshot } from "@/lib/work/snapshots";
 import { ContrastPairs, Swatches } from "@/components/case/TokenSwatches";
 import { StepStrip } from "@/components/sketch/flows";
 import {
@@ -53,16 +55,12 @@ export default function BloomOurEarthCase() {
         <BackLink />
         <CaseKicker domain="Head of Design · Bloom Our Earth" status="Live product" />
         <h1 className="mt-3 max-w-[20ch]">Bloom Our Earth: proof behind every number.</h1>
-        <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">
-          <strong className="font-medium text-foreground">Bloom Our Earth</strong> runs weekly wellbeing, community and climate programmes for employers, starting in Malaysia.
-          It counts the people who keep taking part, and keeps one impact record that never mixes estimates with verified results. As Head of Design I led the product
-          strategy, the UX and the design system, and built the React front end.
-        </p>
+        <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">{snapshot("bloom-our-earth")!.summary}</p>
+        <SnapshotFacts slug="bloom-our-earth" className="mt-8" />
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <LiveLink />
           <p className="text-caption text-muted">bloomourearth.com · every screen on this page is a capture of the live site</p>
         </div>
-        <FactList facts={facts} />
         <div className="mt-12 md:mt-16">
           <Shot
             image={hero}
@@ -72,6 +70,9 @@ export default function BloomOurEarthCase() {
             caption="The live home page. Product illustrations on the public site are labelled “Sample layout”, so none is mistaken for a client's real data."
           />
         </div>
+        <ShowMore label="Show the role, scope and stack" className="mt-6">
+          <FactList facts={facts} className="" />
+        </ShowMore>
         <CaseIndex items={index} />
       </header>
 

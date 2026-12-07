@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { caseStudy } from "@/lib/work/index";
 import Image from "next/image";
-import { Arrow, BackLink, CaseCta, CaseKicker, FactList, NumberedGrid, Section, Shot } from "@/components/case/CaseParts";
+import { Arrow, BackLink, CaseCta, CaseKicker, FactList, NumberedGrid, Section, Shot, ShowMore } from "@/components/case/CaseParts";
+import { SnapshotFacts } from "@/components/case/Snapshot";
+import { snapshot } from "@/lib/work/snapshots";
 import Doodle from "@/components/sketch/Doodle";
 import DrawOnView from "@/components/sketch/DrawOnView";
 import { SketchArrow } from "@/components/sketch/glyphs";
@@ -33,12 +35,8 @@ export default function AgenticInventoryCase() {
         <BackLink />
         <CaseKicker domain="Agentic AI · Design and build" status="Live prototype" />
         <h1 className="mt-3 max-w-[20ch]">An agent that takes a DOOH campaign from search to debrief.</h1>
-        <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">
-          I designed and built <strong className="font-medium text-foreground">MW-Inventory</strong> end to end: a conversational agent for Moving Walls’ live
-          out-of-home inventory. Planners ask in plain language; the agent calls typed tools and answers with interactive views, from the first search to the
-          post-campaign debrief, in one conversation.
-        </p>
-        <FactList facts={facts} />
+        <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">{snapshot("agentic-inventory")!.summary}</p>
+        <SnapshotFacts slug="agentic-inventory" className="mt-8" />
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
             href={LIVE_URL}
@@ -67,6 +65,9 @@ export default function AgenticInventoryCase() {
             <Image src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} sizes="(min-width: 1440px) 1200px, 100vw" priority className="h-auto w-full" />
           </div>
         </figure>
+        <ShowMore label="Show the role, scope and stack" className="mt-6">
+          <FactList facts={facts} className="" />
+        </ShowMore>
       </header>
 
       {/* ── PROBLEM ──────────────────────────────────── */}

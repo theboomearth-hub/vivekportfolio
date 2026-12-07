@@ -153,6 +153,14 @@ export const standards: string[][] = [
   ["OEE", "Availability × performance × quality: one definition for every line.", "Cross-plant comparison only means something when every plant counts losses the same way."],
 ];
 
+/** The four standards at a glance, for the drawing above the full table: what each one gives Takt. */
+export const standardTiles = [
+  { name: "ISA-95", doodle: "layers", gives: "The location spine" },
+  { name: "ISA-18.2", doodle: "ban", gives: "Alarm limits" },
+  { name: "ISA-101", doodle: "windows", gives: "Grey-first screens" },
+  { name: "OEE", doodle: "data", gives: "One way to count losses" },
+];
+
 /* ── 05 · Information architecture ─────────────────────────────────────── */
 
 /** The object model: what exists, grouped by the question it answers. */

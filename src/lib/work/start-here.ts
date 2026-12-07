@@ -69,3 +69,14 @@ export function readingOrder(allSlugs: string[]): string[] {
   const ranked = PRIORITY.filter((s) => allSlugs.includes(s));
   return [...ranked, ...allSlugs.filter((s) => !ranked.includes(s))];
 }
+
+/**
+ * The first FEATURED_COUNT case studies in PRIORITY have real screens or full concept pages; the rest are text-led
+ * and are grouped as "More work" in the menu and on /work.
+ */
+export const FEATURED_COUNT = 8;
+
+export function isMoreWork(slug: string): boolean {
+  const i = PRIORITY.indexOf(slug);
+  return i === -1 || i >= FEATURED_COUNT;
+}

@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { caseStudy } from "@/lib/work/index";
-import { BackLink, BulletList, CaseCta, CaseIndex, CaseKicker, FactList, Section, caseLabel } from "@/components/case/CaseParts";
+import { BackLink, BulletList, CaseCta, CaseIndex, CaseKicker, FactList, Section, ShowMore, caseLabel } from "@/components/case/CaseParts";
+import { SnapshotFacts } from "@/components/case/Snapshot";
+import { snapshot } from "@/lib/work/snapshots";
 import PlatformJourney from "@/components/case/ott/PlatformJourney";
 import Screen, { PHONE_GRID, WIDE_GRID } from "@/components/case/ott/Screen";
 import Tabs from "@/components/case/ott/Tabs";
@@ -106,12 +108,8 @@ export default function OttCase() {
         <BackLink />
         <CaseKicker domain="OTT streaming · Phone, web and TV" status="Client work 2018–19, and a 2027 concept" />
         <h1 className="mt-3 max-w-[20ch]">ShemarooMe: one streaming service, six screens, two markets.</h1>
-        <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">
-          <strong className="font-medium text-foreground">ShemarooMe</strong>{" "}is Shemaroo Entertainment’s streaming service: classic Bollywood, regional cinema,
-          bhakti and live TV. The design covers Android, iOS, mobile web, the website, Apple TV and Roku, for India and the US. Then a 2027 concept,{" "}
-          <em>Mehfil</em>, asks what it becomes if it&apos;s designed for a family watching together.
-        </p>
-        <FactList facts={facts} />
+        <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">{snapshot("ott-platform")!.summary}</p>
+        <SnapshotFacts slug="ott-platform" className="mt-8" />
 
         <figure className="mt-12 md:mt-16">
           <div className="grid gap-3 md:grid-cols-2">
@@ -136,9 +134,12 @@ export default function OttCase() {
           </figcaption>
         </figure>
 
-        <div className="mt-12">
-          <StatTiles items={keyNumbers} />
-        </div>
+        <ShowMore label="Show the client, markets and where the numbers come from" className="mt-6">
+          <FactList facts={facts} className="" />
+          <div className="mt-8">
+            <StatTiles items={keyNumbers} />
+          </div>
+        </ShowMore>
         <CaseIndex items={index} />
       </header>
 

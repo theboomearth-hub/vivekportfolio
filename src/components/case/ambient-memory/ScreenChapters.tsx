@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Shot } from "@/components/case/CaseParts";
+import { ShowMore, Shot } from "@/components/case/CaseParts";
 import type { Theme, ThemeChapter } from "@/lib/work/ambient-memory";
 
 const OPTIONS: { theme: Theme; label: string }[] = [
@@ -11,12 +11,12 @@ const OPTIONS: { theme: Theme; label: string }[] = [
 ];
 
 /**
- * The Ambient Memory screens, chapter by chapter, with one switch that changes every chapter between the
- * light theme, the dark theme and the Arabic (right-to-left) set. Light and dark come from one set of variables,
- * so the switch is the proof. In Arabic the grid itself runs right to left, as a reader of Arabic would scan it.
- * Only the chosen set's images are mounted.
+ * The Ambient Memory screens, chapter by chapter, with one switch that changes every chapter between the light theme,
+ * the dark theme and the Arabic (right-to-left) set. Light and dark come from one set of variables, so the switch is
+ * the proof. Each chapter shows its screens and the decision behind them; the longer story of the chapter is one
+ * click away. In Arabic the grid itself runs right to left. Only the chosen set's images are mounted.
  */
-export default function ThemeJourney({ chapters }: { chapters: ThemeChapter[] }) {
+export default function ScreenChapters({ chapters }: { chapters: ThemeChapter[] }) {
   const [theme, setTheme] = useState<Theme>("light");
   const total = chapters.reduce((n, c) => n + c.screens[theme].length, 0);
 
@@ -24,8 +24,8 @@ export default function ThemeJourney({ chapters }: { chapters: ThemeChapter[] })
     <div>
       <div className="sticky top-[72px] z-20 -mx-4 border-b border-border bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/85 sm:mx-0 sm:px-0">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p id="theme-switch-label" className="text-caption text-muted">Show the screens in</p>
-          <div role="group" aria-labelledby="theme-switch-label" className="flex gap-1 rounded-lg bg-surface p-1 ring-1 ring-border ring-inset">
+          <p id="screen-switch-label" className="text-caption text-muted">Show the screens in</p>
+          <div role="group" aria-labelledby="screen-switch-label" className="flex gap-1 rounded-lg bg-surface p-1 ring-1 ring-border ring-inset">
             {OPTIONS.map(({ theme: t, label }) => (
               <button
                 key={t}
@@ -55,8 +55,10 @@ export default function ThemeJourney({ chapters }: { chapters: ThemeChapter[] })
               <div className="lg:sticky lg:top-[150px] lg:self-start">
                 <p className="font-mono text-xs tracking-[0.06em] text-accent">{ch.n} · {shots.length} {shots.length === 1 ? "screen" : "screens"}</p>
                 <h3 className="mt-3">{ch.title}</h3>
-                <p className="mt-4 max-w-[46ch] leading-relaxed text-muted">{ch.body}</p>
-                <p className="mt-5 max-w-[46ch] border-l-2 border-accent pl-3 text-compact leading-relaxed">{ch.decision}</p>
+                <p className="mt-4 max-w-[46ch] border-l-2 border-accent pl-3 leading-relaxed">{ch.decision}</p>
+                <ShowMore label="Show the story" className="mt-5 max-w-[46ch]">
+                  <p className="text-compact leading-relaxed text-muted">{ch.body}</p>
+                </ShowMore>
               </div>
               <div className={`rounded-3xl p-4 ring-1 ring-inset sm:p-6 lg:p-8 ${theme === "dark" ? "bg-[#1B1E25] ring-[#2A2E38]" : "bg-background ring-border"}`}>
                 <ul dir={theme === "rtl" ? "rtl" : undefined} className="grid grid-cols-2 items-start gap-5 sm:grid-cols-3">

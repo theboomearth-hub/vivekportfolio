@@ -93,17 +93,19 @@ export function Pipeline({ stages }: { stages: { name: string; text?: string; it
  * No emotion scores: the evidence names pains, not feelings on a scale, so none are drawn.
  */
 export function JourneyMap({ stages }: { stages: { stage: string; today: string; pain: string; opportunity: string }[] }) {
+  // "Today" is optional: a page may pass it empty to show only the pain and the opening.
+  const hasToday = stages.some((s) => s.today);
   return (
     <DrawOnView className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" tabIndex={0} role="region" aria-label="Journey map, scrolls sideways">
-      <ol className="grid min-w-[880px] grid-cols-[repeat(var(--n),minmax(0,1fr))] gap-3" style={{ "--n": stages.length } as React.CSSProperties}>
+      <ol className="grid min-w-[max(880px,calc(var(--n)*11.5rem))] grid-cols-[repeat(var(--n),minmax(0,1fr))] gap-3" style={{ "--n": stages.length } as React.CSSProperties}>
         {stages.map((s, i) => (
-          <li key={s.stage} className="sk-fade grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_1fr_auto] gap-3" style={sk(i)}>
+          <li key={s.stage} className={`sk-fade grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 ${hasToday ? "grid-rows-[auto_auto_1fr_auto]" : "grid-rows-[auto_1fr_auto]"}`} style={sk(i)}>
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-lg">{s.stage}</span>
               {i < stages.length - 1 && <SketchArrow className="ml-auto h-4 w-6 text-muted" i={i} />}
             </div>
-            <p className="text-compact text-muted">{s.today}</p>
+            {hasToday && <p className="text-compact text-muted">{s.today}</p>}
             <div className="flex gap-2 rounded-xl bg-surface p-3">
               <Frown className="h-5 w-5 shrink-0 text-foreground" i={i} />
               <p className="min-w-0 text-compact">{s.pain}</p>

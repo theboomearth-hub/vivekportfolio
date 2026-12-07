@@ -168,7 +168,7 @@ export default function AssetExplorer() {
 
   return (
     <LabFrame
-      status={<>Switch the view, search, or open any of {MACHINES.length} machines. The <span className="text-accent">blue dot</span> is the night&apos;s robot.</>}
+      status={<>Open any of {MACHINES.length} machines; the <span className="text-accent">blue dot</span> is the night&apos;s robot.</>}
       actions={selected !== SCENARIO_ID && <Btn kind="ghost" onClick={() => { setSelected(SCENARIO_ID); setOpen(new Set(openPath(lens, SCENARIO_ID))); }}>Back to WR-04</Btn>}
     >
       <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -177,10 +177,10 @@ export default function AssetExplorer() {
             {LENSES.map((l) => (
               <button key={l.id} type="button" aria-pressed={lens === l.id} onClick={() => switchLens(l.id)} className={`grid min-h-11 content-center rounded-lg px-2 text-center ${lens === l.id ? "bg-foreground text-background" : "hover:bg-surface"}`}>
                 <span className="text-sm font-medium">{l.label}</span>
-                <span className={`hidden text-xs sm:block ${lens === l.id ? "opacity-75" : "text-muted"}`}>{l.hint}</span>
               </button>
             ))}
           </div>
+          <p className="-mt-1 px-1 font-mono text-xs text-muted">{LENSES.find((l) => l.id === lens)!.hint}</p>
           <div className="relative">
             <label htmlFor="takt-search" className="sr-only">Search machines by name, code or line</label>
             <input

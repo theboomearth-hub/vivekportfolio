@@ -7,6 +7,7 @@
  * one while going down), and time. Results stay in the browser.
  */
 import { useMemo, useRef, useState } from "react";
+import { ShowMore } from "@/components/case/CaseParts";
 import { Btn, LabFrame, LabNote, Readout, Stage, ms } from "@/components/craft/kit";
 import { median } from "@/lib/craft/stats";
 import { parents, tasks, treeA, treeB, type TNode } from "@/lib/work/takt-trees";
@@ -136,7 +137,7 @@ export default function TreeTest() {
         <Stage className="grid min-h-[460px] content-start gap-4 border-b border-border p-4 sm:p-5 lg:border-r lg:border-b-0">
           {phase === "idle" && (
             <div className="grid max-w-[44ch] gap-4 self-center justify-self-center text-center">
-              <p className="text-compact text-muted">For each task, open the menus and pick where you&apos;d expect to find the answer. There are no screens behind them: only the labels count, which is the point of a tree test.</p>
+              <p className="text-compact text-muted">For each task, open the menus and pick where you&apos;d expect to find the answer.</p>
               <Btn onClick={start} className="justify-self-center">Start the tree test</Btn>
             </div>
           )}
@@ -192,10 +193,13 @@ export default function TreeTest() {
               </div>
             ))}
           </div>
-          <LabNote>
-            One person is not a study: this shows how a tree test works and lets you feel the difference. The plan is 30 people across roles and plants,
-            with a pass mark of 80% success and 60% direct. Task 4 keeps it fair: cross-plant reports are easy to find by department too.
-          </LabNote>
+          <LabNote>One person is not a study: this shows how a tree test works and lets you feel the difference.</LabNote>
+          <ShowMore label="Show the study plan" className="mt-0">
+            <p className="text-caption text-muted">
+              There are no screens behind the menus: only the labels count, which is the point of a tree test. The plan is 30 people across roles and plants, with a pass mark of 80% success and 60% direct. Task 4 keeps it fair: cross-plant reports
+              are easy to find by department too.
+            </p>
+          </ShowMore>
         </div>
       </div>
     </LabFrame>

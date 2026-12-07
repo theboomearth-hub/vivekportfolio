@@ -155,10 +155,11 @@ export const persona = {
   worries: ["Wasting a visit on something minor", "Missing something serious", "An AI that sounds more certain than it is"],
 };
 
+/** `short` is the job in a few words, shown first; `full` is the job statement, behind "Show". */
 export const jobs = [
-  "When I feel unwell, help me decide whether I need a doctor, so I don’t waste a visit or miss something serious.",
-  "When I need a doctor, let me see the right one today, without a clinic queue.",
-  "After the visit, keep the plan in one place, so I take the right medicine at the right time.",
+  { short: "Decide whether I need a doctor", full: "When I feel unwell, help me decide whether I need a doctor, so I don’t waste a visit or miss something serious." },
+  { short: "See the right doctor today", full: "When I need a doctor, let me see the right one today, without a clinic queue." },
+  { short: "Keep the plan in one place", full: "After the visit, keep the plan in one place, so I take the right medicine at the right time." },
 ];
 
 /* ── Journey map ───────────────────────────────────────────────── */

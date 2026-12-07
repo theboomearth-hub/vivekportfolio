@@ -49,9 +49,9 @@ export function CaseKicker({ domain, status }: { domain: string; status: string 
   );
 }
 
-export function FactList({ facts }: { facts: { term: string; detail: string }[] }) {
+export function FactList({ facts, className = "mt-10 border-t border-border pt-6" }: { facts: { term: string; detail: string }[]; className?: string }) {
   return (
-    <dl className="mt-10 grid gap-x-10 gap-y-5 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className={`grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4 ${className}`}>
       {facts.map((f) => (
         <div key={f.term}>
           <dt className="text-caption text-muted">{f.term}</dt>
@@ -185,5 +185,39 @@ export function CaseIndex({ items }: { items: { id: string; label: string }[] })
         ))}
       </ol>
     </nav>
+  );
+}
+
+/**
+ * Detail a reader opens on purpose: a method, a long list, the full write-up. The visual and a one- or two-sentence
+ * summary stay above it, so the page reads in a skim; nothing loads hidden or appears on scroll.
+ */
+export function ShowMore({
+  label,
+  children,
+  tone = "light",
+  className = "mt-8",
+}: {
+  label: string;
+  children: React.ReactNode;
+  tone?: "light" | "dark";
+  className?: string;
+}) {
+  const dark = tone === "dark";
+  return (
+    <details className={`group rounded-2xl ring-1 ring-inset ${dark ? "ring-white/15" : "ring-border"} ${className}`}>
+      <summary
+        className={`flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden ${
+          dark ? "hover:bg-white/5" : "hover:bg-surface"
+        }`}
+      >
+        <span>{label}</span>
+        <span aria-hidden="true" className={`shrink-0 font-mono text-xs ${dark ? "text-white/60" : "text-muted"}`}>
+          <span className="group-open:hidden">Show</span>
+          <span className="hidden group-open:inline">Hide</span>
+        </span>
+      </summary>
+      <div className="px-5 pt-2 pb-6">{children}</div>
+    </details>
   );
 }

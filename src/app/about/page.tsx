@@ -1,17 +1,30 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Section, SectionHeader } from "@/components/Section";
-import { faqs } from "@/lib/faq";
-import Doodle from "@/components/sketch/Doodle";
-import { Ladder, StackDiagram } from "@/components/sketch/structures";
-import { tintText } from "@/lib/tint";
-import { HEADLINE } from "@/lib/site";
+import { Code2, Layers, ShieldCheck, Target, type LucideIcon } from "lucide-react";
+import { ShowMore } from "@/components/case/CaseParts";
 import CareerTimeline from "@/components/sketch/CareerTimeline";
 import { StatTiles } from "@/components/sketch/charts";
+import { Ladder, StackDiagram } from "@/components/sketch/structures";
+import Doodle from "@/components/sketch/Doodle";
+import DrawOnView from "@/components/sketch/DrawOnView";
+import { numbers } from "@/lib/career";
+import { faqs } from "@/lib/faq";
+import { HEADLINE } from "@/lib/site";
 
-/* ─── The stack I work across, top (newest) to bottom, from the role lists below ─── */
+/*
+ * About, as a page you skim: who, where he has worked, how he works, then everything else behind "Show".
+ * Figures come from the résumé (src/lib/career.ts); the Moving Walls achievements live on /resume, linked below.
+ * Metadata, the ProfilePage JSON-LD and the FAQPage markup are in about/layout.tsx; the FAQ is shown under "Show".
+ */
+
+/* ─── How I work: four beliefs from the principles and the agent ladder below ─── */
+const howIWork: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Target, title: "Problem first", text: "Every design decision traces back to a validated user need or business goal." },
+  { icon: Code2, title: "I build what I design", text: "I own the journey from Figma to production: no handoff friction, no translation loss." },
+  { icon: Layers, title: "Systems people adopt", text: "A design system only works if people adopt it, so I make it easier to use than to bypass." },
+  { icon: ShieldCheck, title: "Agents ask first", text: "Agents inform and prepare; anything that contacts a person, books or spends waits for your tap." },
+];
+
+/* ─── The stack I work across, top (newest) to bottom ─── */
 const stack = [
   { name: "AI products", text: "Agents with typed tools and approval steps, designed and built end to end.", doodle: <Doodle name="ai" className="h-10 w-10" />, accent: true },
   { name: "Front-end engineering", text: "Production React and Next.js: I build what I design.", doodle: <Doodle name="code" className="h-10 w-10" i={1} /> },
@@ -20,7 +33,36 @@ const stack = [
   { name: "Design strategy", text: "Align design direction with business goals, and measure the impact.", doodle: <Doodle name="approach" className="h-10 w-10" i={4} /> },
 ];
 
-/* ─── How much an agent may do on its own, as in the Hosamane and MW-Inventory case studies ─── */
+const asLeader = [
+  { title: "Team building and hiring", desc: "Recruit, mentor and grow designers from junior to senior." },
+  { title: "Design ops and process", desc: "Establish workflows, review cadences and tooling that keep teams efficient." },
+  { title: "Design strategy", desc: "Align design direction with business goals and measure impact." },
+  { title: "Stakeholder management", desc: "Translate design decisions into business language leaders trust." },
+  { title: "Design culture", desc: "Foster critique, experimentation and continuous learning through team rituals." },
+];
+
+const asPractitioner = [
+  { title: "Design systems", desc: "Architect component libraries and tokens that keep products consistent." },
+  { title: "Product design", desc: "End-to-end UI/UX: research, wireframes, prototypes, interaction design." },
+  { title: "Front-end engineering", desc: "Ship production React and Next.js code: I build what I design." },
+  { title: "Data visualisation", desc: "Turn complex datasets into clear, actionable visual stories." },
+  { title: "Design-to-code bridge", desc: "Close the gap between design and engineering with pixel-perfect fidelity." },
+];
+
+/* The principles not already on the four cards. */
+const morePrinciples = [
+  { title: "Design for the 80%, extend for the 20%", desc: "Platform thinking over bespoke solutions. Solve the common case elegantly, then provide escape hatches for edge cases, not the other way around." },
+  { title: "Ship to learn, iterate to impact", desc: "Perfect is the enemy of shipped. Ship a thin slice of value, measure what happens, learn, and compound." },
+  { title: "Accessibility is a design constraint, not a checklist", desc: "Inclusive design isn’t a final polish step. WCAG considerations go into every component, every interaction and every content decision, from the first sketch." },
+];
+
+const aiBeliefs = [
+  { title: "Augment, don’t replace", desc: "AI amplifies my creativity and speed, but the design decisions and user empathy remain deeply human." },
+  { title: "Automate the mundane", desc: "If I do it more than twice, I build a pipeline: n8n, Make and Zapier handle the repetitive." },
+  { title: "Stay tool-agnostic", desc: "The best tool is the one that solves the problem: no loyalty, only effectiveness." },
+];
+
+/* How much an agent may do on its own, as in the Hosamane and MW-Inventory case studies. */
 const agentLadder = [
   { level: "Inform", note: "Search, check and summarise. Always on, always with sources." },
   { level: "Prepare", note: "Drafts, plans and proposals you look at before anything moves." },
@@ -28,563 +70,244 @@ const agentLadder = [
   { level: "Never", note: "Pay, sign, or judge people on who they are. No tool is built for it.", tone: "never" as const },
 ];
 
-const principleDoodles = ["research", "system", "ship", "team", "code", "access"];
-
-/* ─── AI Tool Data ─── */
-interface AITool {
-  name: string;
-  abbr: string;
-  color: string;
-  desc: string;
-}
-
-const aiCategories: { title: string; desc: string; tools: AITool[] }[] = [
-  {
-    title: "Coding & Development",
-    desc: "AI agents that accelerate my development workflow — from idea to production.",
-    tools: [
-      { name: "Cursor", abbr: "Cu", color: "#0066FF", desc: "AI-powered IDE" },
-      { name: "Claude Code", abbr: "CC", color: "#D97706", desc: "Terminal coding agent" },
-      { name: "GitHub Copilot", abbr: "GC", color: "#6E40C9", desc: "Code completion" },
-      { name: "Claude", abbr: "Cl", color: "#D97706", desc: "Complex reasoning" },
-      { name: "Emergent", abbr: "Em", color: "#7C3AED", desc: "Agentic app builder" },
-      { name: "Replit", abbr: "Re", color: "#F26207", desc: "Cloud AI coding" },
-    ],
-  },
-  {
-    title: "AI Assistants & Research",
-    desc: "Thinking partners for research, brainstorming, and building full-stack prototypes.",
-    tools: [
-      { name: "Figma Make", abbr: "FM", color: "#A259FF", desc: "AI concept-to-prototype" },
-      { name: "UX Pilot", abbr: "UP", color: "#22D3EE", desc: "AI UX co-pilot" },
-      { name: "v0", abbr: "v0", color: "#171717", desc: "AI UI prototyping" },
-      { name: "ChatGPT", abbr: "GP", color: "#10A37F", desc: "Research & brainstorm" },
-      { name: "Gemini", abbr: "Ge", color: "#4285F4", desc: "Multi-modal AI" },
-      { name: "Perplexity", abbr: "Px", color: "#20B2AA", desc: "AI search engine" },
-      { name: "Bolt.new", abbr: "Bn", color: "#FF6B00", desc: "Full-stack builder" },
-      { name: "NotebookLM", abbr: "NB", color: "#FBBC05", desc: "AI notebook" },
-    ],
-  },
-  {
-    title: "Automation & Creative",
-    desc: "Automation pipelines and generative AI for creative production at scale.",
-    tools: [
-      { name: "n8n", abbr: "n8", color: "#EA4B71", desc: "Workflow automation" },
-      { name: "Make", abbr: "Mk", color: "#6D00CC", desc: "Visual automation" },
-      { name: "Zapier", abbr: "Zp", color: "#FF4A00", desc: "Quick integrations" },
-      { name: "Midjourney", abbr: "Mj", color: "#5865F2", desc: "Image generation" },
-      { name: "DALL·E", abbr: "DE", color: "#10A37F", desc: "OpenAI images" },
-      { name: "Figma AI", abbr: "Fi", color: "#A259FF", desc: "AI-assisted design" },
-    ],
-  },
+const writing = [
+  { title: "Design Thinking in AdTech: How OOH is Going Digital", date: "Mar 2026", href: "/blog/design-thinking-adtech-ooh" },
+  { title: "Building Design Systems That Scale", date: "Feb 2026", href: "/blog/building-design-systems-scale" },
+  { title: "AI is Changing How We Design: Here’s How I Use It", date: "Jan 2026", href: "/blog/ai-changing-design" },
+  { title: "System Design for Designers: Think Like an Engineer", date: "Dec 2025", href: "/blog/system-design-for-designers" },
 ];
 
-/* ─── Skills ─── */
+/* ─── Skills and tools ─── */
 const skills = [
-  {
-    category: "Design",
-    color: "#8B5CF6",
-    items: ["UI/UX Design", "Design Systems", "Interaction Design", "User Research", "Wireframing", "Prototyping", "Visual Design", "Design Thinking"],
-  },
-  {
-    category: "Tools",
-    color: "#EC4899",
-    items: ["Figma", "Framer", "Adobe CC", "Storybook", "Miro", "Maze", "Principle", "ProtoPie"],
-  },
-  {
-    category: "Development",
-    color: "#06B6D4",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "D3.js", "HTML/CSS", "Git"],
-  },
-  {
-    category: "Domain",
-    color: "#10B981",
-    items: ["AdTech (OOH/DOOH)", "Healthcare (EHR)", "IoT & BigData", "OTT Platforms", "SaaS / B2B", "NoCode/LowCode"],
-  },
-  {
-    category: "UX Strategy & Ops",
-    color: "#F97316",
-    items: ["Personas & JTBD", "User Journey Mapping", "UX Strategy", "Usability Testing", "UX Metrics & KPIs", "Stakeholder Workshops"],
-  },
-  {
-    category: "AdTech / OOH",
-    color: "#0EA5E9",
-    items: ["Programmatic DOOH", "OpenRTB 2.6", "IAB Taxonomies", "DSP / SSP Ecosystems", "Inventory & Yield", "Proof-of-Play & Verification"],
-  },
+  { category: "Design", items: ["UI/UX Design", "Design Systems", "Interaction Design", "User Research", "Wireframing", "Prototyping", "Visual Design", "Design Thinking"] },
+  { category: "Tools", items: ["Figma", "Framer", "Adobe CC", "Storybook", "Miro", "Maze", "Principle", "ProtoPie"] },
+  { category: "Development", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "D3.js", "HTML/CSS", "Git"] },
+  { category: "Domain", items: ["AdTech (OOH/DOOH)", "Healthcare (EHR)", "IoT & BigData", "OTT Platforms", "SaaS / B2B", "NoCode/LowCode"] },
+  { category: "UX strategy and ops", items: ["Personas & JTBD", "User Journey Mapping", "UX Strategy", "Usability Testing", "UX Metrics & KPIs", "Stakeholder Workshops"] },
+  { category: "AdTech / OOH", items: ["Programmatic DOOH", "OpenRTB 2.6", "IAB Taxonomies", "DSP / SSP Ecosystems", "Inventory & Yield", "Proof-of-Play & Verification"] },
 ];
 
-/* ─── Design Principles ─── */
-const principles = [
-  {
-    title: "Start with the Problem, Not the Solution",
-    description:
-      "Every design decision traces back to a validated user need or business goal. If we can't articulate the problem clearly, we're not ready to design.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>,
-  },
-  {
-    title: "Design for the 80%, Extend for the 20%",
-    description:
-      "Platform thinking over bespoke solutions. Solve the common case elegantly, then provide escape hatches for edge cases — not the other way around.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>,
-  },
-  {
-    title: "Ship to Learn, Iterate to Impact",
-    description:
-      "Perfect is the enemy of shipped. I believe in rapid cycles — ship a thin slice of value, measure what happens, learn, and compound.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>,
-  },
-  {
-    title: "Design Systems Are Culture, Not Just Components",
-    description:
-      "A design system only works if people adopt it. I invest in governance, documentation, and relationships — making it easier to use the system than to bypass it.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>,
-  },
-  {
-    title: "Design Is Code, Code Is Design",
-    description:
-      "The best products emerge when design and engineering share a common language. I own the journey from Figma to production — no handoff friction, no translation loss.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
-  },
-  {
-    title: "Accessibility Is a Design Constraint, Not a Checklist",
-    description:
-      "Inclusive design isn't a final polish step. I bake WCAG considerations into every component, every interaction, every content decision — from the first sketch.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 22c-2.5 0-4.5-2-4.5-4.5S9.5 13 12 13s4.5 2 4.5 4.5S14.5 22 12 22z"/><path d="M12 13V8"/><path d="M8 8h8"/></svg>,
-  },
+const aiTools = [
+  { category: "Coding and development", tools: [["Cursor", "AI-powered IDE"], ["Claude Code", "Terminal coding agent"], ["GitHub Copilot", "Code completion"], ["Claude", "Complex reasoning"], ["Emergent", "Agentic app builder"], ["Replit", "Cloud AI coding"]] },
+  { category: "Assistants and research", tools: [["Figma Make", "AI concept-to-prototype"], ["UX Pilot", "AI UX co-pilot"], ["v0", "AI UI prototyping"], ["ChatGPT", "Research and brainstorm"], ["Gemini", "Multi-modal AI"], ["Perplexity", "AI search engine"], ["Bolt.new", "Full-stack builder"], ["NotebookLM", "AI notebook"]] },
+  { category: "Automation and creative", tools: [["n8n", "Workflow automation"], ["Make", "Visual automation"], ["Zapier", "Quick integrations"], ["Midjourney", "Image generation"], ["DALL·E", "OpenAI images"], ["Figma AI", "AI-assisted design"]] },
 ];
+
+const label = "font-mono text-xs uppercase tracking-[0.06em] text-muted";
+const chip = "rounded-full bg-surface px-3 py-1.5 text-caption ring-1 ring-border ring-inset";
+
+/** The initials mark, as in the menu, drawn large: there is no photo on this site. */
+function InitialsMark() {
+  return (
+    <DrawOnView className="shrink-0">
+      <svg viewBox="0 0 120 120" className="h-24 w-24 md:h-28 md:w-28" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" className="fill-surface stroke-border-strong" strokeWidth="1.5" />
+        <path className="sk-draw stroke-accent" pathLength={1} d="M50 116A57 57 0 0 1 6.4 40.5" fill="none" strokeWidth="2.5" strokeLinecap="round" filter="url(#sk-wobble)" />
+        <text x="60" y="68" textAnchor="middle" className="fill-foreground font-mono" fontSize="26" letterSpacing="2">
+          VC
+        </text>
+      </svg>
+    </DrawOnView>
+  );
+}
 
 export default function AboutPage() {
   return (
-    <div className="page-top">
-      {/* Hero */}
-      <Section first>
-        <div className="max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <p className="text-accent font-mono text-xs uppercase tracking-[0.06em] mb-4">
-              {HEADLINE} · Bengaluru
+    <article className="page-top pb-20 md:pb-24">
+      <div className="container-premium">
+        {/* ── Hero ── */}
+        <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
+          <InitialsMark />
+          <div className="min-w-0">
+            <h1>Vivekanand Choudhari</h1>
+            <p className="mt-3 text-lg">
+              {HEADLINE} <span className="text-muted">· Bengaluru</span>
             </p>
-            <h1 className="mb-6">
-              Head of Design.
-              <br />
-              <span className="text-accent">Lead Product Designer.</span>
-            </h1>
-            <p className="text-base md:text-lg text-muted leading-relaxed">
-              A <span className="text-foreground font-medium">design leader</span> who works where design and engineering meet:
-              research, then the system, then the React that ships it.
+            <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-muted">
+              A design leader who works where design and engineering meet: research, then the system, then the React that ships it.
             </p>
-            {/* Ten years as a line instead of a paragraph. */}
-            <CareerTimeline detailed className="mt-10" />
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-mono">
-              <span className="px-3 py-1.5 rounded-full border border-border text-muted">
-                Cert · HFI Human Factors / Usability
-              </span>
-              <span className="px-3 py-1.5 rounded-full border border-border text-muted">
-                MBA (IT) · BCA
-              </span>
-              <span className="px-3 py-1.5 rounded-full border border-border text-muted">
-                EN · HI · MR · KN
-              </span>
-            </div>
-            <div className="mt-8 flex gap-4">
-              <Link
-                href="/contact"
-                className="btn-primary"
-              >
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/contact" className="btn-primary">
                 Get in touch
               </Link>
-            </div>
-          </motion.div>
-        </div>
-      </Section>
-
-      {/* What I Own — Design Function */}
-      <Section>
-        <SectionHeader
-          eyebrow="Design Leadership"
-          title="I own the full stack of design."
-          description="Not just screens — I own the systems, the code, and the strategy that makes great products happen at scale."
-        />
-        <div className="mb-10">
-          <StackDiagram layers={stack} />
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Leader Column */}
-          <motion.div
-            initial={{ y: 24 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            className="p-6 sm:p-8 rounded-2xl bg-surface border border-border"
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-lg text-foreground">As a Design Leader</h3>
-                <p className="text-xs font-mono text-accent">Strategic & Organizational</p>
-              </div>
-            </div>
-            <div className="space-y-4">
-              {[
-                { title: "Team Building & Hiring", desc: "Recruit, mentor, and grow designers from junior to senior." },
-                { title: "Design Ops & Process", desc: "Establish workflows, review cadences, and tooling that keep teams efficient." },
-                { title: "Design Strategy", desc: "Align design direction with business goals and measure impact." },
-                { title: "Stakeholder Management", desc: "Translate design decisions into business language leaders trust." },
-                { title: "Design Culture", desc: "Foster critique, experimentation, and continuous learning through team rituals." },
-              ].map((item) => (
-                <div key={item.title} className="flex gap-3">
-                  <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-                  <div>
-                    <h4 className="text-sm text-foreground">{item.title}</h4>
-                    <p className="text-sm text-muted leading-relaxed mt-0.5">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Practitioner Column */}
-          <motion.div
-            initial={{ y: 24 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="p-6 sm:p-8 rounded-2xl bg-surface border border-border"
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-lg text-foreground">As a Practitioner</h3>
-                <p className="text-xs font-mono text-accent">Hands-on & Technical</p>
-              </div>
-            </div>
-            <div className="space-y-4">
-              {[
-                { title: "Design Systems", desc: "Architect component libraries and tokens that keep products consistent." },
-                { title: "Product Design", desc: "End-to-end UI/UX — research, wireframes, prototypes, interaction design." },
-                { title: "Frontend Engineering", desc: "Ship production React/Next.js code — I build what I design." },
-                { title: "Data Visualization", desc: "Turn complex datasets into clear, actionable visual stories." },
-                { title: "Design-to-Code Bridge", desc: "Close the gap between design and engineering with pixel-perfect fidelity." },
-              ].map((item) => (
-                <div key={item.title} className="flex gap-3">
-                  <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-                  <div>
-                    <h4 className="text-sm text-foreground">{item.title}</h4>
-                    <p className="text-sm text-muted leading-relaxed mt-0.5">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </Section>
-
-      {/* Design Principles */}
-      <Section>
-        <SectionHeader
-          eyebrow="Principles"
-          title="How I think about design."
-          description="A handful of beliefs that shape every product decision I make."
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {principles.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ y: 24 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="p-5 sm:p-8 rounded-2xl bg-surface border border-border hover:border-accent/20 transition-all"
-            >
-              <div className="mb-5"><Doodle name={principleDoodles[i] ?? "signal"} className="h-12 w-12 text-foreground" i={i} /></div>
-              <h3 className="text-xl">{p.title}</h3>
-            </motion.div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Leadership */}
-      <Section>
-        <SectionHeader
-          eyebrow="Leadership"
-          title="Building teams, not just products."
-          description="Design leadership is measured by the designers you grow, the systems you build, and the org velocity you unlock."
-        />
-        {/* Résumé figures only (Moving Walls), as tiles instead of paragraphs. */}
-        <StatTiles
-          items={[
-            { value: "9+", label: "designers led and mentored" },
-            { value: "3 → 7", label: "shipped products in the portfolio" },
-            { value: "+25%", label: "usability and customer satisfaction" },
-            { value: "2027", label: "Hybrid and Agentic UI roadmap, authored" },
-          ]}
-        />
-      </Section>
-
-      {/* Skills */}
-      <Section>
-        <SectionHeader
-          eyebrow="Skills"
-          title="My toolkit."
-          description="What I bring to a product, organized by domain."
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {skills.map((cat, i) => (
-            <motion.div
-              key={cat.category}
-              initial={{ y: 20 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              className="p-5 rounded-2xl bg-surface border border-border"
-            >
-              <h3 className="text-sm mb-3" style={{ color: tintText(cat.color) }}>
-                {cat.category}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {cat.items.map((item) => (
-                  <span
-                    key={item}
-                    className="px-2.5 py-1 rounded-lg text-xs font-medium border"
-                    style={{ borderColor: cat.color + "35", color: tintText(cat.color), backgroundColor: cat.color + "0d" }}
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Talks & Writing */}
-      <Section>
-        <SectionHeader
-          eyebrow="Thought Leadership"
-          title="Writing."
-          description="Notes from the work."
-        />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[
-            {
-              type: "Article",
-              title: "Design Thinking in AdTech: How OOH is Going Digital",
-              venue: "Blog",
-              date: "Mar 2026",
-              href: "/blog/design-thinking-adtech-ooh",
-            },
-            {
-              type: "Article",
-              title: "Building Design Systems That Scale",
-              venue: "Blog",
-              date: "Feb 2026",
-              href: "/blog/building-design-systems-scale",
-            },
-            {
-              type: "Article",
-              title: "AI is Changing How We Design — Here's How I Use It",
-              venue: "Blog",
-              date: "Jan 2026",
-              href: "/blog/ai-changing-design",
-            },
-            {
-              type: "Topic",
-              title: "System Design for Designers: Think Like an Engineer",
-              venue: "Blog",
-              date: "Dec 2025",
-              href: "/blog/system-design-for-designers",
-            },
-          ].map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{ y: 20 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-            >
-              <Link
-                href={item.href}
-                className="group flex items-start gap-4 p-5 rounded-2xl bg-surface border border-border hover:border-accent/20 transition-all"
-              >
-                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent/20 transition-colors">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-mono text-accent uppercase tracking-[0.06em]">
-                      {item.type}
-                    </span>
-                    <span className="text-xs text-muted">{item.date}</span>
-                  </div>
-                  <h3 className="text-lg group-hover:text-accent transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-muted mt-1">{item.venue}</p>
-                </div>
+              <Link href="/resume" className="inline-flex min-h-11 items-center font-medium underline decoration-border-strong underline-offset-4 hover:text-accent">
+                See the résumé
               </Link>
-            </motion.div>
-          ))}
-        </div>
-      </Section>
-
-      {/* AI Toolkit */}
-      <Section>
-        <SectionHeader
-          eyebrow="AI Stack"
-          title="My AI Toolkit."
-          description="The agents and tools I use daily, organized by role in my workflow."
-        />
-        <div className="space-y-10">
-          {aiCategories.map((cat, catIdx) => (
-            <motion.div
-              key={cat.title}
-              initial={{ y: 20 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: catIdx * 0.08 }}
-            >
-              <h3 className="text-lg mb-1">{cat.title}</h3>
-              <p className="text-sm text-muted mb-4">{cat.desc}</p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                {cat.tools.map((tool) => (
-                  <div
-                    key={tool.name}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-surface border border-border"
-                  >
-                    <div
-                      className="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-medium border shrink-0"
-                      style={{ backgroundColor: tool.color + "12", borderColor: tool.color + "30", color: tintText(tool.color) }}
-                    >
-                      {tool.abbr}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground truncate">{tool.name}</p>
-                      <p className="text-xs text-muted truncate">{tool.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </Section>
-
-      {/* AI Philosophy */}
-      <Section>
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            initial={{ y: 24 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="mb-6">
-              How I Think About <span className="text-accent">AI</span>
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
-              {[
-                {
-                  title: "Augment, Don't Replace",
-                  desc: "AI amplifies my creativity and speed — but the design decisions and user empathy remain deeply human.",
-                  icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
-                },
-                {
-                  title: "Automate the Mundane",
-                  desc: "If I do it more than twice, I build a pipeline — n8n, Make, and Zapier handle the repetitive.",
-                  icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>,
-                },
-                {
-                  title: "Stay Tool-Agnostic",
-                  desc: "The best tool is the one that solves the problem — no loyalty, only effectiveness.",
-                  icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
-                },
-              ].map((principle, pi) => (
-                <motion.div
-                  key={principle.title}
-                  initial={{ y: 20 }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true }}
-                  className="p-5 rounded-2xl bg-surface border border-border"
-                >
-                  <div className="mb-3"><Doodle name={["ai", "flows", "system"][pi]} className="h-10 w-10 text-foreground" i={pi} /></div>
-                  <h3 className="text-sm mb-2 text-foreground">{principle.title}</h3>
-                  <p className="text-sm text-muted leading-relaxed">{principle.desc}</p>
-                </motion.div>
-              ))}
             </div>
-          </motion.div>
-        </div>
-        <div className="mx-auto mt-16 max-w-5xl">
-          <h3 className="text-xl">How much I let an agent do on its own</h3>
-          <p className="mt-2 max-w-[60ch] text-compact text-muted">The same ladder runs through both agents I&apos;ve built: each step up needs more from the person, and the top step never happens.</p>
-          <div className="mt-6"><Ladder rungs={agentLadder} /></div>
-        </div>
-      </Section>
+          </div>
+        </header>
 
-      {/* Questions people ask. The same answers are marked up as FAQPage in about/layout.tsx, from src/lib/faq.ts. */}
-      <Section>
-        <div className="mx-auto max-w-5xl">
-          <SectionHeader eyebrow="FAQ" title="Questions people ask." />
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {faqs.map((f) => (
-              <div key={f.q} className="border-t border-border pt-5">
-                <h3 className="text-lg">{f.q}</h3>
-                <p className="mt-2 text-compact leading-relaxed text-muted">{f.a}</p>
+        <div className="mt-12">
+          <StatTiles items={numbers} />
+        </div>
+
+        {/* ── Career ── */}
+        <section aria-labelledby="career-title" className="mt-20">
+          <h2 id="career-title" className="text-title">Where I’ve worked</h2>
+          <CareerTimeline detailed className="mt-8" />
+          <ul aria-label="Education, certification and languages" className="mt-8 flex flex-wrap gap-2">
+            <li className={chip}>Cert · HFI Human Factors / Usability</li>
+            <li className={chip}>MBA (IT) · BCA</li>
+            <li className={chip}>
+              <span className="sr-only">Languages: English, Hindi, Marathi, Kannada</span>
+              <span aria-hidden="true">EN · HI · MR · KN</span>
+            </li>
+          </ul>
+        </section>
+
+        {/* ── How I work ── */}
+        <section aria-labelledby="how-title" className="@container mt-20">
+          <h2 id="how-title" className="text-title">How I work</h2>
+          <DrawOnView className="mt-8 grid gap-4 @min-[520px]:grid-cols-2 @min-[1040px]:grid-cols-4">
+            {howIWork.map(({ icon: Icon, title, text }, i) => (
+              <div key={title} className="sk-fade rounded-2xl bg-surface p-6 ring-1 ring-border ring-inset" style={{ "--sk-i": i } as React.CSSProperties}>
+                <Icon aria-hidden="true" size={48} strokeWidth={1.25} className="text-accent" />
+                <h3 className="mt-5 text-lg">{title}</h3>
+                <p className="mt-2 text-compact leading-relaxed text-muted">{text}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </Section>
+          </DrawOnView>
+        </section>
 
-      {/* CTA */}
-      <Section>
-        <div className="text-center">
-          <motion.h2
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            className="text-display mb-6"
-          >
-            Want to work together?
-          </motion.h2>
-          <motion.p
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-muted text-lg mb-8 max-w-lg mx-auto"
-          >
-            I&apos;m always open to discussing new opportunities, collaborations,
-            and interesting projects.
-          </motion.p>
-          <motion.div
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            <Link
-              href="/contact"
-              className="btn-primary"
-            >
-              Let&apos;s Talk
-            </Link>
-          </motion.div>
-        </div>
-      </Section>
-    </div>
+        {/* ── Everything else, on request ── */}
+        <section aria-labelledby="more-title" className="mt-20">
+          <h2 id="more-title" className="text-title">More about me</h2>
+          <ShowMore label="Show skills and tools" className="mt-6">
+            <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+              {skills.map((s) => (
+                <div key={s.category}>
+                  <h3 className={label}>{s.category}</h3>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {s.items.map((it) => (
+                      <li key={it} className={chip}>
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            {/* /blog/ai-changing-design links to /about#ai-tools; browsers open the panel to show it. */}
+            <h3 id="ai-tools" className="mt-10 scroll-mt-28 text-lg">
+              AI tools I use
+            </h3>
+            <div className="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-3">
+              {aiTools.map((c) => (
+                <div key={c.category}>
+                  <h4 className={label}>{c.category}</h4>
+                  <ul className="mt-3 grid gap-1.5 text-compact">
+                    {c.tools.map(([name, desc]) => (
+                      <li key={name}>
+                        {name} <span className="text-muted">· {desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </ShowMore>
+
+          <ShowMore label="Show the longer story" className="mt-3">
+            <h3 className="text-lg">The full stack of design</h3>
+            <p className="mt-2 max-w-[62ch] text-compact leading-relaxed text-muted">Not just screens: the systems, the code and the strategy behind them.</p>
+            <div className="mt-6">
+              <StackDiagram layers={stack} />
+            </div>
+
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              {[
+                { heading: "As a design leader", items: asLeader },
+                { heading: "As a practitioner", items: asPractitioner },
+              ].map((col) => (
+                <div key={col.heading}>
+                  <h3 className="text-lg">{col.heading}</h3>
+                  <ul className="mt-3 grid gap-3">
+                    {col.items.map((it) => (
+                      <li key={it.title} className="text-compact leading-relaxed">
+                        <span className="font-medium">{it.title}.</span> <span className="text-muted">{it.desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="mt-10 text-lg">More principles</h3>
+            <ul className="mt-3 grid gap-3">
+              {morePrinciples.map((p) => (
+                <li key={p.title} className="text-compact leading-relaxed">
+                  <span className="font-medium">{p.title}.</span> <span className="text-muted">{p.desc}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-10 text-lg">How I think about AI</h3>
+            <ul className="mt-3 grid gap-3">
+              {aiBeliefs.map((p) => (
+                <li key={p.title} className="text-compact leading-relaxed">
+                  <span className="font-medium">{p.title}.</span> <span className="text-muted">{p.desc}</span>
+                </li>
+              ))}
+            </ul>
+            <h4 className="mt-8 text-compact font-medium">How much I let an agent do on its own</h4>
+            <p className="mt-1 max-w-[60ch] text-compact text-muted">
+              The same ladder runs through both agents I&apos;ve built: each step up needs more from the person, and the top step never happens.
+            </p>
+            <div className="mt-5">
+              <Ladder rungs={agentLadder} />
+            </div>
+
+            <h3 className="mt-10 text-lg">Writing</h3>
+            <ul className="mt-3 grid gap-1">
+              {writing.map((w) => (
+                <li key={w.href} className="flex items-baseline gap-3">
+                  <span className="w-16 shrink-0 font-mono text-xs text-muted">{w.date}</span>
+                  <Link href={w.href} className="inline-flex min-h-11 items-center underline decoration-border-strong underline-offset-4 hover:text-accent">
+                    {w.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-10 text-compact text-muted">
+              Roles, dates and achievements in full are on the{" "}
+              <Link href="/resume" className="text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent">
+                résumé
+              </Link>
+              .
+            </p>
+          </ShowMore>
+
+          {/* The same answers are marked up as FAQPage in about/layout.tsx, from src/lib/faq.ts. */}
+          <ShowMore label="Show questions people ask" className="mt-3">
+            <dl id="faq" className="grid gap-x-12 gap-y-6 md:grid-cols-2">
+              {faqs.map((f) => (
+                <div key={f.q} className="border-t border-border pt-4">
+                  <dt className="font-medium">{f.q}</dt>
+                  <dd className="mt-2 text-compact leading-relaxed text-muted">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </ShowMore>
+        </section>
+
+        {/* ── Contact ── */}
+        <section aria-labelledby="cta-title" className="mt-20 flex flex-col gap-6 rounded-2xl bg-surface p-6 ring-1 ring-border ring-inset sm:flex-row sm:items-center md:p-8">
+          <DrawOnView className="shrink-0">
+            <Doodle name="talk" className="h-16 w-16 text-foreground" />
+          </DrawOnView>
+          <div>
+            <h2 id="cta-title" className="text-title">
+              Want to work together?
+            </h2>
+            <div className="mt-5">
+              <Link href="/contact" className="btn-primary">
+                Let&apos;s talk
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
   );
 }

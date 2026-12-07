@@ -579,6 +579,9 @@ export const chapters: ThemeChapter[] = [
   { n: "08", title: "First run, spaces and plans", body: "Onboarding makes three promises and asks for one permission. Spaces keep work, personal and family apart; a relative joins from an invite with their own memory left private. Plan prices are marked as test prices.", decision: "Say the limit on the screen, never in a link.", screens: both(["17", "28", "30", "31", "32", "33", "34", "35"]) },
 ];
 
+/** The four edge states, each shown by its screen from the 35, in the order of `edgeStates`. Dark theme, so they do not repeat the light set in the screens section. */
+export const edgeShots = (["07", "08", "09", "18"] as const).map((n, i) => ({ title: edgeStates[i].title, image: screen("dark", n) }));
+
 export const surfaces = [
   { title: "Apple Watch", text: "Always dark. Up next, capture with Mark moment and Stop, and a commitment spotted with Add.", image: img("watch.jpg", "Three Apple Watch faces: Up next with the capture ring, capturing at 42:18 with Mark moment and Stop, and a commitment spotted with Add and Dismiss."), wide: true },
   { title: "Chrome extension", text: "The same Today card in a popover, plus capture of this tab's audio.", image: img("extension-idle.jpg", "The Chrome extension popover, idle: Memory, capture status, the Ask field, the Up next card and Capture this tab's audio."), wide: false },

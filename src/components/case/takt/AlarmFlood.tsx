@@ -1,12 +1,14 @@
 "use client";
 
 /**
- * The 38-alarm flood at 02:14, replayed. Left: the operator's panel as it fills, one alarm at a time, against
- * ISA-18.2's limits (about 1 per 10 minutes is acceptable, 2 is the most manageable, over 10 is a flood). Right: the
- * same alarms as Takt shows them, one incident with the first cause on top and the rest grouped by why they fired.
+ * The 38-alarm flood at 02:14, replayed. Left: the operator's panel as it fills, each alarm a dot in its 30-second
+ * column, against ISA-18.2's limits (about 1 per 10 minutes is acceptable, 2 is the most manageable, over 10 is a
+ * flood); every alarm's text is one tap away under the chart. Right: the same alarms as Takt shows them, one incident
+ * with the first cause on top and the rest grouped by why they fired.
  * Scenario data; the grouping logic is the design, the numbers are the night's.
  */
 import { useEffect, useRef, useState } from "react";
+import { ShowMore } from "@/components/case/CaseParts";
 import { Btn, LabFrame, useReducedMotion } from "@/components/craft/kit";
 
 type Group = "cause" | "same machine" | "upstream blocked" | "downstream starved" | "repeats" | "other";
@@ -54,6 +56,47 @@ function Prio({ p }: { p: Alarm["prio"] }) {
   );
 }
 
+/** Each alarm as a dot, stacked in 30-second columns from 02:14 to 02:23, so the burst and the repeats read at a glance. */
+const BIN = 30;
+const SPAN = 540;
+const CX = (bin: number) => 28 + bin * 29 + 14;
+function FloodChart({ alarms, minutes }: { alarms: Alarm[]; minutes: number }) {
+  const stacks = new Map<number, number>();
+  const dots = alarms.map((a) => {
+    const bin = Math.floor(a.t / BIN);
+    const k = stacks.get(bin) ?? 0;
+    stacks.set(bin, k + 1);
+    return { a, x: CX(bin), y: 128 - k * 15 };
+  });
+  return (
+    <svg
+      viewBox="0 0 560 168"
+      className="h-auto w-full"
+      role="img"
+      aria-label={`${alarms.length} alarms in ${minutes} minutes, one dot each, in 30-second columns. The first dot is the first cause: WR-04's axis 2 motor overcurrent.`}
+    >
+      <path d="M20 142H548" className="stroke-current opacity-40" strokeWidth="1" />
+      {[0, 120, 240, 360, 480].map((t) => (
+        <g key={t}>
+          <path d={`M${28 + (t / SPAN) * 522} 142v5`} className="stroke-current opacity-40" strokeWidth="1" />
+          <text x={28 + (t / SPAN) * 522} y="162" textAnchor="middle" fontSize="11" className="fill-current font-mono opacity-70">{clock(t).slice(0, 5)}</text>
+        </g>
+      ))}
+      {dots.map(({ a, x, y }, i) =>
+        a.group === "cause" ? (
+          <circle key={i} cx={x} cy={y} r="6.5" className="fill-accent-light stroke-accent-light" strokeWidth="5" strokeOpacity="0.35" />
+        ) : a.prio === "High" ? (
+          <circle key={i} cx={x} cy={y} r="5.5" className="fill-current" />
+        ) : a.prio === "Medium" ? (
+          <circle key={i} cx={x} cy={y} r="4.75" className="fill-none stroke-current" strokeWidth="1.5" />
+        ) : (
+          <circle key={i} cx={x} cy={y} r="5.5" className="fill-current opacity-40" />
+        ),
+      )}
+    </svg>
+  );
+}
+
 export default function AlarmFlood() {
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(ALARMS.length);
@@ -95,15 +138,13 @@ export default function AlarmFlood() {
             <p className="font-mono text-xs uppercase tracking-[0.06em] opacity-70">Operator panel · Line 3 · today</p>
             <p className="font-mono text-xs tabular-nums opacity-70">{visible.length} alarms in {minutes} min</p>
           </div>
-          <ol ref={listRef} className="grid max-h-[340px] content-start gap-1 overflow-auto pr-1" tabIndex={0} aria-label="Raw alarms, in the order they fired">
-            {visible.map((a, i) => (
-              <li key={i} className={`grid grid-cols-[4.8rem_auto_minmax(0,1fr)] items-center gap-2.5 rounded-md px-2 py-1.5 text-sm ${a.group === "cause" ? "bg-background/15" : "bg-background/5"}`}>
-                <span className="font-mono text-[12px] tabular-nums opacity-70">{clock(a.t)}</span>
-                <span className="rounded-full bg-background p-[3px]"><Prio p={a.prio} /></span>
-                <span className="min-w-0 sm:truncate">{a.text} <span className="font-mono text-[12px] opacity-60">{a.tag}</span></span>
-              </li>
-            ))}
-          </ol>
+          <FloodChart alarms={visible} minutes={minutes} />
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-caption opacity-80" aria-label="Key">
+            <li className="flex items-center gap-1.5"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-accent-light" />First cause</li>
+            <li className="flex items-center gap-1.5"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-background" />High</li>
+            <li className="flex items-center gap-1.5"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full ring-[1.5px] ring-background ring-inset" />Medium</li>
+            <li className="flex items-center gap-1.5"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-background/40" />Low</li>
+          </ul>
           <div className="grid gap-1.5 border-t border-background/20 pt-3">
             <p className="text-caption opacity-80">Against ISA-18.2, per operator per 10 minutes</p>
             <div className="relative h-3 overflow-hidden rounded-full bg-background/15" aria-hidden="true">
@@ -112,6 +153,17 @@ export default function AlarmFlood() {
             </div>
             <p className="font-mono text-xs opacity-70">Marks: 1 acceptable · 2 most manageable · 10 a flood. Tonight: {visible.length}, {Math.round(visible.length / 2)}× the manageable rate.</p>
           </div>
+          <ShowMore label={`Show the ${ALARMS.length} alarms`} tone="dark" className="mt-1">
+            <ol ref={listRef} className="grid max-h-[340px] content-start gap-1 overflow-auto pr-1" tabIndex={0} aria-label="Raw alarms, in the order they fired">
+              {visible.map((a, i) => (
+                <li key={i} className={`grid grid-cols-[4.8rem_auto_minmax(0,1fr)] items-center gap-2.5 rounded-md px-2 py-1.5 text-sm ${a.group === "cause" ? "bg-background/15" : "bg-background/5"}`}>
+                  <span className="font-mono text-[12px] tabular-nums opacity-70">{clock(a.t)}</span>
+                  <span className="rounded-full bg-background p-[3px]"><Prio p={a.prio} /></span>
+                  <span className="min-w-0 sm:truncate">{a.text} <span className="font-mono text-[12px] opacity-60">{a.tag}</span></span>
+                </li>
+              ))}
+            </ol>
+          </ShowMore>
         </div>
 
         <div className="grid content-start gap-4 p-4 sm:p-5">

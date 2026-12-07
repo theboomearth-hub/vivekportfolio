@@ -37,7 +37,6 @@ export default function LineScene() {
           <pattern id="takt-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" className="fill-border-strong" /></pattern>
         </defs>
         <rect width="1200" height="300" fill="url(#takt-dots)" opacity="0.5" />
-        <text x="40" y="44" fontSize="16" className="fill-muted">Kaveri Auto Parts  ›  Pune plant  ›  Body shop  ›  <tspan className="fill-foreground">Line 3</tspan></text>
 
         {/* conveyor with rollers and parts in transit */}
         <g style={sk(0)}>

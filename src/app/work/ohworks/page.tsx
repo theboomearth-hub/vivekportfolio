@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { pageMeta } from "@/lib/seo";
-import { BackLink, CaseCta, CaseIndex, CaseKicker, FactList, NumberedGrid, Section, Shot, caseLabel } from "@/components/case/CaseParts";
+import { BackLink, CaseCta, CaseIndex, CaseKicker, FactList, NumberedGrid, Section, Shot, ShowMore, caseLabel } from "@/components/case/CaseParts";
+import { SnapshotFacts } from "@/components/case/Snapshot";
+import { snapshot } from "@/lib/work/snapshots";
 import { ContrastPairs, Swatches } from "@/components/case/TokenSwatches";
 import {
   audiences, badges, charter, colours, components, contrastPairs, dashboard, dataModel, entry, facts, hero, measures, phoneScreens, problem, qualities, screens,
@@ -69,15 +71,14 @@ export default function OhworksCase() {
         <BackLink />
         <CaseKicker domain="Head of Design · ohworks" status="Not yet public" />
         <h1 className="mt-3 max-w-[20ch]">ohworks: every billboard, findable.</h1>
-        <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">
-          <strong className="font-medium text-foreground">ohworks</strong> (OOHworks) is an open listings marketplace for out-of-home advertising: a public, verified
-          page for every billboard and screen, where the media owner is always the seller. As Head of Design I defined the positioning, the information architecture,
-          the brand identity and the coded design system, with high-trust flows for buyers and owners.
-        </p>
-        <FactList facts={facts} />
+        <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">{snapshot("ohworks")!.summary}</p>
+        <SnapshotFacts slug="ohworks" className="mt-8" />
         <div className="mt-12 md:mt-16">
           <Shot image={hero} sizes="(min-width: 1440px) 1200px, 100vw" priority rounded="rounded-2xl" caption={`The Koramangala hub page. ${templateNote}`} />
         </div>
+        <ShowMore label="Show the role, scope and status" className="mt-6">
+          <FactList facts={facts} className="" />
+        </ShowMore>
         <CaseIndex items={index} />
       </header>
 
